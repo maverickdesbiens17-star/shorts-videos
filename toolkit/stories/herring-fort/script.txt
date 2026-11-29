@@ -1,0 +1,13 @@
+Why did English soldiers hide behind a wall of fish?|0.35
+It was Lent, fourteen twenty-nine. No meat for the army besieging Orleans.|0.3
+So Paris sent three hundred carts of herring.|0.3
+Four thousand French and Scots ambushed the convoy.|0.3
+Sixteen hundred English circled the fish carts behind sharp stakes.|0.3
+French cannons began smashing the carts.|0.25
+Then four hundred Scots charged too early, so the cannons stopped.|0.3
+English archers did the rest.|0.3
+Hundreds fell. History calls it the Battle of the Herrings.|0.45
+But four months later, the hero, John Fastolf, was accused of running away.|0.35
+Shakespeare made him a coward, and probably named Falstaff after him.|0.4
+One bad day can outlive a great one.|0.35
+Would you fight behind a wall of fish?|0.8

@@ -1236,3 +1236,101 @@ export const specimenBox = (g, x, y, w, h, T = 0) => {
     if ((r + c) % 2) beetle(g, px, py, 0.5, cols[(r * 3 + c) % 6], c * 0.4, 0); else birdwing(g, px, py, 0.42, 0.3, cols[(r * 3 + c) % 6]); }
   g.fillStyle = "rgba(200,230,255,0.15)"; g.fillRect(x - w / 2 + 20, y - h / 2 + 20, w - 40, h - 40);
 };
+
+// ---------------- (2026-11-29, herring-fort) Hundred Years' War supply convoy ----------------
+/** silver herring in side view (head right); wink 0..1 closes the eye, flap wiggles the tail */
+export const herring = (g, x, y, s = 1, rot = 0, T = 0, wink = 0, col = "#b8c8d8") => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); const w = 0.25 * Math.sin(T * 9 + x * 0.01);
+  g.save(); g.translate(-78, 0); g.rotate(w); g.beginPath(); g.moveTo(8, 0); g.lineTo(-40, -30); g.quadraticCurveTo(-30, 0, -40, 30); g.closePath(); g.fillStyle = shadeHex(col, 0.85); g.fill(); ink(g, 5); g.restore();
+  g.beginPath(); g.moveTo(-82, 0); g.bezierCurveTo(-40, -40, 50, -38, 92, -4); g.quadraticCurveTo(96, 2, 90, 8); g.bezierCurveTo(50, 34, -40, 36, -82, 0); g.closePath();
+  const gr = g.createLinearGradient(0, -36, 0, 36); gr.addColorStop(0, "#5f7f9f"); gr.addColorStop(0.45, col); gr.addColorStop(1, "#f2f6fa"); g.fillStyle = gr; g.fill(); ink(g, 5);
+  g.beginPath(); g.moveTo(40, -24); g.quadraticCurveTo(30, 0, 40, 24); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.moveTo(-10, -30); g.lineTo(0, -48); g.lineTo(20, -32); g.fillStyle = shadeHex(col, 0.8); g.fill(); ink(g, 3);
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(-40 + i * 18, 2, 8, -0.6, 0.6); g.lineWidth = 2; g.strokeStyle = "rgba(40,60,90,0.45)"; g.stroke(); }
+  g.beginPath(); g.arc(62, -8, 11, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); ink(g, 3);
+  if (wink > 0.5) { g.beginPath(); g.moveTo(53, -8); g.quadraticCurveTo(62, -2, 71, -8); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
+  else { g.beginPath(); g.arc(64, -8, 5, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); }
+  g.beginPath(); g.moveTo(92, 2); g.lineTo(80, 6); ink(g, 3);
+  g.restore();
+};
+/** wooden herring barrel (upright); fish = how many herring tails/heads poke out of the top, open 0..1 bursts the staves */
+export const barrel = (g, x, y, s = 1, fish = 3, T = 0, open = 0) => {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (open > 0) { for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.45, r = 260 * open; g.save(); g.translate(Math.cos(a) * r, -110 + Math.sin(a) * r + 300 * open * open); g.rotate(a + open * 4); g.beginPath(); g.roundRect(-14, -60, 28, 120, 8); g.fillStyle = "#b07a42"; g.fill(); ink(g, 4); g.restore(); }
+    for (let i = 0; i < fish + 2; i++) { const a = -Math.PI / 2 + (i - (fish + 1) / 2) * 0.55, r = 340 * open; herring(g, Math.cos(a) * r, -120 + Math.sin(a) * r + 380 * open * open, 0.9, a + open * 6, T + i); }
+    g.restore(); return; }
+  for (let i = 0; i < fish; i++) { const k = i - (fish - 1) / 2; herring(g, k * 34, -236 - 10 * Math.abs(k), 0.62, -Math.PI / 2 + k * 0.25, T + i); }
+  g.beginPath(); g.moveTo(-86, -220); g.quadraticCurveTo(-112, -110, -86, 0); g.lineTo(86, 0); g.quadraticCurveTo(112, -110, 86, -220); g.closePath();
+  const gr = g.createLinearGradient(-110, 0, 110, 0); gr.addColorStop(0, "#8a5a2e"); gr.addColorStop(0.5, "#c89058"); gr.addColorStop(1, "#7a4c26"); g.fillStyle = gr; g.fill(); ink(g, 6);
+  for (const k of [-50, 0, 50]) { g.beginPath(); g.moveTo(k, -218); g.quadraticCurveTo(k * 1.25, -110, k, -2); g.lineWidth = 3; g.strokeStyle = "rgba(60,30,10,0.5)"; g.stroke(); }
+  for (const yy of [-190, -40]) { g.beginPath(); g.moveTo(-96, yy); g.quadraticCurveTo(0, yy + 14, 96, yy); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = "#6a6f78"; g.stroke(); }
+  g.beginPath(); g.ellipse(0, -220, 86, 20, 0, 0, Math.PI * 2); g.fillStyle = "#5a3a1e"; g.fill(); ink(g, 5);
+  g.restore();
+};
+/** two-wheeled supply cart seen from the side, loaded with barrels; phase rolls the wheels; dir = ±1 */
+export const cart = (g, x, y, s = 1, phase = 0, load = 3, T = 0, dir = 1, smash = 0) => {
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  g.beginPath(); g.moveTo(170, -130); g.lineTo(380, -110); g.lineWidth = 18; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = "#8a5a2e"; g.stroke();
+  for (let i = 0; i < load; i++) barrel(g, -110 + i * 110, -150, 0.5, 2, T + i, smash > 0 && i === 1 ? smash : 0);
+  g.beginPath(); g.rect(-200, -170, 400, 50); g.fillStyle = "#9a6a38"; g.fill(); ink(g, 6);
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-200 + i * 100, -170); g.lineTo(-200 + i * 100, -120); g.lineWidth = 3; g.strokeStyle = "rgba(60,30,10,0.6)"; g.stroke(); }
+  g.save(); g.translate(0, -90); g.beginPath(); g.arc(0, 0, 90, 0, Math.PI * 2); g.fillStyle = "#6a4422"; g.fill(); ink(g, 7);
+  g.beginPath(); g.arc(0, 0, 70, 0, Math.PI * 2); g.fillStyle = "#c8a070"; g.fill(); ink(g, 4);
+  g.rotate(phase * Math.PI * 2); for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(70, 0); g.lineWidth = 9; g.strokeStyle = "#6a4422"; g.stroke(); }
+  g.beginPath(); g.arc(0, 0, 16, 0, Math.PI * 2); g.fillStyle = "#3a2a1a"; g.fill(); ink(g, 4); g.restore();
+  g.restore();
+};
+/** early 15th-c. bombard on a wooden bed, muzzle right; fire 0..1 = flash + smoke puff + recoil */
+export const bombard = (g, x, y, s = 1, fire = 0, dir = 1) => {
+  g.save(); g.translate(x, y); g.scale(s * dir, s); const rc = fire > 0 && fire < 1 ? -30 * Math.sin(fire * Math.PI) : 0;
+  g.beginPath(); g.moveTo(-230, 0); g.lineTo(220, 0); g.lineTo(200, -60); g.lineTo(-210, -60); g.closePath(); g.fillStyle = "#7a4c26"; g.fill(); ink(g, 6);
+  for (const k of [-150, 140]) { g.beginPath(); g.arc(k, 0, 44, 0, Math.PI * 2); g.fillStyle = "#5a3a1e"; g.fill(); ink(g, 5); }
+  g.save(); g.translate(rc, -110); g.rotate(-0.12);
+  g.beginPath(); g.roundRect(-220, -52, 300, 104, 30); g.fillStyle = "#4a4e56"; g.fill(); ink(g, 7);
+  g.beginPath(); g.roundRect(60, -74, 190, 148, 26); g.fillStyle = "#5a5f68"; g.fill(); ink(g, 7);
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-190 + i * 60, -54); g.lineTo(-190 + i * 60, 54); g.lineWidth = 10; g.strokeStyle = "#2f3238"; g.stroke(); }
+  g.beginPath(); g.ellipse(250, 0, 20, 62, 0, 0, Math.PI * 2); g.fillStyle = "#1a1a1e"; g.fill(); ink(g, 5);
+  if (fire > 0 && fire < 1) {
+    const k = fire; for (let i = 0; i < 6; i++) puff(g, 300 + 260 * k + i * 50 * k, -20 + (i % 2 ? -1 : 1) * 40 * k, 70 + 90 * k, 1 - k * 0.8, "#e8e2d8");
+    if (k < 0.35) burst(g, 290, 0, 30, 220, k / 0.35, "#ffd24a", 10);
+  }
+  g.restore(); g.restore();
+};
+/** sharpened wooden stake planted at (x,y), tip pointing along rot (0 = straight up) */
+export const stake = (g, x, y, s = 1, rot = 0.5) => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.beginPath(); g.moveTo(-14, 0); g.lineTo(-14, -230); g.lineTo(0, -290); g.lineTo(14, -230); g.lineTo(14, 0); g.closePath(); g.fillStyle = "#b8864a"; g.fill(); ink(g, 5);
+  g.beginPath(); g.moveTo(-14, -230); g.lineTo(0, -290); g.lineTo(14, -230); g.closePath(); g.fillStyle = "#e8c890"; g.fill(); ink(g, 4);
+  g.restore();
+};
+/** English longbow + nocked arrow held vertically at (x,y); draw 0..1 pulls the string back (to the left) */
+export const longbow = (g, x, y, s = 1, draw = 0, arrow = true) => {
+  g.save(); g.translate(x, y); g.scale(s, s); const pull = 90 * draw;
+  g.beginPath(); g.moveTo(0, -300); g.quadraticCurveTo(110 - pull * 0.3, 0, 0, 300); g.lineWidth = 22; g.strokeStyle = INK; g.stroke(); g.lineWidth = 12; g.strokeStyle = "#9a6a38"; g.stroke();
+  g.beginPath(); g.moveTo(0, -300); g.lineTo(-pull, 0); g.lineTo(0, 300); g.lineWidth = 3; g.strokeStyle = "#f2efe6"; g.stroke();
+  if (arrow) { g.beginPath(); g.moveTo(-pull, 0); g.lineTo(200, 0); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.moveTo(200, -14); g.lineTo(236, 0); g.lineTo(200, 14); g.closePath(); g.fillStyle = "#8a9098"; g.fill(); ink(g, 3);
+    g.beginPath(); g.moveTo(-pull, 0); g.lineTo(-pull - 30, -16); g.lineTo(-pull + 20, 0); g.lineTo(-pull - 30, 16); g.closePath(); g.fillStyle = "#f2efe6"; g.fill(); ink(g, 2); }
+  g.restore();
+};
+/** flying arrow along its heading (a = angle) */
+export const arrowFly = (g, x, y, a, s = 1) => {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+  g.beginPath(); g.moveTo(-90, 0); g.lineTo(80, 0); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4; g.strokeStyle = "#b8864a"; g.stroke();
+  g.beginPath(); g.moveTo(80, -12); g.lineTo(112, 0); g.lineTo(80, 12); g.closePath(); g.fillStyle = "#8a9098"; g.fill(); ink(g, 3);
+  g.beginPath(); g.moveTo(-90, 0); g.lineTo(-115, -16); g.lineTo(-70, 0); g.lineTo(-115, 16); g.closePath(); g.fillStyle = "#f2efe6"; g.fill(); ink(g, 2);
+  g.restore();
+};
+/** heraldic pennon/standard on a pole: kind "george" (white + red cross), "france" (blue + gold lilies), "scot" (blue + white saltire) */
+export const standard = (g, x, y, h, kind, T = 0, s = 1, fallen = 0) => {
+  g.save(); g.translate(x, y); g.rotate(fallen * 1.35); g.scale(s, s);
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -h); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = "#8a5a2e"; g.stroke();
+  const fw = 260, fh = 170, wv = (i) => 14 * Math.sin(T * 4 + i * 0.9);
+  const shape = () => { g.beginPath(); g.moveTo(0, -h); for (let i = 0; i <= 6; i++) g.lineTo((fw * i) / 6, -h + wv(i)); for (let i = 6; i >= 0; i--) g.lineTo((fw * i) / 6, -h + fh + wv(i)); g.closePath(); };
+  const base = kind === "george" ? "#f4f1ea" : "#2f4fa8"; shape(); g.fillStyle = base; g.fill();
+  g.save(); shape(); g.clip();
+  if (kind === "george") { g.fillStyle = "#d8262e"; g.fillRect(fw * 0.4, -h - 30, fw * 0.2, fh + 60); g.fillRect(-10, -h + fh * 0.4, fw + 20, fh * 0.22); }
+  if (kind === "scot") { g.strokeStyle = "#f4f1ea"; g.lineWidth = 34; g.beginPath(); g.moveTo(0, -h); g.lineTo(fw, -h + fh); g.moveTo(fw, -h); g.lineTo(0, -h + fh); g.stroke(); }
+  if (kind === "france") for (let i = 0; i < 3; i++) fleur(g, fw * (0.22 + i * 0.28), -h + fh * (i === 1 ? 0.72 : 0.5) + wv(i * 2), 52, "#f2c84a");
+  g.restore(); shape(); ink(g, 6);
+  g.restore();
+};

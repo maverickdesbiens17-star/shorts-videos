@@ -105,6 +105,21 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
   `dashRoute()` mail route Ternate→Suez→England; `push()` is now half-linear so slow push-ins never trip the freeze QA.
 - Pitfalls seen: a stamp in the same colour as the wallpaper is invisible; text drawn inside `held` is mirrored when the character
   has flip −1 (counter-scale x); `face()` draws the whole body — only use it when the body runs off the bottom of the frame.
+## Engine additions (herring-fort, 2026-11-29)
+- toon.js: heraldic surcoats `o.cross` (St George cross colour), `o.saltire` (St Andrew X), `o.fleurs` (powdered gold lilies);
+  `o.ruff` (Elizabethan pleated collar). A character with `dress` still needs `pants` (mix() crashes on undefined colours).
+- paint.js: `herring` (silver fish, `wink`), `barrel` (herring barrel; `open` 0..1 bursts staves + flying fish), `cart` (two-wheeled
+  supply cart with barrels, rolling wheels, `smash`), `bombard` (15th-c. cannon, `fire` 0..1 flash/smoke/recoil), `stake`,
+  `longbow` (`draw` 0..1), `arrowFly`, `standard` (pennon on a pole: "george" / "france" / "scot", `fallen`).
+- main.js ideas: MYSTERY QUESTION FIRST as the hook ("Why did … hide behind a wall of fish?") answered as a fast mechanism;
+  `fishWall()` brick wall of fish, TOP-DOWN wagon-ring formation (carts lerp from a line into a circle), illuminated `manuscript()`
+  label (red drop cap + gold border), calendar flipping FORWARD for "months later", stage + curtains + laughing audience,
+  letter shuffle FASTOLF → FALSTAFF (matched letters fly, extra letters fade), balance `scale()` moral.
+- Pitfalls: pose "give" + `held` with small `u` drew nothing visible for archers — draw the bow in screen space next to the hand
+  instead; keep tags ≤ ~1000 px wide (size 100 for 12 letters).
+- Topic research 2026-11-29: AI channels had covered EVERY candidate this week (lobster war, kettle war, Autun rats, guano act,
+  Psalmanazar, Tirpitz pig, Telefon Hírmondó, honey war, Aroostook, bathtub hoax, herrings) — all with 300-2,000 views. Use the
+  "known topic, fresh true angle, all Shorts < 10k" rule and win on hook + pace + angle (here: the hero → Shakespeare's coward twist).
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

@@ -667,7 +667,12 @@ export const bodyFront = (p     , o        , opts           ) => {
         p.stroke([[tcx - 0.55 * T.a, y], [tcx, y + 0.07 * HH], [tcx + 0.55 * T.a, y]], 2.4 * u, o.tattoo);
       }
       if (o.wrap) p.band([[tcx - 1.3 * T.a, torsoBot - 0.1 * HH], [tcx + 1.3 * T.a, torsoBot - 0.1 * HH]], o.wrap, 0.24 * HH, 1.8 * u);
-      if (!o.tie && !o.bare) for (let i = 0; i < 4; i++) {
+      // (2026-11-29) heraldic surcoats: o.cross (St George cross), o.saltire (St Andrew X), o.fleurs (powdered gold lilies)
+      if (o.cross) { p.band([[tcx, chin - 0.15 * HH], [tcx, torsoBot + 0.15 * HH]], o.cross, 0.17 * HH, 1.4 * u); p.band([[tcx - 1.4 * T.a, chin + 0.34 * HH], [tcx + 1.4 * T.a, chin + 0.34 * HH]], o.cross, 0.17 * HH, 1.4 * u); }
+      if (o.saltire) for (const sd of [-1, 1]) p.band([[tcx - sd * 1.15 * T.a, chin - 0.12 * HH], [tcx + sd * 1.15 * T.a, torsoBot + 0.12 * HH]], o.saltire, 0.15 * HH, 1.4 * u);
+      if (o.fleurs) for (let r = 0; r < 3; r++) for (let c = -1; c <= 1; c++) { const x = tcx + (c + (r % 2) * 0.5 - 0.25) * 0.62 * T.a, y = chin + 0.12 * HH + r * 0.27 * HH, z = 6 * u;
+        p.poly([[x, y - z * 1.4], [x + z * 0.7, y], [x, y + z * 0.6], [x - z * 0.7, y]], o.fleurs, 1.2 * u); p.ell(x - z * 0.9, y - z * 0.2, z * 0.45, z * 0.6, o.fleurs, 1.2 * u); p.ell(x + z * 0.9, y - z * 0.2, z * 0.45, z * 0.6, o.fleurs, 1.2 * u); }
+      if (!o.tie && !o.bare && !o.cross && !o.saltire && !o.fleurs) for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
@@ -679,6 +684,10 @@ export const bodyFront = (p     , o        , opts           ) => {
   if (o.lei) for (let i = -6; i <= 6; i++) { // (2026-11-25) flower lei around the neck
     const x = 300 + i * 0.105 * W, y = chin + 0.06 * HH + 0.0035 * HH * i * i;
     p.ell(x, y, 5.2 * u, 5.2 * u, Array.isArray(o.lei) ? o.lei[(i + 6) % o.lei.length] : o.lei, 1.6 * u);
+  }
+  if (o.ruff) for (let i = -7; i <= 7; i++) { // (2026-11-29) Elizabethan pleated ruff collar
+    const x = 300 + i * 0.075 * W, y = chin + 0.03 * HH + 0.0012 * HH * i * i;
+    p.ell(x, y, 8 * u, 9.5 * u, o.ruff, 1.6 * u);
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
