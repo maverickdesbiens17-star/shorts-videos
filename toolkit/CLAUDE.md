@@ -120,6 +120,16 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
 - Topic research 2026-11-29: AI channels had covered EVERY candidate this week (lobster war, kettle war, Autun rats, guano act,
   Psalmanazar, Tirpitz pig, Telefon Hírmondó, honey war, Aroostook, bathtub hoax, herrings) — all with 300-2,000 views. Use the
   "known topic, fresh true angle, all Shorts < 10k" rule and win on hook + pace + angle (here: the hero → Shakespeare's coward twist).
+## Engine additions (goldfish-gulp, 2026-11-30)
+- toon.js: hat `"boater"` (1930s flat straw boater; `cap` straw, `band` ribbon), varsity letter sweaters `o.letter` (chenille letter on
+  the chest, `letterCol`, `letterRim`) + `o.stripes` (collar/hem stripes). `ch()` now un-mirrors the letter automatically when flip = −1.
+- paint.js: `goldfish` (orange, flowing tail; `flop`, `wink`, `scared`), `fishbowl` (glass bowl, water, weeds, bubbles, swimming fish),
+  `pennant` (felt college pennant with text), `mouse` (white lab mouse), `worm`, `record78` (shellac record, `bite` mark), `typewriter`.
+- main.js ideas: RECORD-RACE structure — `scoreboard()` 1930s stadium board (bulbs, flip-number tiles, highlighted row) re-used as the
+  running device and as the ending ("YOU? ??" row = comment prompt); `headline()` spinning newspaper; `gulpFish()` fish tossed in an arc
+  into a mouth (clipped at the lips); `MOUTH(x, hy, s)` = mouth position for `face()` = (x, hy + 50·s) (eye line is at hy).
+- Pitfalls: `face()` with s ≤ 1.6 still shows the legs — use s ≈ 1.9–2.3 for real close-ups; something held at the mouth hides the
+  eyes in stills, so keep props to the side of the head; numpy SFX helpers must have equal lengths before adding (pad/slice).
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

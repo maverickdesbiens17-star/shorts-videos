@@ -462,6 +462,16 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
     p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
     p.clip(body, () => p.band(R([[cx - wb - 4 * u, yb - 0.08 * HH], [cx + wb + 4 * u, yb - 0.08 * HH]]), o.band ?? "#2a2026", 0.09 * HH, 0.8 * u));
     p.poly(body, null, ow);
+  } else if (o.hat === "boater") { // (2026-11-30) 1930s straw boater: flat crown, flat stiff brim, ribbon band (o.cap straw, o.band)
+    const yb = crown + 0.2 * HH, ht = 0.26 * HH, wb = 0.33 * W, col = o.cap ?? "#ecd28a";
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.66 * W, 0.06 * HH, shade(col, 0.88), ow, 0, 360, (a * 180) / Math.PI);
+    const body = R([...sag(yb, wb).reverse(), [cx - wb, yb - ht], [cx + wb, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(body, () => { p.band(R([[cx - wb - 4 * u, yb - 0.09 * HH], [cx + wb + 4 * u, yb - 0.09 * HH]]), o.band ?? "#1f2c5a", 0.12 * HH, 0.8 * u);
+      for (let i = 0; i < 5; i++) p.stroke(R([[cx - wb, yb - ht + i * 0.05 * HH], [cx + wb, yb - ht + i * 0.05 * HH]]), 0.9 * u, shade(col, 0.8)); });
+    p.poly(body, null, ow);
+    const [tx, ty] = R([[cx, yb - ht]])[0]; p.ell(tx, ty, wb * 1.0, 0.045 * HH, shade(col, 1.06), ow * 0.8, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "safari") { // (2026-11-26) 1930s canvas sun hat: domed crown, wide round brim, leather band
     const yb = crown + 0.22 * HH, ht = 0.46 * HH, wb = 0.4 * W, col = o.cap ?? "#d8c08a";
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
@@ -672,7 +682,14 @@ export const bodyFront = (p     , o        , opts           ) => {
       if (o.saltire) for (const sd of [-1, 1]) p.band([[tcx - sd * 1.15 * T.a, chin - 0.12 * HH], [tcx + sd * 1.15 * T.a, torsoBot + 0.12 * HH]], o.saltire, 0.15 * HH, 1.4 * u);
       if (o.fleurs) for (let r = 0; r < 3; r++) for (let c = -1; c <= 1; c++) { const x = tcx + (c + (r % 2) * 0.5 - 0.25) * 0.62 * T.a, y = chin + 0.12 * HH + r * 0.27 * HH, z = 6 * u;
         p.poly([[x, y - z * 1.4], [x + z * 0.7, y], [x, y + z * 0.6], [x - z * 0.7, y]], o.fleurs, 1.2 * u); p.ell(x - z * 0.9, y - z * 0.2, z * 0.45, z * 0.6, o.fleurs, 1.2 * u); p.ell(x + z * 0.9, y - z * 0.2, z * 0.45, z * 0.6, o.fleurs, 1.2 * u); }
-      if (!o.tie && !o.bare && !o.cross && !o.saltire && !o.fleurs) for (let i = 0; i < 4; i++) {
+      // (2026-11-30) varsity letter sweater: o.letter (chenille letter on the chest), o.letterCol, o.stripes (sleeve/hem stripe colour)
+      if (o.stripes) { p.band([[tcx - 1.3 * T.a, torsoBot - 0.06 * HH], [tcx + 1.3 * T.a, torsoBot - 0.06 * HH]], o.stripes, 0.07 * HH, 1.2 * u);
+        p.band([[tcx - 1.3 * T.a, chin + 0.02 * HH], [tcx + 1.3 * T.a, chin + 0.02 * HH]], o.stripes, 0.06 * HH, 1.2 * u); }
+      if (o.letter) { const gg = p.g, z = 0.36 * HH, lx = tcx + 2 * u * facing, ly = chin + 0.36 * HH; gg.save(); gg.translate(lx, ly); if (o.letterFlip) gg.scale(-1, 1);
+        gg.font = `900 ${z}px Georgia, serif`; gg.textAlign = "center"; gg.textBaseline = "middle"; gg.lineJoin = "round";
+        gg.lineWidth = 7 * u; gg.strokeStyle = INK; gg.strokeText(o.letter, 0, 0); gg.lineWidth = 4.5 * u; gg.strokeStyle = o.letterRim ?? "#f6f0dc"; gg.strokeText(o.letter, 0, 0);
+        gg.fillStyle = o.letterCol ?? "#b8202a"; gg.fillText(o.letter, 0, 0); gg.restore(); }
+      if (!o.tie && !o.bare && !o.cross && !o.saltire && !o.fleurs && !o.letter) for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));

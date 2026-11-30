@@ -1334,3 +1334,104 @@ export const standard = (g, x, y, h, kind, T = 0, s = 1, fallen = 0) => {
   g.restore(); shape(); ink(g, 6);
   g.restore();
 };
+
+// ======================= (2026-11-30, goldfish-gulp) =======================
+/** cartoon goldfish (orange, big flowing tail, round eye); flop 0..1 = wriggling hard (held by the tail), wink, scared */
+export const goldfish = (g, x, y, s = 1, rot = 0, T = 0, o = {}) => {
+  const { flop = 0, wink = 0, scared = 0, col = "#ff8a1f" } = o;
+  g.save(); g.translate(x, y); g.rotate(rot + flop * 0.35 * Math.sin(T * 22)); g.scale(s, s);
+  const w = (0.3 + flop * 0.5) * Math.sin(T * (8 + flop * 14) + x * 0.01);
+  g.save(); g.translate(-46, 0); g.rotate(w);
+  g.beginPath(); g.moveTo(6, 0); g.bezierCurveTo(-30, -60, -80, -70, -92, -34); g.quadraticCurveTo(-60, -10, -70, 0); g.quadraticCurveTo(-60, 10, -92, 36); g.bezierCurveTo(-80, 70, -30, 60, 6, 0); g.closePath();
+  g.fillStyle = shadeHex(col, 1.12); g.fill(); ink(g, 5);
+  for (const k of [-1, 1]) { g.beginPath(); g.moveTo(-6, 0); g.quadraticCurveTo(-40, k * 28, -74, k * 40); g.lineWidth = 2.5; g.strokeStyle = shadeHex(col, 0.75); g.stroke(); }
+  g.restore();
+  g.beginPath(); g.moveTo(-4, -40); g.quadraticCurveTo(10, -72 - 6 * Math.sin(T * 6), 34, -44); g.closePath(); g.fillStyle = shadeHex(col, 1.08); g.fill(); ink(g, 4);
+  g.beginPath(); g.ellipse(10, 0, 62, 44, 0, 0, Math.PI * 2);
+  const gr = g.createLinearGradient(0, -44, 0, 44); gr.addColorStop(0, shadeHex(col, 0.85)); gr.addColorStop(0.5, col); gr.addColorStop(1, "#ffd9a0"); g.fillStyle = gr; g.fill(); ink(g, 5);
+  g.beginPath(); g.moveTo(16, 18); g.quadraticCurveTo(0, 40 + 6 * Math.sin(T * 7), -14, 30); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(-14 + i * 16, 4, 9, -0.7, 0.7); g.lineWidth = 2; g.strokeStyle = "rgba(150,60,0,0.45)"; g.stroke(); }
+  const er = 15 + scared * 5; g.beginPath(); g.arc(42, -10, er, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); ink(g, 3.5);
+  if (wink > 0.5) { g.beginPath(); g.moveTo(30, -10); g.quadraticCurveTo(42, -2, 54, -10); g.lineWidth = 4.5; g.strokeStyle = INK; g.stroke(); }
+  else { g.beginPath(); g.arc(46, -10, scared ? 4 : 7, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); }
+  if (scared) { g.beginPath(); g.moveTo(30, -30); g.lineTo(56, -36); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
+  g.beginPath(); if (scared) g.ellipse(68, 8, 6, 8, 0, 0, Math.PI * 2); else g.arc(66, 10, 6, -0.4, 1.6); g.lineWidth = 4; g.strokeStyle = INK; if (scared) { g.fillStyle = "#6a1a1a"; g.fill(); } g.stroke();
+  g.restore();
+};
+/** round glass fishbowl at (x, base y), radius r; fish = number of goldfish swimming; level 0..1 water */
+export const fishbowl = (g, x, y, r, T = 0, fish = 2, level = 0.8, sand = "#e8cf8a") => {
+  g.save(); g.translate(x, y - r * 0.95);
+  const neck = r * 0.62, top = -r * 0.82;
+  g.beginPath(); g.arc(0, 0, r, -Math.PI / 2 + Math.asin(neck / r) * 0 - 0.9 + 0.9, 0); g.closePath();
+  const bowl = () => { g.beginPath(); g.moveTo(-neck, top); g.bezierCurveTo(-r * 1.35, -r * 0.4, -r * 1.25, r * 0.95, 0, r * 0.95); g.bezierCurveTo(r * 1.25, r * 0.95, r * 1.35, -r * 0.4, neck, top); g.closePath(); };
+  bowl(); g.fillStyle = "rgba(210,240,255,0.35)"; g.fill();
+  g.save(); bowl(); g.clip();
+  const wl = lerp(r * 0.95, top, level); g.beginPath(); g.moveTo(-r * 1.5, wl);
+  for (let i = 0; i <= 20; i++) g.lineTo(-r * 1.5 + i * r * 0.15, wl + Math.sin(T * 3 + i) * r * 0.02); g.lineTo(r * 1.5, r * 1.2); g.lineTo(-r * 1.5, r * 1.2); g.closePath();
+  g.fillStyle = "rgba(90,190,230,0.55)"; g.fill();
+  g.beginPath(); g.ellipse(0, r * 0.95, r * 1.0, r * 0.22, 0, 0, Math.PI * 2); g.fillStyle = sand; g.fill();
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-r * 0.5 + i * r * 0.4, r * 0.9); g.quadraticCurveTo(-r * 0.6 + i * r * 0.4 + Math.sin(T * 2 + i) * r * 0.1, r * 0.5, -r * 0.45 + i * r * 0.4, r * 0.25); g.lineWidth = r * 0.06; g.strokeStyle = "#3f9a4a"; g.stroke(); }
+  for (let i = 0; i < fish; i++) { const a = T * (0.8 + i * 0.3) + i * 2.4, fx = Math.sin(a) * r * 0.5, fy = r * 0.1 + Math.cos(a * 1.3) * r * 0.25; goldfish(g, fx, fy, r * 0.0042, 0, T + i, {}); g.save(); if (Math.cos(a) < 0) {} g.restore(); }
+  for (let i = 0; i < 5; i++) { const k = ((T * 0.5 + i * 0.21) % 1); g.beginPath(); g.arc(-r * 0.3 + i * r * 0.15, lerp(r * 0.8, wl, k), r * 0.03 + i * 1.5, 0, Math.PI * 2); g.lineWidth = 2; g.strokeStyle = "rgba(255,255,255,0.8)"; g.stroke(); }
+  g.restore();
+  bowl(); ink(g, Math.max(4, r * 0.03));
+  g.beginPath(); g.ellipse(0, top, neck, r * 0.08, 0, 0, Math.PI * 2); g.lineWidth = Math.max(4, r * 0.03); g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.ellipse(-r * 0.55, -r * 0.2, r * 0.1, r * 0.32, 0.4, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,0.55)"; g.fill();
+  g.restore();
+};
+/** felt college pennant (triangle) pointing +x from a stick at x,y; length L */
+export const pennant = (g, x, y, L, txt, col, txtCol = "#fff", T = 0, rot = 0) => {
+  g.save(); g.translate(x, y); g.rotate(rot); const h = L * 0.36, wv = (i) => Math.sin(T * 5 + i * 0.8) * L * 0.02;
+  g.beginPath(); g.moveTo(0, -h / 2 + wv(0)); for (let i = 1; i <= 8; i++) { const k = i / 8; g.lineTo(L * k, lerp(-h / 2, 0, k) + wv(i)); }
+  for (let i = 8; i >= 0; i--) { const k = i / 8; g.lineTo(L * k, lerp(h / 2, 0, k) + wv(i)); } g.closePath();
+  g.fillStyle = col; g.fill(); ink(g, Math.max(4, L * 0.012));
+  g.beginPath(); g.rect(-L * 0.06, -h / 2 - 4, L * 0.07, h + 8); g.fillStyle = "#f6f0dc"; g.fill(); ink(g, 3);
+  g.save(); g.translate(L * 0.4, wv(3)); g.rotate(0); let fs = h * 0.42; g.font = `900 ${fs}px Georgia, serif`; const mw = g.measureText(txt).width; if (mw > L * 0.62) { fs *= L * 0.62 / mw; g.font = `900 ${fs}px Georgia, serif`; }
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = txtCol; g.fillText(txt, 0, 2); g.restore();
+  g.restore();
+};
+/** white lab mouse, side view facing +x (sniffing whiskers) */
+export const mouse = (g, x, y, s = 1, T = 0, col = "#f4f2ee") => {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.moveTo(-60, 10); g.bezierCurveTo(-120, 0, -140, -40, -170, -20 + 6 * Math.sin(T * 6)); g.lineWidth = 5; g.strokeStyle = "#e8a0a8"; g.stroke();
+  g.beginPath(); g.moveTo(-70, 20); g.bezierCurveTo(-70, -60, 40, -70, 80, 0); g.quadraticCurveTo(60, 24, 0, 24); g.closePath(); g.fillStyle = col; g.fill(); ink(g, 5);
+  g.beginPath(); g.arc(20, -42, 22, 0, Math.PI * 2); g.fillStyle = "#f8c8d0"; g.fill(); ink(g, 4);
+  g.beginPath(); g.arc(52, -14, 6, 0, Math.PI * 2); g.fillStyle = "#c8203a"; g.fill();
+  g.beginPath(); g.arc(84, 2, 7, 0, Math.PI * 2); g.fillStyle = "#f08898"; g.fill(); ink(g, 3);
+  g.lineWidth = 2; g.strokeStyle = INK; for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(78, 4); g.lineTo(112, 4 + k * 12 + 3 * Math.sin(T * 20)); g.stroke(); }
+  for (const k of [-30, 30]) { g.beginPath(); g.ellipse(k, 24, 12, 6, 0, 0, Math.PI * 2); g.fillStyle = "#f8c8d0"; g.fill(); ink(g, 3); }
+  g.restore();
+};
+/** wriggling earthworm */
+export const worm = (g, x, y, s = 1, T = 0) => {
+  g.save(); g.translate(x, y); g.scale(s, s); const pts = [];
+  for (let i = 0; i <= 14; i++) pts.push([-90 + i * 13, 16 * Math.sin(i * 0.7 + T * 8)]);
+  g.beginPath(); pts.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.lineCap = "round"; g.lineJoin = "round";
+  g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 18; g.strokeStyle = "#e08a8a"; g.stroke();
+  g.beginPath(); g.arc(pts[14][0] - 4, pts[14][1] - 3, 2.5, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+  g.restore();
+};
+/** 78-rpm shellac phonograph record (spin angle, label colour, label text) */
+export const record78 = (g, x, y, r, spin = 0, label = "#c8202a", txt = "SWING", bite = 0) => {
+  g.save(); g.translate(x, y); g.rotate(spin);
+  g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2);
+  if (bite > 0) { g.restore(); g.save(); g.translate(x, y); g.rotate(spin); g.beginPath(); g.arc(0, 0, r, 0.3, Math.PI * 2 - 0.1); g.arc(r * 0.95, -r * 0.1, r * 0.3 * bite, -Math.PI * 0.2, Math.PI * 1.3, true); g.closePath(); }
+  g.fillStyle = "#1a1a1e"; g.fill(); ink(g, Math.max(3, r * 0.03));
+  for (let i = 1; i < 6; i++) { g.beginPath(); g.arc(0, 0, r * (0.42 + i * 0.1), 0.2, 1.4); g.lineWidth = 2; g.strokeStyle = "rgba(255,255,255,0.25)"; g.stroke(); }
+  g.beginPath(); g.arc(0, 0, r * 0.36, 0, Math.PI * 2); g.fillStyle = label; g.fill(); ink(g, 3);
+  g.fillStyle = "#fff"; g.font = `900 ${r * 0.13}px Georgia, serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, -r * 0.14);
+  g.beginPath(); g.arc(0, 0, r * 0.04, 0, Math.PI * 2); g.fillStyle = "#e8e0c8"; g.fill();
+  g.restore();
+};
+/** 1930s typewriter, front view, base y; keys bounce with T */
+export const typewriter = (g, x, y, s = 1, T = 0, sheet = "") => {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.rect(-150, -360 + 0, 300, 200); g.fillStyle = "#f6f2e4"; g.fill(); ink(g, 4);
+  if (sheet) { g.fillStyle = INK; g.font = "900 34px 'Courier New', monospace"; g.textAlign = "center"; g.textBaseline = "middle"; sheet.split("\n").forEach((l, i) => g.fillText(l, 0, -320 + i * 42)); }
+  g.beginPath(); g.roundRect(-230, -190, 460, 60, 30); g.fillStyle = "#2a2a30"; g.fill(); ink(g, 5);
+  g.beginPath(); g.moveTo(-210, -140); g.lineTo(210, -140); g.lineTo(250, 0); g.lineTo(-250, 0); g.closePath(); g.fillStyle = "#3a3a44"; g.fill(); ink(g, 5);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 9 - r; c++) { const kx = -170 + r * 22 + c * 42, ky = -100 + r * 34, b = (Math.floor(T * 12) % 9) === c && (Math.floor(T * 12) % 3) === r ? 5 : 0;
+    g.beginPath(); g.arc(kx, ky + b, 14, 0, Math.PI * 2); g.fillStyle = "#f0ead8"; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); }
+  g.beginPath(); g.roundRect(-140, -30, 280, 20, 10); g.fillStyle = "#f0ead8"; g.fill(); ink(g, 3);
+  g.restore();
+};
