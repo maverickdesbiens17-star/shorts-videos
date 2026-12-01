@@ -481,6 +481,26 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
     p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
     p.clip(body, () => p.band(R([[cx - wb - 4 * u, yb - 0.07 * HH], [cx + wb + 4 * u, yb - 0.07 * HH]]), o.band ?? "#5a3a24", 0.08 * HH, 0.8 * u));
     p.poly(body, null, ow);
+  } else if (o.hat === "boonie") { // (2026-12-01) jungle boonie hat: low soft crown, floppy drooping brim with stitch rings, foliage loops (o.cap, o.band)
+    const yb = crown + 0.24 * HH, ht = 0.3 * HH, wb = 0.37 * W, col = o.cap ?? "#5f6b3a";
+    const brim = []; for (let i = 0; i <= 24; i++) { const t = (i / 24) * Math.PI * 2; brim.push([cx + Math.cos(t) * 0.68 * W, yb + 2 * u + Math.sin(t) * 0.07 * HH + Math.abs(Math.cos(t)) * 0.05 * HH]); }
+    const Rb = R(brim); p.shadedFill(Rb, shade(col, 0.86), mul(col, SH_FELT), light, 0.68 * W, 0.4); p.poly(Rb, null, ow);
+    p.poly(R(brim.map(([x, y]) => [cx + (x - cx) * 0.86, yb + 2 * u + (y - yb - 2 * u) * 0.86])), null, 0.9 * u);
+    const dome = []; for (let i = 0; i <= 16; i++) { const t = Math.PI + (i / 16) * Math.PI; dome.push([cx + Math.cos(t) * wb, yb + Math.sin(t) * ht * (0.75 + 0.25 * Math.abs(Math.cos(t)))]); }
+    const body = R([...sag(yb, wb).reverse(), ...dome.slice(1)]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(body, () => { p.band(R([[cx - wb - 4 * u, yb - 0.07 * HH], [cx + wb + 4 * u, yb - 0.07 * HH]]), o.band ?? shade(col, 0.72), 0.08 * HH, 0.8 * u);
+      for (const [dx, dy, r, c] of [[-0.18, -0.16, 0.07, "#3f4a24"], [0.12, -0.2, 0.06, "#7a6a3a"], [0.0, -0.08, 0.05, "#2f3a1c"]]) p.ell(...R([[cx + dx * W, yb + dy * HH]])[0], r * W, r * 0.7 * W, c, 0); });
+    p.poly(body, null, ow);
+  } else if (o.hat === "flight") { // (2026-12-01) 1960s pilot flight helmet: hard white/olive shell to the ears, dark visor band, ear cups (o.cap, o.visor)
+    const cut = crown + 0.5 * HH, col = o.cap ?? "#e8e6dc";
+    const arc = hp.filter(([x, y]) => y < cut).map(([x, y]) => [cx + (x - cx) * 1.1, hc + (y - hc) * 1.1]);
+    if (arc.length > 3) {
+      p.shadedFill(arc, col, mul(col, [0.72, 0.72, 0.78]), light, H.a, 0.35); p.poly(arc, null, ow);
+      p.clip(arc, () => { p.band(R([[cx - H.a * 1.2, cut - 0.1 * HH], [cx + H.a * 1.2, cut - 0.1 * HH]]), o.visor ?? "#2a3440", 0.11 * HH, 0.8 * u);
+        p.stroke(R([[cx - 6 * u, crown], [cx - 6 * u, cut - 0.17 * HH]]), 3 * u, o.stripe ?? "#c8323a"); p.stroke(R([[cx + 6 * u, crown], [cx + 6 * u, cut - 0.17 * HH]]), 3 * u, o.stripe ?? "#c8323a"); });
+      for (const k of [-1, 1]) { const [ex, ey] = R([[cx + k * H.a * 1.02, cut + 0.02 * HH]])[0]; p.ell(ex, ey, 9 * u, 13 * u, shade(col, 0.8), ow * 0.8); }
+    }
   } else if (o.hat === "tuque") { // (2026-11-27) knitted wool cap: snug crown, ribbed folded cuff, pompom (o.cap, o.cuff, o.knot)
     const cut = crown + 0.34 * HH, col = o.cap ?? "#b8323a";
     const arc = hp.filter(([x, y]) => y < cut).map(([x, y]) => [cx + (x - cx) * 1.05, hc + (y - hc) * 1.05]);

@@ -1435,3 +1435,168 @@ export const typewriter = (g, x, y, s = 1, T = 0, sheet = "") => {
   g.beginPath(); g.roundRect(-140, -30, 280, 20, 10); g.fillStyle = "#f0ead8"; g.fill(); ink(g, 3);
   g.restore();
 };
+
+// ---------------- (2026-12-01) poop-spy: Vietnam-era spy gadgets ----------------
+/** fake animal dropping with a hidden transmitter. kind "tiger" = long dark grainy log (CIA seismic sensor);
+ *  kind "dog" = caramel coil crusted with green moss (T-1151). o: antenna 0..1, led, open 0..1 (lid lifts → electronics),
+ *  flies n, stink 0..1, eyes ("open"|"wink"), shine. Sits on the ground at y; s=1 → ~240 px wide. */
+export const dropping = (g, x, y, s = 1, kind = "tiger", T = 0, o = {}) => {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  shadow(g, 0, 4, 140, 0.25);
+  const tiger = kind === "tiger", base = tiger ? "#5a3a22" : "#a8743e", hi = tiger ? "#7a5432" : "#c8945a";
+  const open = clamp(o.open ?? 0, 0, 1);
+  // insides (drawn first, revealed when the lid lifts)
+  if (open > 0) {
+    g.beginPath(); g.roundRect(-110, -62, 220, 56, 20); g.fillStyle = "#8a9098"; g.fill(); ink(g, 5);
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-96 + i * 40, -54, 34, 40, 6); g.fillStyle = ["#3f6ad8", "#e0a020", "#3f6ad8", "#e0a020"][i]; g.fill(); ink(g, 3); }
+    g.beginPath(); g.roundRect(66, -56, 34, 44, 4); g.fillStyle = "#2f8a4a"; g.fill(); ink(g, 3);
+    for (let i = 0; i < 4; i++) { g.fillStyle = "#e8c050"; g.fillRect(72 + (i % 2) * 14, -50 + Math.floor(i / 2) * 18, 8, 8); }
+    g.beginPath(); g.moveTo(80, -56); g.bezierCurveTo(70, -90, 110, -100, 100, -130); g.lineWidth = 3; g.strokeStyle = "#d8202a"; g.stroke();
+  }
+  const lid = (fn) => { g.save(); if (open > 0) { g.translate(-120, -20); g.rotate(-0.5 * easeOut(open)); g.translate(120, 20 - 70 * open); } fn(); g.restore(); };
+  const grain = (cx, cy, rx, ry, seed) => { for (let i = 0; i < 14; i++) { const a = rnd(i, seed) * 6.28, r = Math.sqrt(rnd(i, seed + 1)); g.beginPath(); g.arc(cx + Math.cos(a) * rx * r * 0.85, cy + Math.sin(a) * ry * r * 0.8, 3 + rnd(i, seed + 2) * 3, 0, Math.PI * 2); g.fillStyle = i % 3 ? hi : shadeHex(base, 0.7); g.fill(); } };
+  if (tiger) {
+    const segs = [[-80, -34, 62, 34, -0.15], [0, -40, 70, 38, 0.05], [82, -32, 58, 31, 0.2]];
+    const draw = (from, to) => segs.slice(from, to).forEach(([sx, sy, rx, ry, rot], i) => { g.beginPath(); g.ellipse(sx, sy, rx, ry, rot, 0, Math.PI * 2); g.fillStyle = base; g.fill(); ink(g, 6); grain(sx, sy, rx, ry, i * 7 + 3); });
+    if (open > 0) lid(() => draw(0, 3)); else draw(0, 3);
+  } else {
+    const tiers = [[0, -26, 96, 30], [6, -62, 74, 26], [-2, -94, 50, 22]];
+    const drawT = () => tiers.forEach(([tx, ty, rx, ry], i) => { g.beginPath(); g.ellipse(tx, ty, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = i % 2 ? hi : base; g.fill(); ink(g, 6); grain(tx, ty, rx, ry, i * 5 + 11);
+      for (let j = 0; j < 6; j++) { const a = rnd(j, i + 40) * 6.28; g.beginPath(); g.ellipse(tx + Math.cos(a) * rx * 0.7, ty + Math.sin(a) * ry * 0.55, 10 + rnd(j, i + 41) * 8, 6 + rnd(j, i + 42) * 4, a, 0, Math.PI * 2); g.fillStyle = j % 2 ? "#6a8a3a" : "#4f7a2e"; g.fill(); } });
+    if (open > 0) lid(drawT); else drawT();
+    g.beginPath(); g.moveTo(-4, -114); g.quadraticCurveTo(10, -136, -6, -146); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = hi; g.stroke();
+  }
+  if (o.shine) { g.beginPath(); g.ellipse(-40, tiger ? -56 : -76, 22, 8, -0.3, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,0.45)"; g.fill(); }
+  if (o.eyes) { const ey = tiger ? -48 : -66; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * 26, ey, 15, 19, 0, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); ink(g, 4);
+      if (o.eyes === "wink" && k > 0) { g.beginPath(); g.moveTo(k * 26 - 12, ey + 2); g.quadraticCurveTo(k * 26, ey - 8, k * 26 + 12, ey + 2); g.fillStyle = base; g.fill(); ink(g, 4); }
+      else { g.beginPath(); g.arc(k * 26 + 3, ey + 3, 7, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); } } }
+  const ant = clamp(o.antenna ?? 0, 0, 1);
+  if (ant > 0) { const ax = tiger ? 60 : 0, ay = tiger ? -66 : -110, top = ay - 170 * ant;
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + 6 * Math.sin(T * 3), top); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4; g.strokeStyle = "#c8ccd4"; g.stroke();
+    const on = o.led === undefined ? (Math.floor(T * 4) % 2 === 0) : o.led;
+    if (on) { const gr = g.createRadialGradient(ax, top, 4, ax, top, 40); gr.addColorStop(0, "rgba(255,80,60,0.8)"); gr.addColorStop(1, "rgba(255,80,60,0)"); g.fillStyle = gr; g.beginPath(); g.arc(ax + 6 * Math.sin(T * 3), top, 40, 0, Math.PI * 2); g.fill(); }
+    blob4(g, ax + 6 * Math.sin(T * 3), top, 12, 12, on ? "#ff4a3a" : "#7a2a2a", 4); }
+  const st = clamp(o.stink ?? 0, 0, 1);
+  if (st > 0) for (let i = 0; i < 3; i++) { const sx = -60 + i * 60, ph = T * 3 + i; g.beginPath(); for (let j = 0; j <= 12; j++) { const yy = -110 - j * 14; g.lineTo(sx + 14 * Math.sin(ph + j * 0.7), yy); } g.globalAlpha = st * 0.8; g.lineWidth = 8; g.strokeStyle = "#8ab84a"; g.lineCap = "round"; g.stroke(); g.globalAlpha = 1; }
+  for (let i = 0; i < (o.flies ?? 0); i++) { const a = T * (3 + i) + i * 2, fx = Math.cos(a) * (110 + 20 * i), fy = -140 + Math.sin(a * 1.3) * 50 - i * 20;
+    g.fillStyle = "rgba(255,255,255,0.7)"; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(fx + k * 7, fy - 8 + 3 * Math.sin(T * 40), 7, 4, k * 0.5, 0, Math.PI * 2); g.fill(); }
+    blob4(g, fx, fy, 7, 6, "#2a2a30", 2); }
+  g.restore();
+};
+/** expanding radio rings from a point (screen-ish units) */
+export const radioRings = (g, x, y, T, col = "#7dffb0", n = 3, r = 220, a0 = -2.4, a1 = -0.74) => {
+  g.save(); g.lineCap = "round";
+  for (let i = 0; i < n; i++) { const k = (T * 1.2 + i / n) % 1; g.globalAlpha = 1 - k; g.beginPath(); g.arc(x, y, 30 + k * r, a0, a1); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = col; g.stroke(); }
+  g.restore();
+};
+/** Bengal tiger, side view facing +x (dir −1 flips); walk phase; o.look ("calm"|"sniff"|"shock"); s=1 → ~620 px long */
+export const tiger = (g, x, y, s = 1, T = 0, o = {}) => {
+  const dir = o.dir ?? 1, ph = (o.phase ?? T * 1.4) * Math.PI * 2, bob = -6 * Math.abs(Math.sin(ph));
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  const OR = "#f08a2a", BL = "#1f1a1c", WH = "#fbf3e4";
+  const leg = (lx, a, c) => { g.beginPath(); g.moveTo(lx, -170 + bob); g.lineTo(lx + 26 * Math.sin(a), -70); g.lineTo(lx + 30 * Math.sin(a + 0.5), 0); g.lineWidth = 46; g.strokeStyle = INK; g.stroke(); g.lineWidth = 34; g.strokeStyle = c; g.stroke();
+    g.beginPath(); g.ellipse(lx + 30 * Math.sin(a + 0.5) + 8, -4, 28, 14, 0, 0, Math.PI * 2); g.fillStyle = WH; g.fill(); ink(g, 5); };
+  leg(-170, Math.sin(ph + Math.PI), shadeHex(OR, 0.8)); leg(150, Math.sin(ph), shadeHex(OR, 0.8));
+  // tail
+  g.beginPath(); g.moveTo(-250, -200 + bob); g.bezierCurveTo(-340, -190, -330 + 20 * Math.sin(T * 2), -330, -400, -320 + 10 * Math.sin(T * 2.5)); g.lineWidth = 34; g.strokeStyle = INK; g.stroke(); g.lineWidth = 22; g.strokeStyle = OR; g.stroke();
+  g.beginPath(); g.arc(-400, -320 + 10 * Math.sin(T * 2.5), 14, 0, Math.PI * 2); g.fillStyle = BL; g.fill();
+  // body
+  g.save(); g.beginPath(); g.ellipse(-20, -200 + bob, 260, 100, 0, 0, Math.PI * 2); g.fillStyle = OR; g.fill(); ink(g, 7); g.clip();
+  g.beginPath(); g.ellipse(-20, -120 + bob, 220, 40, 0, 0, Math.PI * 2); g.fillStyle = WH; g.fill();
+  for (let i = 0; i < 9; i++) { const sx = -230 + i * 52; g.beginPath(); g.moveTo(sx, -310 + bob); g.quadraticCurveTo(sx + 26, -240 + bob, sx + 6, -180 + bob); g.quadraticCurveTo(sx + 18, -240 + bob, sx + 22, -310 + bob); g.closePath(); g.fillStyle = BL; g.fill(); }
+  g.restore(); g.beginPath(); g.ellipse(-20, -200 + bob, 260, 100, 0, 0, Math.PI * 2); ink(g, 7);
+  leg(-110, Math.sin(ph), OR); leg(200, Math.sin(ph + Math.PI), OR);
+  // head
+  const hx = 250, hy = -260 + bob + (o.look === "sniff" ? 70 + 8 * Math.sin(T * 8) : 0);
+  for (const ex of [-50, 40]) { blob4(g, hx + ex, hy - 85, 30, 30, OR, 6); blob4(g, hx + ex, hy - 85, 14, 14, BL, 0); }
+  blob4(g, hx, hy, 105, 95, OR, 7);
+  g.save(); g.beginPath(); g.ellipse(hx, hy, 105, 95, 0, 0, Math.PI * 2); g.clip();
+  for (const [sx, sy, r] of [[-70, -40, -0.4], [-60, 10, -0.2], [0, -80, 0], [-30, -78, 0.1]]) { g.save(); g.translate(hx + sx, hy + sy); g.rotate(r); g.beginPath(); g.moveTo(-40, 0); g.quadraticCurveTo(0, -12, 30, 0); g.quadraticCurveTo(0, 6, -40, 0); g.fillStyle = BL; g.fill(); g.restore(); }
+  g.restore();
+  blob4(g, hx + 50, hy + 34, 64, 44, WH, 5);
+  g.beginPath(); g.moveTo(hx + 62, hy + 8); g.lineTo(hx + 96, hy + 8); g.lineTo(hx + 79, hy + 28); g.closePath(); g.fillStyle = "#d86a7a"; g.fill(); ink(g, 4);
+  const shock = o.look === "shock";
+  for (const ex of [10, 70]) { blob4(g, hx + ex, hy - 30, shock ? 18 : 14, shock ? 22 : 16, "#f6e27a", 4); g.beginPath(); g.ellipse(hx + ex + 3, hy - 30, 4, shock ? 6 : 12, 0, 0, Math.PI * 2); g.fillStyle = BL; g.fill(); }
+  if (shock) { g.beginPath(); g.ellipse(hx + 78, hy + 58, 16, 14, 0, 0, Math.PI * 2); g.fillStyle = "#6a1a22"; g.fill(); ink(g, 4); }
+  else { g.beginPath(); g.moveTo(hx + 56, hy + 50); g.quadraticCurveTo(hx + 79, hy + 64, hx + 102, hy + 50); ink(g, 4); }
+  for (const k of [-1, 1]) for (let j = 0; j < 3; j++) { g.beginPath(); g.moveTo(hx + 60 + (k > 0 ? 40 : 0), hy + 30 + j * 10); g.lineTo(hx + 60 + (k > 0 ? 40 : 0) + k * 60, hy + 22 + j * 14); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke(); }
+  g.restore();
+};
+/** macaque sitting, front view; s=1 → ~300 px tall */
+export const monkey = (g, x, y, s = 1, T = 0, o = {}) => {
+  g.save(); g.translate(x, y); g.scale(s, s); const B = "#8a5a32", F = "#e8c09a";
+  g.beginPath(); g.moveTo(60, -30); g.bezierCurveTo(180, -20, 170 + 20 * Math.sin(T * 2), -200, 110, -190); g.lineWidth = 22; g.strokeStyle = INK; g.stroke(); g.lineWidth = 12; g.strokeStyle = B; g.stroke();
+  blob4(g, 0, -80, 80, 80, B, 6); blob4(g, 0, -60, 46, 50, F, 4);
+  for (const k of [-1, 1]) { blob4(g, k * 60, -10, 34, 20, B, 5); g.save(); g.translate(k * 70, -120); g.rotate(k * (0.3 + 0.15 * Math.sin(T * 3))); g.beginPath(); g.roundRect(-14, 0, 28, 90, 14); g.fillStyle = B; g.fill(); ink(g, 5); g.restore(); }
+  blob4(g, 0, -205, 72, 66, B, 6); for (const k of [-1, 1]) blob4(g, k * 74, -205, 20, 24, F, 4);
+  blob4(g, 0, -192, 52, 46, F, 4); eyes2(g, 0, -205, 18, 7);
+  if (o.shock) { g.beginPath(); g.ellipse(0, -170, 12, 14, 0, 0, Math.PI * 2); g.fillStyle = "#6a1a22"; g.fill(); ink(g, 3); } else { g.beginPath(); g.moveTo(-14, -172); g.quadraticCurveTo(0, -162, 14, -172); ink(g, 4); }
+  g.restore();
+};
+/** 1960s military cargo truck, side view facing +x; spinning wheels; o.lights (night headlight beam), o.col; s=1 → ~620 px long */
+export const truck = (g, x, y, s = 1, T = 0, o = {}) => {
+  const dir = o.dir ?? 1, col = o.col ?? "#5a6440", bob = 3 * Math.sin(T * 18);
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  if (o.lights) { const gr = g.createLinearGradient(300, 0, 900, 0); gr.addColorStop(0, "rgba(255,240,170,0.55)"); gr.addColorStop(1, "rgba(255,240,170,0)"); g.fillStyle = gr; g.beginPath(); g.moveTo(290, -150 + bob); g.lineTo(900, -260); g.lineTo(900, 20); g.closePath(); g.fill(); }
+  shadow(g, 0, 0, 330, 0.3);
+  g.beginPath(); g.roundRect(-310, -330 + bob, 400, 230, 24); g.fillStyle = o.canvas ?? "#7a7a52"; g.fill(); ink(g, 7);
+  for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-310 + i * 100, -330 + bob); g.lineTo(-310 + i * 100, -100 + bob); g.lineWidth = 4; g.strokeStyle = "rgba(0,0,0,0.25)"; g.stroke(); }
+  g.beginPath(); g.rect(-320, -110 + bob, 640, 40); g.fillStyle = shadeHex(col, 0.8); g.fill(); ink(g, 6);
+  g.beginPath(); g.moveTo(110, -110 + bob); g.lineTo(110, -290 + bob); g.lineTo(220, -290 + bob); g.lineTo(240, -200 + bob); g.lineTo(310, -190 + bob); g.lineTo(316, -110 + bob); g.closePath(); g.fillStyle = col; g.fill(); ink(g, 7);
+  g.beginPath(); g.moveTo(130, -270 + bob); g.lineTo(205, -270 + bob); g.lineTo(220, -205 + bob); g.lineTo(130, -205 + bob); g.closePath(); g.fillStyle = "#9ab4c0"; g.fill(); ink(g, 5);
+  blob4(g, 306, -160 + bob, 12, 16, o.lights ? "#fff6c0" : "#d8d8c0", 4);
+  g.fillStyle = "#f2f0e0"; g.font = "900 46px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; if (o.star !== false) { g.save(); g.translate(170, -150 + bob); if (dir < 0) g.scale(-1, 1); g.fillText("★", 0, 0); g.restore(); }
+  for (const wx of [-220, -110, 220]) { g.save(); g.translate(wx, -50); g.beginPath(); g.arc(0, 0, 54, 0, Math.PI * 2); g.fillStyle = "#26262a"; g.fill(); ink(g, 6); g.beginPath(); g.arc(0, 0, 24, 0, Math.PI * 2); g.fillStyle = "#7a7a72"; g.fill(); ink(g, 4);
+    g.rotate(T * 9); for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 22); g.lineWidth = 4; g.stroke(); } g.restore(); }
+  g.restore();
+};
+/** 1960s single-engine propeller attack plane, side view facing +x; spinning prop; s=1 → ~700 px long */
+export const plane = (g, x, y, s = 1, T = 0, o = {}) => {
+  const dir = o.dir ?? 1, col = o.col ?? "#8a9488";
+  g.save(); g.translate(x, y); g.scale(s * dir, s); g.rotate(o.bank ?? 0);
+  g.beginPath(); g.moveTo(-330, -30); g.lineTo(-380, -150); g.lineTo(-300, -150); g.lineTo(-220, -30); g.closePath(); g.fillStyle = shadeHex(col, 0.85); g.fill(); ink(g, 6);
+  g.beginPath(); g.moveTo(320, -40); g.bezierCurveTo(300, -110, 100, -100, -340, -40); g.lineTo(-340, 0); g.bezierCurveTo(100, 40, 300, 40, 320, 10); g.closePath(); g.fillStyle = col; g.fill(); ink(g, 7);
+  g.beginPath(); g.ellipse(40, -70, 90, 42, 0, Math.PI, 0); g.closePath(); g.fillStyle = "#a8d0e8"; g.fill(); ink(g, 5); g.beginPath(); g.moveTo(20, -108); g.lineTo(20, -70); ink(g, 3);
+  g.beginPath(); g.ellipse(0, 6, 210, 26, 0.03, 0, Math.PI * 2); g.fillStyle = shadeHex(col, 0.75); g.fill(); ink(g, 6);
+  g.beginPath(); g.arc(-150, -18, 30, 0, Math.PI * 2); g.fillStyle = "#24408a"; g.fill(); ink(g, 4); g.fillStyle = "#fff"; g.font = "900 40px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("★", -150, -16);
+  g.beginPath(); g.ellipse(330, -15, 26, 34, 0, 0, Math.PI * 2); g.fillStyle = "#4a4a4a"; g.fill(); ink(g, 5);
+  g.beginPath(); g.ellipse(345, -15, 12, 130, 0, 0, Math.PI * 2); g.fillStyle = "rgba(220,220,220,0.35)"; g.fill();
+  const a = T * 40; g.beginPath(); g.moveTo(345, -15 + Math.sin(a) * 130); g.lineTo(345, -15 - Math.sin(a) * 130); g.lineWidth = 10; g.strokeStyle = "rgba(30,30,30,0.6)"; g.stroke();
+  for (const bx of [-60, 60]) { g.beginPath(); g.roundRect(bx - 40, 30, 80, 22, 10); g.fillStyle = "#5a5e58"; g.fill(); ink(g, 4); }
+  g.restore();
+};
+/** rescue helicopter, side view facing +x; o.cable = hoist cable length (px) with a sling seat */
+export const heli = (g, x, y, s = 1, T = 0, o = {}) => {
+  const dir = o.dir ?? 1, col = o.col ?? "#4f6a3a";
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  if (o.cable) { g.beginPath(); g.moveTo(60, 70); g.lineTo(60 + 6 * Math.sin(T * 2), 70 + o.cable); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.roundRect(40 + 6 * Math.sin(T * 2), 60 + o.cable, 40, 30, 8); g.fillStyle = "#e8c020"; g.fill(); ink(g, 4); }
+  g.beginPath(); g.moveTo(-120, -20); g.lineTo(-460, -40); g.lineTo(-460, -10); g.lineTo(-120, 30); g.closePath(); g.fillStyle = shadeHex(col, 0.9); g.fill(); ink(g, 6);
+  g.beginPath(); g.moveTo(-470, -40); g.lineTo(-500, -110); g.lineTo(-450, -110); g.lineTo(-440, -30); g.closePath(); g.fillStyle = col; g.fill(); ink(g, 5);
+  g.save(); g.translate(-470, -60); g.rotate(T * 30); g.beginPath(); g.moveTo(-50, 0); g.lineTo(50, 0); g.lineWidth = 8; g.strokeStyle = "rgba(30,30,30,0.6)"; g.stroke(); g.restore();
+  g.beginPath(); g.roundRect(-180, -110, 380, 190, [80, 120, 60, 40]); g.fillStyle = col; g.fill(); ink(g, 7);
+  g.beginPath(); g.roundRect(60, -90, 120, 80, [10, 60, 10, 10]); g.fillStyle = "#a8d0e8"; g.fill(); ink(g, 5);
+  g.beginPath(); g.rect(-80, -60, 100, 90); g.fillStyle = shadeHex(col, 0.6); g.fill(); ink(g, 4);
+  g.fillStyle = "#f2f0e0"; g.font = "900 34px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.save(); g.translate(-120, 10); if (dir < 0) g.scale(-1, 1); g.fillText("RESCUE", 0, 0); g.restore();
+  g.beginPath(); g.rect(-20, -140, 40, 30); g.fillStyle = "#3a3a3a"; g.fill(); ink(g, 4);
+  const L = 420 * Math.cos(T * 26); g.beginPath(); g.moveTo(-L, -148); g.lineTo(L, -148); g.lineWidth = 12; g.strokeStyle = "rgba(30,30,30,0.7)"; g.stroke();
+  g.beginPath(); g.ellipse(0, -148, 440, 14, 0, 0, Math.PI * 2); g.fillStyle = "rgba(200,200,200,0.25)"; g.fill();
+  for (const sx of [-110, 130]) { g.beginPath(); g.moveTo(sx, 80); g.lineTo(sx - 10, 110); ink(g, 5); } g.beginPath(); g.moveTo(-160, 110); g.lineTo(190, 110); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+  g.restore();
+};
+/** 1960s field radio receiver console: green phosphor scope showing coded pulses, dials, speaker; w = width */
+export const receiver = (g, x, y, w, T = 0, o = {}) => {
+  g.save(); g.translate(x, y); const h = w * 0.62, s = w / 600;
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 18 * s); g.fillStyle = o.col ?? "#5a6450"; g.fill(); ink(g, 7);
+  g.beginPath(); g.roundRect(-w / 2 + 30 * s, -h / 2 + 30 * s, w * 0.6, h * 0.62, 14 * s); g.fillStyle = "#0a1a10"; g.fill(); ink(g, 6);
+  const sx0 = -w / 2 + 40 * s, sw = w * 0.6 - 20 * s, sy = -h / 2 + 30 * s + h * 0.31;
+  g.save(); g.beginPath(); g.rect(sx0, -h / 2 + 34 * s, sw, h * 0.6); g.clip();
+  g.strokeStyle = "rgba(90,255,150,0.18)"; g.lineWidth = 2; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(sx0 + (i * sw) / 8, -h / 2); g.lineTo(sx0 + (i * sw) / 8, h / 2); g.stroke(); }
+  g.beginPath(); for (let i = 0; i <= 120; i++) { const xx = sx0 + (i / 120) * sw, ph = i / 120 * 6 - T * 3, code = ((Math.floor(ph) % 3 + 3) % 3) !== 1 && (ph % 1 + 1) % 1 < (Math.floor(ph) % 2 ? 0.25 : 0.6);
+    g.lineTo(xx, sy - (code && o.signal !== false ? 60 * s : 0) + 3 * Math.sin(i * 1.7 + T * 20)); }
+  g.lineWidth = 6 * s; g.strokeStyle = "#5aff96"; g.shadowColor = "#5aff96"; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0; g.restore();
+  for (let i = 0; i < 2; i++) { const dx = w * 0.3, dy = -h / 2 + 90 * s + i * 120 * s; blob4(g, dx, dy, 40 * s, 40 * s, "#2a2a2a", 5); g.save(); g.translate(dx, dy); g.rotate(T * (i ? -0.8 : 0.6) + i); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -32 * s); g.lineWidth = 5 * s; g.strokeStyle = "#f2f0e0"; g.stroke(); g.restore(); }
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(w * 0.18, h * 0.22 + i * 14 * s); g.lineTo(w * 0.42, h * 0.22 + i * 14 * s); g.lineWidth = 6 * s; g.strokeStyle = "#2a2e26"; g.stroke(); }
+  const on = Math.floor(T * 4) % 2 === 0; blob4(g, -w / 2 + 60 * s, h / 2 - 50 * s, 16 * s, 16 * s, on ? "#ff4a3a" : "#5a2222", 4);
+  g.fillStyle = "#f2f0e0"; g.font = `900 ${30 * s}px Montserrat`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(o.label ?? "SIGNAL", -w / 2 + 90 * s, h / 2 - 48 * s);
+  g.restore();
+};

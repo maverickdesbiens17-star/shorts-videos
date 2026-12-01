@@ -130,6 +130,19 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
   into a mouth (clipped at the lips); `MOUTH(x, hy, s)` = mouth position for `face()` = (x, hy + 50·s) (eye line is at hy).
 - Pitfalls: `face()` with s ≤ 1.6 still shows the legs — use s ≈ 1.9–2.3 for real close-ups; something held at the mouth hides the
   eyes in stills, so keep props to the side of the head; numpy SFX helpers must have equal lengths before adding (pad/slice).
+## Engine additions (poop-spy, 2026-12-01)
+- toon.js: hat `"boonie"` (floppy jungle boonie hat with foliage loops; `cap`, `band`), hat `"flight"` (1960s pilot helmet: hard shell,
+  dark visor band, ear cups, centre stripes; `cap`, `visor`, `stripe`).
+- paint.js: `dropping` (fake animal dropping hiding a transmitter: kind "tiger" grainy log / "dog" moss-crusted coil; `antenna` 0..1 with
+  blinking LED, `open` 0..1 lid lifts → batteries + circuit, `stink`, `flies`, cartoon `eyes` "open"/"wink", `shine`), `radioRings`,
+  `tiger` (side-view walking Bengal tiger, look calm/sniff/shock), `monkey` (sitting macaque, `shock`), `truck` (1960s cargo truck, spinning
+  wheels, night `lights` beam), `plane` (prop attack plane, spinning prop), `heli` (rescue helicopter, rotor blur, hoist `cable`),
+  `receiver` (field radio console with phosphor scope showing coded pulses).
+- main.js ideas: TWO AGENCIES / TWO VERSIONS structure with `dossier()` manila case-file label (FILE No., typed title, red TOP SECRET /
+  CLASSIFIED stamp) as the running device, `vsBadge()` starburst, `crosshair()` lock-on, `morse()` typed dots/dashes, `ripples()` ground
+  vibration ellipses + `boot()` prints, `calendar()` WEEK flip, `pedestal()` + `glassCase()` museum display; audio.py: spy-surf 112 bpm,
+  `spring()` reverb, `morse_()` beeps, `rotor()`, `prop()`, `rumble()`, `lock()`.
+- Pitfall: a hand/arm drawn as a thin coloured stroke reads as a pencil — draw a thick sleeve + fingers.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.
