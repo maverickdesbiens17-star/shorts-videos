@@ -515,6 +515,26 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
       for (let i = -6; i <= 6; i++) { const [x1, y1] = R([[cx + i * 8 * u, cut - 0.07 * HH]])[0], [x2, y2] = R([[cx + i * 8 * u, cut + 0.03 * HH]])[0]; p.stroke([[x1, y1], [x2, y2]], 1 * u, INK); }
       const [tx, ty] = R([[cx, crown - 6 * u]])[0]; p.ell(tx, ty, 11 * u, 10 * u, o.knot ?? "#f2eadc", 2.4 * u);
     }
+  } else if (o.hat === "wig") { // (2026-12-02) British court wig: off-white crown with rows of tight horizontal curls + curled side rolls (o.cap colour)
+    const col = o.cap ?? "#ece6d6", dk = shade(col, 0.82), cut = crown + 0.3 * HH;
+    const arc = hp.filter(([x, y]) => y < cut).map(([x, y]) => [cx + (x - cx) * 1.08, hc + (y - hc) * 1.08 - 2 * u]);
+    if (arc.length > 3) {
+      p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.3); p.poly(arc, null, ow);
+      p.clip(arc, () => { for (let r = 0; r < 4; r++) { const yy = crown + (0.02 + r * 0.075) * HH; for (let i = -6; i <= 6; i++) { const [x1, y1] = R([[cx + i * 15 * u + (r % 2) * 7 * u, yy]])[0]; p.arc(x1, y1, 7 * u, 4 * u, 0, 180, 1.4 * u, dk); } } });
+    }
+    for (const k of [-1, 1]) for (let r = 0; r < 3; r++) { // side rolls over the ears
+      const [x1, y1] = R([[cx + k * H.a * 1.02, hc - 0.16 * HH + r * 0.1 * HH]])[0];
+      p.ell(x1, y1, 13 * u, 8.5 * u, col, ow * 0.7); p.arc(x1, y1, 7 * u, 4 * u, 0, 180, 1.2 * u, dk);
+    }
+  } else if (o.hat === "bowler") { // (2026-12-02) bowler hat: round hard dome, short curled brim, ribbon (o.cap, o.band)
+    const col = o.cap ?? "#1f1c22", yb = crown + 0.2 * HH;
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.5 * W, 0.06 * HH, shade(col, 0.9), ow, 0, 360, (a * 180) / Math.PI);
+    const dome = []; for (let i = 0; i <= 16; i++) { const t = Math.PI + (i / 16) * Math.PI; dome.push([cx + Math.cos(t) * 0.36 * W, yb + Math.sin(t) * 0.4 * HH]); }
+    const body = R(dome); p.shadedFill(body, col, mul(col, SH_FELT), light, 0.36 * W, 0.4);
+    p.clip(body, () => p.band(R([[cx - 0.4 * W, yb - 0.06 * HH], [cx + 0.4 * W, yb - 0.06 * HH]]), o.band ?? "#3a3640", 0.07 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [hx, hy] = R([[cx - 0.14 * W, yb - 0.3 * HH]])[0]; p.ell(hx, hy, 6 * u, 3 * u, "rgba(255,255,255,0.25)", 0);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);

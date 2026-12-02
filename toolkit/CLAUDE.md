@@ -143,6 +143,20 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
   vibration ellipses + `boot()` prints, `calendar()` WEEK flip, `pedestal()` + `glassCase()` museum display; audio.py: spy-surf 112 bpm,
   `spring()` reverb, `morse_()` beeps, `rotor()`, `prop()`, `rumble()`, `lock()`.
 - Pitfall: a hand/arm drawn as a thin coloured stroke reads as a pencil — draw a thick sleeve + fingers.
+## Engine additions (pringles-court, 2026-12-02)
+- toon.js: hat `"wig"` (British court wig: curled crown rows + side rolls; `cap` colour) — judges/barristers = wig + `dress` robe +
+  white `tie`/`shirt` bands; hat `"bowler"` (round dome, short brim; `cap`, `band`).
+- paint.js: `crisp` (generic saddle-shaped stacked crisp, cartoon eyes/mouth, boxing `gloves`, `legs`, `cheer`), `crispTube` (unbranded
+  can, `open` stack, `label`), `potato` (face, `glow`), `gavel` (`strike` 0..1), `courtroom` (oak panels, scales crest, bench, `dim`),
+  `boxingRing` (spotlight, ropes, canvas `col`), `ringBell`, `bust` (marble philosopher), `clockTower`, `foodBasket`, `chipBag`,
+  `supermarket70s`, `voteBoard` (CHIP / CRISP / NEITHER style ending, `hi` lights the spoken option, -2 = cycle).
+- main.js ideas: THREE-ROUND BOUT structure — `roundCard(n)` + boxing bell + running `scoreTop(a, b)` LED scoreboard (flashes the
+  side that scores), `cardUp()` panel verdict card, `pctColumn()` percentage measuring column, `balance()` scale, `coinsRain()`,
+  `magnifier()`, `swirl()` twist transition, USA/UK split; ending = vote board (comments as votes). audio.py: courtroom-baroque
+  harpsichord (Alberti) / boxing groove / 70s funk clav sections, `gavel()`, `boxbell()`, `punch()`, `ooh()`, `kaching()`, `scratch()`, `add()`.
+- Keep big objects out of the caption band (y ≈ 1250–1450): labels under the caption get hidden.
+- Topic research 2026-12-02: Wrong Way Corrigan (15 Shorts in 2 days), army goat, whisky geese, cow shoes, wine bricks, turnspit dogs,
+  hair-powder & brick taxes, tomato case, Jaffa Cakes, X-Men tariff — all covered this week. Pringles VAT: ~9 Shorts, max 5k.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.
