@@ -1782,3 +1782,169 @@ export function voteBoard(g, x, y, s, T = 0, o = {}) {
     g.font = "900 110px Montserrat"; g.fillText(String.fromCharCode(65 + i), cx, 90); }
   g.restore();
 }
+
+// ================= (ebay-town, 2026-12-03) small-town California + early-2000s web =================
+/** tall coastal redwood: straight rust-red fluted trunk, narrow drooping layered crown. h = total height */
+export function redwood(g, x, y, h, T = 0, o = {}) {
+  const { col = "#2e5a3a", trunk = "#9a4a2e", sway = 0.012 } = o;
+  g.save(); g.translate(x, y); g.rotate(sway * Math.sin(T * 0.9 + x * 0.01));
+  const tw = h * 0.055;
+  g.beginPath(); g.moveTo(-tw, 0); g.lineTo(-tw * 0.35, -h * 0.98); g.lineTo(tw * 0.35, -h * 0.98); g.lineTo(tw, 0); g.closePath(); g.fillStyle = trunk; g.fill(); ink(g, Math.max(2, h * 0.008));
+  g.strokeStyle = shadeHex(trunk, 0.7); g.lineWidth = Math.max(1.5, h * 0.004); for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(i * tw * 0.5, 0); g.lineTo(i * tw * 0.15, -h * 0.6); g.stroke(); }
+  for (let i = 0; i < 7; i++) { const yy = -h * (0.32 + i * 0.1), w = h * (0.2 - i * 0.022);
+    g.beginPath(); g.moveTo(-w, yy + h * 0.03); g.quadraticCurveTo(-w * 0.5, yy - h * 0.07, 0, yy - h * 0.1); g.quadraticCurveTo(w * 0.5, yy - h * 0.07, w, yy + h * 0.03);
+    g.quadraticCurveTo(0, yy - h * 0.01, -w, yy + h * 0.03); g.closePath(); g.fillStyle = shadeHex(col, 0.85 + (i % 2) * 0.18); g.fill(); ink(g, Math.max(2, h * 0.006)); }
+  g.restore();
+}
+/** animated river band across the screen (x0..x1), top y, height hh */
+export function river(g, x0, x1, y, hh, T = 0, col = "#3a9ad0") {
+  g.beginPath(); g.moveTo(x0, y); for (let x = x0; x <= x1; x += 40) g.lineTo(x, y + 8 * Math.sin(x * 0.01 + T)); g.lineTo(x1, y + hh); g.lineTo(x0, y + hh); g.closePath();
+  const gr = g.createLinearGradient(0, y, 0, y + hh); gr.addColorStop(0, shadeHex(col, 1.15)); gr.addColorStop(1, shadeHex(col, 0.8)); g.fillStyle = gr; g.fill(); ink(g, 5);
+  g.strokeStyle = "rgba(255,255,255,0.7)"; g.lineWidth = 6; g.lineCap = "round";
+  for (let i = 0; i < 14; i++) { const xx = x0 + ((rnd(i, 7) * (x1 - x0) + T * 60) % (x1 - x0)), yy = y + 20 + rnd(i, 8) * (hh - 40); g.beginPath(); g.moveTo(xx, yy); g.lineTo(xx + 50, yy); g.stroke(); }
+}
+/** clapboard cottage with porch, chimney smoke. o: col, roof, door, lit (window glow 0..1), smoke, sign */
+export function cottage(g, x, y, s, T = 0, o = {}) {
+  const { col = "#f2e2c0", roof = "#7a3a2a", door = "#3a6a8a", lit = 0, smoke = true, sign = "" } = o;
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (smoke) for (let i = 0; i < 4; i++) { const k = (T * 0.5 + i / 4) % 1; g.beginPath(); g.arc(70 + k * 40, -330 - k * 200, 18 + k * 30, 0, Math.PI * 2); g.fillStyle = `rgba(240,240,240,${0.7 * (1 - k)})`; g.fill(); }
+  g.beginPath(); g.rect(55, -320, 40, 90); g.fillStyle = "#8a4a3a"; g.fill(); ink(g, 5);
+  g.beginPath(); g.rect(-130, -200, 260, 200); g.fillStyle = col; g.fill(); ink(g, 6);
+  g.strokeStyle = shadeHex(col, 0.85); g.lineWidth = 3; for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(-128, -200 + i * 25); g.lineTo(128, -200 + i * 25); g.stroke(); }
+  g.beginPath(); g.moveTo(-160, -195); g.lineTo(0, -310); g.lineTo(160, -195); g.closePath(); g.fillStyle = roof; g.fill(); ink(g, 6);
+  for (const wx of [-80, 80]) { g.beginPath(); g.rect(wx - 30, -160, 60, 55); g.fillStyle = lit ? `rgb(${255},${220 + 20 * lit | 0},${120})` : "#bfe0f2"; g.fill(); ink(g, 4); g.beginPath(); g.moveTo(wx, -160); g.lineTo(wx, -105); g.moveTo(wx - 30, -132); g.lineTo(wx + 30, -132); ink(g, 3); }
+  g.beginPath(); g.rect(-28, -95, 56, 95); g.fillStyle = door; g.fill(); ink(g, 4);
+  g.beginPath(); g.rect(-150, -70, 300, 16); g.fillStyle = shadeHex(roof, 1.2); g.fill(); ink(g, 4);
+  for (const px of [-140, 140]) { g.beginPath(); g.rect(px - 6, -60, 12, 60); g.fillStyle = "#f6f0dc"; g.fill(); ink(g, 3); }
+  if (sign) { g.font = "900 34px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = INK; g.fillText(sign, 0, -225); }
+  g.restore();
+}
+/** false-front wooden post office with flag on a pole (flag waves) */
+export function postOffice(g, x, y, s, T = 0, o = {}) {
+  const { col = "#d8a46a", trim = "#f6f0dc" } = o;
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.rect(-200, -320, 400, 320); g.fillStyle = col; g.fill(); ink(g, 7);
+  g.strokeStyle = shadeHex(col, 0.82); g.lineWidth = 3; for (let i = 1; i < 12; i++) { g.beginPath(); g.moveTo(-198, -320 + i * 26); g.lineTo(198, -320 + i * 26); g.stroke(); }
+  g.beginPath(); g.roundRect(-170, -300, 340, 80, 8); g.fillStyle = trim; g.fill(); ink(g, 5);
+  g.font = "900 50px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#2a3a6a"; g.fillText("POST OFFICE", 0, -258);
+  g.beginPath(); g.rect(-50, -170, 100, 170); g.fillStyle = "#5a3424"; g.fill(); ink(g, 5);
+  for (const wx of [-125, 125]) { g.beginPath(); g.rect(wx - 45, -180, 90, 100); g.fillStyle = "#bfe0f2"; g.fill(); ink(g, 4); }
+  g.beginPath(); g.rect(-230, -14, 460, 14); g.fillStyle = "#8a5a3a"; g.fill(); ink(g, 4);
+  // flag pole + waving stripes
+  g.beginPath(); g.moveTo(240, 0); g.lineTo(240, -520); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = "#d8d8d8"; g.stroke();
+  for (let r = 0; r < 7; r++) { g.beginPath(); for (let i = 0; i <= 10; i++) { const fx = 246 + i * 16, fy = -510 + r * 14 + 8 * Math.sin(T * 6 - i * 0.6) * (i / 10); i ? g.lineTo(fx, fy) : g.moveTo(fx, fy); }
+    for (let i = 10; i >= 0; i--) { const fx = 246 + i * 16, fy = -496 + r * 14 + 8 * Math.sin(T * 6 - i * 0.6) * (i / 10); g.lineTo(fx, fy); } g.closePath(); g.fillStyle = r % 2 ? "#ffffff" : "#c8323a"; g.fill(); }
+  g.beginPath(); for (let i = 0; i <= 5; i++) { const fx = 246 + i * 16, fy = -510 + 8 * Math.sin(T * 6 - i * 0.6) * (i / 10); i ? g.lineTo(fx, fy) : g.moveTo(fx, fy); } for (let i = 5; i >= 0; i--) { const fx = 246 + i * 16, fy = -468 + 8 * Math.sin(T * 6 - i * 0.6) * (i / 10); g.lineTo(fx, fy); } g.closePath(); g.fillStyle = "#2a3a8a"; g.fill();
+  g.restore();
+}
+/** rounded tombstone with a cross / RIP */
+export function tombstone(g, x, y, s, rot = 0, txt = "RIP") {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.beginPath(); g.moveTo(-60, 0); g.lineTo(-60, -110); g.arc(0, -110, 60, Math.PI, 0); g.lineTo(60, 0); g.closePath(); g.fillStyle = "#b8bcc8"; g.fill(); ink(g, 6);
+  g.font = "900 34px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#6a6e7a"; g.fillText(txt, 0, -95); g.restore();
+}
+/** old steel truss bridge from x0 to x1 at deck y */
+export function trussBridge(g, x0, x1, y, h = 160, col = "#5a6a7a") {
+  g.lineJoin = "round"; const n = Math.max(3, Math.round((x1 - x0) / 140)), dx = (x1 - x0) / n;
+  g.beginPath(); g.rect(x0, y, x1 - x0, 26); g.fillStyle = "#6a4a30"; g.fill(); ink(g, 5);
+  g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + dx, y - h); g.lineTo(x1 - dx, y - h); g.lineTo(x1, y);
+  for (let i = 1; i < n; i++) { g.moveTo(x0 + i * dx, y); g.lineTo(x0 + i * dx, y - h); }
+  for (let i = 1; i < n - 1; i++) { g.moveTo(x0 + i * dx, y - h); g.lineTo(x0 + (i + 1) * dx, y); g.moveTo(x0 + i * dx, y); g.lineTo(x0 + (i + 1) * dx, y - h); }
+  g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = col; g.stroke();
+}
+/** early-2000s beige CRT monitor on a desk with keyboard; draw(gg, sx, sy, sw, sh) paints the screen (clipped) */
+export function crt(g, x, y, s, T = 0, draw = null, o = {}) {
+  const { kb = true } = o;
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.moveTo(-250, -120); g.lineTo(250, -120); g.lineTo(190, 160); g.lineTo(-190, 160); g.closePath(); g.fillStyle = "#c8bfa4"; g.fill(); ink(g, 8);
+  g.beginPath(); g.roundRect(-340, -540, 680, 520, 36); g.fillStyle = "#e2dac2"; g.fill(); ink(g, 9);
+  g.beginPath(); g.roundRect(-290, -495, 580, 420, 26); g.fillStyle = "#1a1c22"; g.fill(); ink(g, 6);
+  g.save(); g.beginPath(); g.roundRect(-270, -478, 540, 386, 20); g.clip(); g.fillStyle = "#f6f6f2"; g.fillRect(-270, -478, 540, 386);
+  if (draw) draw(g, -270, -478, 540, 386); const gl = g.createLinearGradient(-270, -478, 270, -92); gl.addColorStop(0, "rgba(255,255,255,0.22)"); gl.addColorStop(0.5, "rgba(255,255,255,0)"); g.fillStyle = gl; g.fillRect(-270, -478, 540, 386);
+  g.fillStyle = "rgba(0,0,0,0.05)"; for (let i = 0; i < 386; i += 6) g.fillRect(-270, -478 + i, 540, 2); g.restore();
+  g.beginPath(); g.arc(250, -50, 9, 0, Math.PI * 2); g.fillStyle = Math.floor(T * 2) % 2 ? "#5af07a" : "#2aa04a"; g.fill(); ink(g, 3);
+  g.beginPath(); g.rect(-120, -20, 240, 60); g.fillStyle = "#d2c9ae"; g.fill(); ink(g, 6);
+  g.beginPath(); g.ellipse(0, 50, 220, 30, 0, 0, Math.PI * 2); g.fillStyle = "#d2c9ae"; g.fill(); ink(g, 6);
+  if (kb) { g.beginPath(); g.roundRect(-330, 90, 520, 110, 14); g.fillStyle = "#ddd5bc"; g.fill(); ink(g, 6);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 13; c++) { g.beginPath(); g.roundRect(-315 + c * 38, 104 + r * 30, 32, 24, 4); g.fillStyle = "#f0e8d2"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#8a8270"; g.stroke(); }
+    g.beginPath(); g.ellipse(270, 150, 42, 58, 0, 0, Math.PI * 2); g.fillStyle = "#e2dac2"; g.fill(); ink(g, 5); g.beginPath(); g.moveTo(270, 92); g.lineTo(270, 130); ink(g, 3); }
+  g.restore();
+}
+/** generic early-2000s auction web page (no real brand). o: title, bid, time, btn, press 0..1, thumb(gg,x,y,w,h), url, sold */
+export function auctionPage(g, x, y, w, h, T = 0, o = {}) {
+  const { title = "FOR SALE: ONE TOWN", bid = "$0", time = "2d 4h", btn = "BID NOW", press = 0, thumb = null, url = "www.online-auction.com", head = "ONLINE AUCTION", sold = 0, bidCol = "#1e9a3a" } = o;
+  g.save(); g.translate(x, y);
+  g.fillStyle = "#c8ccd8"; g.fillRect(0, 0, w, h * 0.09); g.fillStyle = INK; g.fillRect(0, h * 0.09 - 3, w, 3);
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(h * 0.045 + i * h * 0.05, h * 0.045, h * 0.016, 0, Math.PI * 2); g.fillStyle = ["#e05a4a", "#e8b43a", "#5ab45a"][i]; g.fill(); }
+  g.beginPath(); g.roundRect(h * 0.2, h * 0.018, w - h * 0.24, h * 0.055, 6); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#8a8e9a"; g.stroke();
+  g.font = `600 ${h * 0.033}px Montserrat`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#3a3e4a"; g.fillText(url, h * 0.22, h * 0.046);
+  g.fillStyle = "#1a3a9a"; g.fillRect(0, h * 0.09, w, h * 0.11); g.font = `900 ${h * 0.065}px Montserrat`; g.fillStyle = "#ffe14a"; g.fillText(head, w * 0.04, h * 0.147);
+  g.fillStyle = "#fff"; g.fillRect(0, h * 0.2, w, h * 0.8);
+  g.font = `900 ${Math.min(h * 0.062, (w * 0.92) / (title.length * 0.62))}px Montserrat`; g.fillStyle = "#1a3a9a"; g.fillText(title, w * 0.04, h * 0.27);
+  const tx = w * 0.04, ty = h * 0.33, tw = w * 0.46, th = h * 0.42; g.save(); g.beginPath(); g.rect(tx, ty, tw, th); g.clip(); g.fillStyle = "#9ad0f0"; g.fillRect(tx, ty, tw, th); if (thumb) thumb(g, tx, ty, tw, th); g.restore(); g.lineWidth = 4; g.strokeStyle = INK; g.strokeRect(tx, ty, tw, th);
+  const rx = w * 0.55; g.font = `700 ${h * 0.04}px Montserrat`; g.fillStyle = "#4a4e5a"; g.fillText("Current bid:", rx, h * 0.37);
+  g.font = `900 ${Math.min(h * 0.075, (w * 0.42) / (bid.length * 0.6))}px Montserrat`; g.fillStyle = bidCol; g.fillText(bid, rx, h * 0.45);
+  g.font = `700 ${h * 0.04}px Montserrat`; g.fillStyle = "#4a4e5a"; g.fillText("Time left: ", rx, h * 0.54); g.fillStyle = "#c82a2a"; g.fillText(time, rx + g.measureText("Time left: ").width, h * 0.54);
+  const bs = 1 - 0.08 * clamp(press, 0, 1); g.save(); g.translate(rx + w * 0.2, h * 0.66); g.scale(bs, bs);
+  g.beginPath(); g.roundRect(-w * 0.19, -h * 0.055, w * 0.38, h * 0.11, h * 0.03); g.fillStyle = press > 0 ? "#ffb02a" : "#ffd23a"; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.font = `900 ${h * 0.05}px Montserrat`; g.textAlign = "center"; g.fillStyle = INK; g.fillText(btn, 0, 2); g.restore();
+  g.textAlign = "left"; g.fillStyle = "#c8ccd8"; for (let i = 0; i < 3; i++) g.fillRect(w * 0.04, h * (0.8 + i * 0.055), w * (0.9 - i * 0.18), h * 0.025);
+  if (sold > 0) { g.save(); g.translate(w * 0.5, h * 0.55); g.rotate(-0.18); const k = sold < 1 ? lerp(2.2, 1, easeOut(sold)) : 1; g.scale(k, k); g.globalAlpha = clamp(sold * 2, 0, 1);
+    g.font = `900 ${h * 0.16}px Montserrat`; g.textAlign = "center"; const sw = g.measureText("SOLD!").width + 60; g.lineWidth = 12; g.strokeStyle = "#d8323a"; g.strokeRect(-sw / 2, -h * 0.11, sw, h * 0.22); g.fillStyle = "#d8323a"; g.fillText("SOLD!", 0, 6); g.restore(); }
+  g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(0, 0, w, h);
+  g.restore();
+}
+/** white mouse-pointer arrow (Win98 style); click 0..1 draws click rings */
+export function cursorArrow(g, x, y, s, click = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (click > 0 && click < 1) { g.globalAlpha = 1 - click; g.lineWidth = 6; g.strokeStyle = "#ffe14a"; for (let i = 0; i < 2; i++) { g.beginPath(); g.arc(0, 0, 20 + click * (60 + i * 40), 0, Math.PI * 2); g.stroke(); } g.globalAlpha = 1; }
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 90); g.lineTo(22, 70); g.lineTo(38, 104); g.lineTo(52, 97); g.lineTo(36, 64); g.lineTo(64, 64); g.closePath(); g.fillStyle = "#fff"; g.fill(); ink(g, 6);
+  g.restore();
+}
+/** realtor-style FOR SALE sign on a post (sign swings; pop 0..1 = hammered in from above) */
+export function forSale(g, x, y, s, T = 0, o = {}) {
+  const { txt = "FOR SALE", sub = "", col = "#d8323a", swing = 1, pop = 1 } = o;
+  if (pop <= 0) return; g.save(); g.translate(x, y - (1 - clamp(pop, 0, 1)) * 500); g.scale(s, s);
+  g.beginPath(); g.rect(-14, -420, 28, 420); g.fillStyle = "#f6f0dc"; g.fill(); ink(g, 6);
+  g.beginPath(); g.rect(-14, -400, 230, 24); g.fillStyle = "#f6f0dc"; g.fill(); ink(g, 5);
+  g.save(); g.translate(110, -376); g.rotate(0.08 * swing * Math.sin(T * 3));
+  for (const hx of [-80, 80]) { g.beginPath(); g.moveTo(hx, 0); g.lineTo(hx, 30); ink(g, 4); }
+  g.beginPath(); g.roundRect(-150, 30, 300, 190, 10); g.fillStyle = "#fff"; g.fill(); ink(g, 7); g.beginPath(); g.roundRect(-136, 44, 272, 162, 6); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
+  g.font = `900 ${txt.length > 8 ? 46 : 54}px Montserrat`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = col; const ws = txt.split(" "); if (ws.length === 2) { g.fillText(ws[0], 0, 100); g.fillText(ws[1], 0, 152); } else g.fillText(txt, 0, 125);
+  if (sub) { g.font = "800 28px Montserrat"; g.fillStyle = INK; g.fillText(sub, 0, 190); }
+  g.restore(); g.restore();
+}
+/** swinging paper price tag with string; txt big */
+export function priceTag(g, x, y, s, T = 0, txt = "$1", o = {}) {
+  const { col = "#ffe14a", tc = INK, rot = 0 } = o;
+  g.save(); g.translate(x, y); g.rotate(rot + 0.1 * Math.sin(T * 2.4)); g.scale(s, s);
+  g.font = "900 110px Montserrat"; const w = Math.max(260, g.measureText(txt).width + 120);
+  g.beginPath(); g.moveTo(-w / 2, -40); g.lineTo(-w / 2 + 70, -70); g.lineTo(w / 2, -70); g.lineTo(w / 2, 110); g.lineTo(-w / 2 + 70, 110); g.lineTo(-w / 2, 80); g.closePath(); g.fillStyle = col; g.fill(); ink(g, 8);
+  g.beginPath(); g.arc(-w / 2 + 40, 20, 14, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); ink(g, 4);
+  g.beginPath(); g.moveTo(-w / 2 + 40, 20); g.quadraticCurveTo(-w / 2 - 20, -90, -w / 2 + 10, -200); ink(g, 5);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = tc; g.fillText(txt, 30, 22); g.restore();
+}
+/** green highway town sign: name + POP. line */
+export function townSign(g, x, y, s, name = "TOWN", pop = "") {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  for (const px of [-150, 150]) { g.beginPath(); g.rect(px - 10, -120, 20, 340); g.fillStyle = "#9aa0aa"; g.fill(); ink(g, 5); }
+  g.font = "800 84px Montserrat"; const w = Math.max(460, g.measureText(name).width + 90);
+  g.beginPath(); g.roundRect(-w / 2, -330, w, pop ? 260 : 170, 22); g.fillStyle = "#1f7a4a"; g.fill(); ink(g, 8); g.beginPath(); g.roundRect(-w / 2 + 14, -316, w - 28, (pop ? 260 : 170) - 28, 14); g.lineWidth = 6; g.strokeStyle = "#fff"; g.stroke();
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.fillText(name, 0, -240); if (pop) { g.font = "800 64px Montserrat"; g.fillText(pop, 0, -140); }
+  g.restore();
+}
+/** open empty wallet with a little moth fluttering out (open 0..1) */
+export function wallet(g, x, y, s, T = 0, open = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.roundRect(-150, -10, 300, 170, 20); g.fillStyle = "#6a3a22"; g.fill(); ink(g, 7);
+  g.save(); g.translate(0, -10); g.scale(1, Math.cos(clamp(open, 0, 1) * 2.6)); g.beginPath(); g.roundRect(-150, -170, 300, 170, 20); g.fillStyle = "#7a4a2a"; g.fill(); ink(g, 7); g.restore();
+  g.beginPath(); g.roundRect(-120, 10, 240, 40, 8); g.fillStyle = "#4a2414"; g.fill();
+  if (open > 0.5) { const k = (T * 0.8) % 1, mx = 40 * Math.sin(T * 5), my = -60 - k * 260; g.save(); g.translate(mx, my); const f = Math.abs(Math.sin(T * 18));
+    g.beginPath(); g.ellipse(-22, 0, 24, 16 * f + 3, -0.3, 0, Math.PI * 2); g.ellipse(22, 0, 24, 16 * f + 3, 0.3, 0, Math.PI * 2); g.fillStyle = "#d8ccb0"; g.fill(); ink(g, 3); g.beginPath(); g.ellipse(0, 0, 7, 16, 0, 0, Math.PI * 2); g.fillStyle = "#8a7a5a"; g.fill(); ink(g, 3); g.restore(); }
+  g.restore();
+}
+/** California outline, normalised 0..1 (x: west→east, y: north→south) */
+export const CALI = [[0.02, 0.0], [0.47, 0.0], [0.47, 0.37], [0.97, 0.79], [0.98, 0.82], [0.93, 0.87], [0.9, 0.99], [0.62, 1.0], [0.6, 0.95], [0.52, 0.88], [0.43, 0.84], [0.36, 0.8], [0.33, 0.73], [0.25, 0.67], [0.2, 0.6], [0.18, 0.52], [0.13, 0.47], [0.1, 0.42], [0.1, 0.36], [0.06, 0.3], [0.06, 0.22], [0.0, 0.14], [0.03, 0.07]];
+export function california(g, x, y, w, h, col = "#e8c46a") {
+  g.beginPath(); CALI.forEach(([a, b], i) => (i ? g.lineTo(x + a * w, y + b * h) : g.moveTo(x + a * w, y + b * h))); g.closePath(); g.fillStyle = col; g.fill(); ink(g, 8);
+}

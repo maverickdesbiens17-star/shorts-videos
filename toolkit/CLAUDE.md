@@ -157,6 +157,18 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
 - Keep big objects out of the caption band (y ≈ 1250–1450): labels under the caption get hidden.
 - Topic research 2026-12-02: Wrong Way Corrigan (15 Shorts in 2 days), army goat, whisky geese, cow shoes, wine bricks, turnspit dogs,
   hair-powder & brick taxes, tomato case, Jaffa Cakes, X-Men tariff — all covered this week. Pringles VAT: ~9 Shorts, max 5k.
+## Engine additions (ebay-town, 2026-12-03)
+- paint.js: `redwood` (tall coastal redwood, rust fluted trunk, layered crown, sways), `river` (animated band with ripples), `cottage`
+  (clapboard house: porch, chimney smoke, `lit` windows), `postOffice` (false-front + waving striped flag), `tombstone`, `trussBridge`,
+  `crt` (beige 2002 CRT monitor + keyboard + mouse; `draw(gg, x, y, w, h)` paints the clipped screen with scanlines), `auctionPage`
+  (generic early-2000s auction web page — NO real brand logo: title, `thumb` picture callback, current bid, time left, BID button `press`,
+  `sold` stamp), `cursorArrow` (Win98 pointer, `click` rings), `forSale` realtor sign (`pop` = hammered in), `priceTag` (swinging tag),
+  `townSign` (green highway sign + POP.), `wallet` (empty, moth flies out), `california` + `CALI` outline.
+- main.js ideas: PRICE-HISTORY LOOP structure — running stock-ticker `chart(n, k)` that adds one sale per act (crossed-out first point =
+  deal that never closed), `calFlip(from, to, k)` tear-off YEAR calendar between acts, town shrunk into a picture and dropped into a
+  shopping cart, the scene living inside the CRT screen (`townThumb`) for "on the internet"; audio.py: Americana banjo rolls 108 bpm G,
+  auction tension section, slide-guitar sad turn, `modem()` dial-up, `keys()`, `caw()`, `rattle()`, `flutter()`.
+- Pitfall: a story `bird()`/helper defined in an older main.js is not in the engine — copy it or the page throws at render time.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.
