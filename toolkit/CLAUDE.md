@@ -169,6 +169,19 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
   shopping cart, the scene living inside the CRT screen (`townThumb`) for "on the internet"; audio.py: Americana banjo rolls 108 bpm G,
   auction tension section, slide-guitar sad turn, `modem()` dial-up, `keys()`, `caw()`, `rattle()`, `flutter()`.
 - Pitfall: a story `bird()`/helper defined in an older main.js is not in the engine — copy it or the page throws at render time.
+## Engine additions (hatpin-panic, 2026-12-04)
+- toon.js: hat `"picture"` (Edwardian picture hat: pompadour hair in `o.hair`, huge tilted brim, low crown in `o.cap`, silk roses
+  `o.flowers`, curling ostrich `o.plume`, and a steel HATPIN through the crown: `o.pin` length factor 0..2, `o.pinHead` colour);
+  `opts.held` now also works with poses `"point"` and `"cheer"` (prop drawn in the raised hand — hatpin raised like a sword).
+- paint.js: `hatpin` (long steel pin, jewelled head, `glint` 0..1 shine travelling along it), `ruler` (inch ruler, red `mark`),
+  `gaslamp` (lit glow), `brownstones` (NY row houses, `dusk` lit windows), `flatiron` (1902 wedge skyscraper), `stage` (horse-drawn
+  Fifth Avenue omnibus, rolling wheels, `inside` window callback), `sunflower`, `kangaroo` (hop phase), `australia` + `AUSTRALIA`
+  outline, `councilRoom` (1910 council chamber with a public gallery rail).
+- main.js ideas: COLD OPEN ON THE LAW (frame 1 = men cowering from a giant glinting hatpin) → POCKET-WATCH REWIND (`watch()` gilt watch,
+  hands spin back, year swaps) → story → the watch winds FORWARD back to the chamber (callback); `ordinance()` city-ordinance document
+  label, `quoteCard()` typewriter quote, `galleryWomen()` row of shouting heads, split-screen "BANNED vs FREE" moral; audio.py:
+  ragtime stride piano 100 bpm F major, chromatic panic tremolo, council stomp, `shing()` steel glint, `clop()` hooves, `boing()`.
+- Pitfall: a background `&` job inside a Bash call dies when the call returns — run tts.py in the foreground (~45 s).
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

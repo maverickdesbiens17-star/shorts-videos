@@ -535,6 +535,29 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
     p.clip(body, () => p.band(R([[cx - 0.4 * W, yb - 0.06 * HH], [cx + 0.4 * W, yb - 0.06 * HH]]), o.band ?? "#3a3640", 0.07 * HH, 0.8 * u));
     p.poly(body, null, ow);
     const [hx, hy] = R([[cx - 0.14 * W, yb - 0.3 * HH]])[0]; p.ell(hx, hy, 6 * u, 3 * u, "rgba(255,255,255,0.25)", 0);
+  } else if (o.hat === "picture") { // (2026-12-04) Edwardian "picture hat": pompadour hair (o.hair) under a huge tilted brim, low crown,
+    // silk roses (o.flowers), curling ostrich plume (o.plume), and a long steel HATPIN through the crown (o.pin = length factor, 0 = none; o.pinHead colour)
+    const col = o.cap ?? "#6a3a5a", cut = crown + 0.46 * HH, deg = (a * 180) / Math.PI;
+    const hair = hp.filter(([x, y]) => y < cut).map(([x, y]) => [cx + (x - cx) * 1.08, hc + (y - hc) * 1.08]);
+    if (hair.length > 3 && o.hair) { p.shadedFill(hair, o.hair, mul(o.hair, SH_FELT), light, H.a, 0.35); p.poly(hair, null, ow); for (const k of [-1, 1]) p.stroke(R([[cx + k * 30 * u, crown + 0.3 * HH], [cx + k * 12 * u, cut - 0.02 * HH]]), 1.2 * u); }
+    const yb = crown + 0.16 * HH, ht = 0.26 * HH, wb = 0.36 * W;
+    const pin = o.pin ?? 0;
+    const pinDraw = (behind) => { if (!pin) return; const L = 0.62 * W * pin; const A = R([[cx - 0.22 * W - (behind ? 0 : 0), yb - 0.17 * HH]])[0], B = R([[cx + 0.2 * W + L, yb - 0.3 * HH]])[0];
+      if (behind) return; p.stroke([A, B], 4.2 * u, INK); p.stroke([A, B], 2.4 * u, "#d8dde6"); { const a1 = lerp2(A, B, 0.3), b1 = lerp2(A, B, 0.9); p.stroke([[a1[0], a1[1] - 0.6 * u], [b1[0], b1[1] - 0.6 * u]], 0.8 * u, "#ffffff"); }
+      p.ell(A[0], A[1], 7.5 * u, 7.5 * u, o.pinHead ?? "#f4f0ff", 2.2 * u); p.ell(A[0] - 2 * u, A[1] - 2.5 * u, 2.2 * u, 2 * u, "#ffffff", 0); };
+    const brim = []; for (let i = 0; i <= 28; i++) { const t = (i / 28) * Math.PI * 2; brim.push([cx + 6 * u + Math.cos(t) * 0.98 * W, yb + 4 * u + Math.sin(t) * 0.12 * HH - Math.cos(t) * 0.05 * HH]); }
+    const Rb = R(brim); p.shadedFill(Rb, shade(col, 0.9), mul(col, SH_FELT), light, 0.98 * W, 0.4); p.poly(Rb, null, ow);
+    const dome = []; for (let i = 0; i <= 16; i++) { const t = Math.PI + (i / 16) * Math.PI; dome.push([cx + Math.cos(t) * wb, yb + Math.sin(t) * ht]); }
+    const body = R([...sag(yb, wb).reverse(), ...dome.slice(1)]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(body, () => p.band(R([[cx - wb - 4 * u, yb - 0.06 * HH], [cx + wb + 4 * u, yb - 0.06 * HH]]), o.band ?? "#f2e6d8", 0.08 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    if (o.plume) { const pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14; pts.push([cx - 0.15 * W - t * 0.75 * W, yb - 0.18 * HH - Math.sin(t * Math.PI * 0.9) * 0.36 * HH + t * t * 0.2 * HH]); }
+      const Rp = R(pts); for (let i = 0; i < Rp.length; i++) { const r = (11 - Math.abs(i - 6) * 0.9) * u; p.ell(Rp[i][0], Rp[i][1], Math.max(r, 3 * u), Math.max(r * 0.7, 2 * u), o.plume, 0); }
+      p.stroke(Rp, 1.4 * u, shade(o.plume, 0.7)); }
+    for (const [dx, dy, r] of [[0.28, -0.04, 12], [0.44, 0.0, 10], [0.15, 0.02, 9]]) { const [fx, fy] = R([[cx + dx * W, yb + dy * HH]])[0]; const fc = o.flowers ?? "#e8708a";
+      p.ell(fx, fy, r * u, r * u, fc, 2 * u); p.arc(fx, fy, r * 0.55 * u, r * 0.5 * u, 30, 330, 1.2 * u, shade(fc, 0.7)); p.ell(fx - r * 0.9 * u, fy + r * 0.6 * u, 6 * u, 3 * u, "#6a9a5a", 1.4 * u, 0, 360, deg - 20); }
+    pinDraw(false);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -768,6 +791,9 @@ export const bodyFront = (p     , o        , opts           ) => {
   if (pose === "hold" && opts.held && mode !== "sit" && mode !== "fall") {
     const [x0, y0] = p.P(tcx, chin + 0.6 * HH); p.g.save(); opts.held(p.g, x0, y0, u); p.g.restore();
     for (const side of [-1, 1]) { const a = arms[side < 0 ? 0 : arms.length - 1]; p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); }
+  }
+  if ((pose === "point" || pose === "cheer") && opts.held && mode !== "sit" && mode !== "fall") { // (2026-12-04) held prop in the raised/pointing hand
+    const a = arms[arms.length - 1], [x0, y0] = p.P(a.pts[2][0], a.pts[2][1]); p.g.save(); opts.held(p.g, x0, y0, u); p.g.restore();
   }
   if (pose === "give" && opts.held && mode !== "sit" && mode !== "fall") {
     const a = arms[arms.length - 1], [x0, y0] = p.P(a.pts[2][0], a.pts[2][1]); p.g.save(); opts.held(p.g, x0, y0, u); p.g.restore();
