@@ -1,0 +1,14 @@
+England once banned hot cross buns, except at funerals.|0.35
+In 1592, London's market clerk outlawed spiced buns.|0.3
+But the law had three loopholes.|0.3
+Number three: Christmas.|0.25
+Number two: Good Friday.|0.25
+Number one: a funeral.|0.4
+Any other day, your buns went to the poor.|0.3
+Officials said they were too special for ordinary days.|0.3
+And people believed they were magic.|0.25
+A Good Friday bun never went moldy, stopped kitchen fires, and saved sailors from shipwrecks.|0.35
+So Londoners simply baked them in secret at home.|0.35
+Today, a London pub still hangs a new bun every Good Friday.|0.35
+Ban something special, and people only want it more.|0.3
+Would you sneak a bun into a funeral?|0.5

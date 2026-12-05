@@ -182,6 +182,24 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
   label, `quoteCard()` typewriter quote, `galleryWomen()` row of shouting heads, split-screen "BANNED vs FREE" moral; audio.py:
   ragtime stride piano 100 bpm F major, chromatic panic tremolo, council stomp, `shing()` steel glint, `clop()` hooves, `boing()`.
 - Pitfall: a background `&` job inside a Bash call dies when the call returns — run tts.py in the foreground (~45 s).
+## Engine additions (bun-ban, 2026-12-05)
+- toon.js: hats `"tudor"` (Elizabethan flat bonnet: wide soft tilted brim, puffed crown, gold button `band`, feather `plume`, `plume:false`
+  for mourners), `"coif"` (white linen cap: forehead band + side flaps + chin ties; `o.hair` fringe), `"baker"` (puffy linen cap),
+  `"sailor"` (modern navy rating's cap: white top, black band + peak). Elizabethans = `tudor`/`coif` + `o.ruff`.
+- paint.js: `bun` (glossy hot cross bun: piped cross, raisins, cartoon `expr` happy/shock/scared/wink/smug/sleep, `glow` magic aura,
+  `mold` green fuzz, `old` blackened/cracked, `bounce`), `bunNet` (net of old buns hanging from a hook, `fresh` index = smiling new bun),
+  `tudorStreet` (jettied timber-framed houses, leaded diamond windows, bun shop signs, cobbles; `dusk` lit windows), `marketStall`,
+  `bakeOven` (domed brick oven, glowing mouth + smoke), `coffin` (pall, brass handles, optional `bun` on the lid), `churchyard`
+  (tower with swinging `ring` bell, nave, yew, tombstones, `lit`), `holly`, `candle`, `pubInterior` (panels, beam, bar counter).
+- main.js ideas: LOOPHOLE COUNTDOWN structure — `decree()` parchment scroll (rolled ends, wax seal) that gets three holes punched in it
+  ("loopholes", numbered 3-2-1) and `iris()` zooms THROUGH a hole into each exception scene; `badge(n)` "LOOPHOLE #n" keyhole pill;
+  `calGrid()` week of day-cards crossed out; split "REGULAR vs GOOD FRIDAY" mold test; `hands()` crowd of reaching arms; `rope()` +
+  `pedestal()` museum display for "forbidden fruit". audio.py: Elizabethan lute + recorder galliard 3/4 116 bpm D major, tolling bell
+  funeral drone, storm (thunder/wind), tiptoe pizzicato secret section, `tollbell()`, `jingle()`, `squelch()`, `unroll()`, `steps()`.
+- Pitfall: `held` props in pose "hold" sit at belly height and look tiny — use r ≈ 15-22 (×u) or pose "point" with `pointUp` to lift them.
+- Topic research 2026-12-05: pinball ban NYC (4 Shorts in 3 days), snail telegraph, toothpick/Harvard students, pineapple rental
+  (10 Shorts this week), Cusco guinea-pig Last Supper, Red Flag Act, first speeding ticket 8 mph (10 Shorts in 2 days), Farallon egg war,
+  Christmas ban 1647 / plum-pudding riot (10+ this week) — all saturated. Hot cross bun ban 1592: a few Shorts in Sept 2026 only.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

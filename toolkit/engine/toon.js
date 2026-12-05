@@ -558,6 +558,38 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
     for (const [dx, dy, r] of [[0.28, -0.04, 12], [0.44, 0.0, 10], [0.15, 0.02, 9]]) { const [fx, fy] = R([[cx + dx * W, yb + dy * HH]])[0]; const fc = o.flowers ?? "#e8708a";
       p.ell(fx, fy, r * u, r * u, fc, 2 * u); p.arc(fx, fy, r * 0.55 * u, r * 0.5 * u, 30, 330, 1.2 * u, shade(fc, 0.7)); p.ell(fx - r * 0.9 * u, fy + r * 0.6 * u, 6 * u, 3 * u, "#6a9a5a", 1.4 * u, 0, 360, deg - 20); }
     pinDraw(false);
+  } else if (o.hat === "tudor") { // (2026-12-05) Tudor flat bonnet: soft wide tilted brim, low puffed crown, feather (o.cap, o.band, o.plume)
+    const col = o.cap ?? "#1f1a22", yb = crown + 0.22 * HH, wb = 0.5 * W;
+    const [bx, by] = R([[cx + 4 * u, yb]])[0];
+    p.ell(bx, by, wb * 1.12, 0.085 * HH, shade(col, 1.15), ow, 0, 360, (a * 180) / Math.PI - 6);
+    const [cx2, cy2] = R([[cx + 2 * u, yb - 0.1 * HH]])[0];
+    p.ell(cx2, cy2, wb * 0.78, 0.13 * HH, col, ow, 0, 360, (a * 180) / Math.PI - 6);
+    p.arc(cx2, cy2 + 0.02 * HH, wb * 0.6, 0.06 * HH, 200, 340, 1.4 * u, shade(col, 1.4));
+    const [bx2, by2] = R([[cx + 0.34 * W, yb - 0.06 * HH]])[0]; p.ell(bx2, by2, 7 * u, 7 * u, o.band ?? "#e8c040", 1.8 * u);
+    if (o.plume !== false) { const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([cx + 0.36 * W + t * 0.28 * W, yb - 0.08 * HH - Math.sin(t * 2.2) * 0.3 * HH]); }
+      const Rp = R(pts); for (let i = 0; i < Rp.length; i++) { const r = (9 - Math.abs(i - 5) * 0.7) * u; p.ell(Rp[i][0], Rp[i][1], Math.max(r, 3 * u), Math.max(r * 0.7, 2 * u), o.plume ?? "#f4f0e6", 0); }
+      p.stroke(Rp, 1.3 * u, shade(o.plume ?? "#f4f0e6", 0.7)); }
+  } else if (o.hat === "coif") { // (2026-12-05) Tudor linen coif: white cap hugging the head down to the ears, tied under the chin (o.cap, o.hair fringe)
+    const col = o.cap ?? "#f6f2e8", cut = crown + 0.4 * HH;
+    const arc = hp.filter(([x, y]) => y < cut).map(([x, y]) => [cx + (x - cx) * 1.07, hc + (y - hc) * 1.07 - 1 * u]);
+    if (arc.length > 3) {
+      p.shadedFill(arc, col, mul(col, [0.86, 0.86, 0.9]), light, H.a, 0.35); p.poly(arc, null, ow);
+      if (o.hair) p.band(R([[cx - H.a * 0.75, cut - 0.03 * HH], [cx + H.a * 0.75, cut - 0.03 * HH]]), o.hair, 0.05 * HH, 0.6 * u, "round");
+      p.stroke(R([[cx - H.a * 0.9, crown + 0.2 * HH], [cx, crown + 0.15 * HH], [cx + H.a * 0.9, crown + 0.2 * HH]]), 2.2 * u, shade(col, 0.75));
+      for (const k of [-1, 1]) { const fl = R([[cx + k * H.a * 1.07, cut - 0.06 * HH], [cx + k * H.a * 1.12, hc + H.b * 0.55], [cx + k * H.a * 0.86, hc + H.b * 0.62], [cx + k * H.a * 0.9, cut]]); p.poly(fl, col, ow * 0.8); }
+      for (const k of [-1, 1]) p.stroke(R([[cx + k * H.a * 0.9, hc + H.b * 0.6], [cx + k * H.a * 0.45, hc + H.b * 1.02]]), 2.6 * u, shade(col, 0.82));
+    }
+  } else if (o.hat === "baker") { // (2026-12-05) puffy linen baker's cap (o.cap)
+    const col = o.cap ?? "#fbf8f0", yb = crown + 0.24 * HH;
+    const [bx, by] = R([[cx, yb - 0.22 * HH]])[0];
+    p.ell(bx, by, 0.5 * W, 0.26 * HH, col, ow, 0, 360, (a * 180) / Math.PI);
+    p.arc(bx - 0.18 * W, by, 0.12 * W, 0.18 * HH, 230, 320, 1.2 * u, shade(col, 0.8)); p.arc(bx + 0.18 * W, by, 0.12 * W, 0.18 * HH, 220, 310, 1.2 * u, shade(col, 0.8));
+    p.band(R([[cx - H.a * 1.02, yb], [cx + H.a * 1.02, yb]]), shade(col, 0.92), 0.1 * HH, ow * 0.8, "round");
+  } else if (o.hat === "sailor") { // (2026-12-05) modern navy rating's cap: white flat top, black band, small black peak (o.cap, o.band)
+    const col = o.cap ?? "#ffffff", yb = crown + 0.22 * HH;
+    const [px, py] = R([[cx + 6 * u, yb + 0.05 * HH]])[0]; p.ell(px, py, 0.3 * W, 0.05 * HH, "#16161c", ow * 0.7, 0, 180, (a * 180) / Math.PI);
+    p.band(R([[cx - H.a * 1.0, yb - 0.02 * HH], [cx + H.a * 1.0, yb - 0.02 * HH]]), o.band ?? "#16161c", 0.12 * HH, ow * 0.8, "butt");
+    const [tx, ty] = R([[cx, yb - 0.13 * HH]])[0]; p.ell(tx, ty, H.a * 1.22, 0.075 * HH, col, ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -813,7 +845,7 @@ export const bodyFront = (p     , o        , opts           ) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
-  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "guapi" && o.hat !== "tuque" && o.hat !== "bald";
+  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "guapi" && o.hat !== "tuque" && o.hat !== "bald" && o.hat !== "coif";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.beard);
   { // (2026-11-28) Victorian extras: o.sideburns (mutton chops / side fringe colour, also used by hat "bald"), o.glasses (round spectacles)
     const u = W / 100;
@@ -942,7 +974,7 @@ export const bodySide = (p     , o        , opts          ) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
-  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "guapi" && o.hat !== "tuque" && o.hat !== "bald";
+  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "guapi" && o.hat !== "tuque" && o.hat !== "bald" && o.hat !== "coif";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
 };
