@@ -32,6 +32,19 @@ feed stopped pushing them (Instagram fell the same way → the content is the ma
   metrics "views,engagedViews,averageViewDuration,averageViewPercentage,likes,subscribersGained" (lags ~2 days).
   Targets ≥ 65 % viewed, ≥ 60 % engaged; log in memory /areas/sujets-videos.md and learn from best vs worst.
 
+## RETENTION FIX (owner, 2026-12-05: "the videos don't work well enough, improve it") — overrides VIEWS FIX where they differ
+YouTube Analytics (97 % of our views come from the Shorts feed): retention curves of Pringles and goldfish stay > 100 % for the
+first ~4 s (the hook works, people even rewatch it) then CRASH between ~10 % and ~20 % of the video (seconds 4-9: 1.12 → 0.80 and
+1.10 → 0.67); relativeRetentionPerformance is only 0.32-0.45 in the first half = worse than most Shorts of the same length. That
+moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London's market clerk…"). Rules from now on:
+- SENTENCE 2 NEVER STARTS WITH A DATE, PLACE OR NAME. It escalates the hook (a crazier detail, a stake, a "but") — dates/places go
+  on screen as stamps, or are spoken later in a short clause. Seconds 3-10 must contain the most surprising image after the hook.
+- OPEN LOOP by second 6: promise the twist ("…and the reason is even weirder", "but that's not the strangest part").
+- LENGTH 30-38 s (about 80-100 words). The last 10 % also leaks: cut the outro to one line.
+- First 10 s: a new picture every ≤ 1 s, camera always moving.
+- LOOP ENDING: the last line + last shot lead straight back into the first frame/sentence so replays count (e.g. end on the
+  same image as frame 1, question answered by the hook).
+- Before rendering, read the script aloud in your head as a viewer: if any sentence 2-4 could be skipped, cut or replace it.
 ## Quality bar (built in war-of-the-bucket v3 — reuse these helpers from its main.js)
 - ~30 shots for 40 s: a new picture every 1–2 s, sub-cuts on key words; `SHOTS = [[start, fn], ...]`.
 - Face close-ups with `face()`; talking/shouting mouths with `talk(T, "shout", "stern")`;
