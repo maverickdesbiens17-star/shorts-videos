@@ -2227,3 +2227,106 @@ export function pubInterior(g, W, H, T = 0, o = {}) {
   g.beginPath(); g.rect(-40, barY, W + 80, 60); g.fillStyle = "#7a4a2a"; g.fill(); ink(g, 6); g.beginPath(); g.rect(-40, barY + 60, W + 80, H); g.fillStyle = "#5a3420"; g.fill(); ink(g, 6);
   for (let i = 0; i < 7; i++) { g.beginPath(); g.rect(i * 170 + 10, barY + 100, 140, 300); g.lineWidth = 5; g.strokeStyle = "#3a2214"; g.stroke(); }
 }
+
+// ---------------- (2026-12-06) yoyo-rain set: 1930s Syria in drought, yo-yos, Damascus, rain ----------------
+/** wooden yo-yo seen from the front at (x, y), radius r. o.spin (radians), o.col, o.rim, o.str [x0,y0] = string top (hand),
+ *  o.expr null|"happy"|"wink"|"shock"|"scared" cartoon face, o.blur 0..1 motion streaks, o.side true = edge-on view (two discs) */
+export const yoyo = (g, x, y, r, o = {}) => {
+  const col = o.col ?? "#d8243a", rim = o.rim ?? "#f2c230", spin = o.spin ?? 0;
+  if (o.str) { g.beginPath(); g.moveTo(o.str[0], o.str[1]); g.lineTo(x, y); g.lineWidth = Math.max(3, r * 0.07); g.strokeStyle = INK; g.stroke(); g.lineWidth = Math.max(1.5, r * 0.035); g.strokeStyle = "#f6f0e0"; g.stroke(); }
+  if (o.blur) { for (let i = 1; i <= 3; i++) { g.beginPath(); g.arc(x, y - i * r * 0.35 * o.blur * (o.dir ?? 1), r, 0, Math.PI * 2); g.fillStyle = `rgba(255,255,255,${0.12 * o.blur})`; g.fill(); } }
+  g.save(); g.translate(x, y);
+  if (o.side) { for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * r * 0.28, 0, r * 0.22, r, 0, 0, Math.PI * 2); g.fillStyle = s < 0 ? shadeHex(col, 0.8) : col; g.fill(); ink(g, Math.max(3, r * 0.08)); } g.restore(); return; }
+  g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fillStyle = col; g.fill(); ink(g, Math.max(3, r * 0.08));
+  g.beginPath(); g.arc(0, 0, r * 0.86, 0, Math.PI * 2); g.lineWidth = r * 0.1; g.strokeStyle = rim; g.stroke();
+  g.rotate(spin); for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(r * 0.3, 0); g.lineTo(r * 0.72, 0); g.lineWidth = r * 0.07; g.strokeStyle = i % 2 ? "rgba(255,255,255,0.55)" : shadeHex(col, 0.7); g.stroke(); }
+  g.rotate(-spin - Math.PI * 2);
+  g.beginPath(); g.arc(0, 0, r * 0.22, 0, Math.PI * 2); g.fillStyle = shadeHex(col, 0.75); g.fill(); ink(g, Math.max(2, r * 0.05));
+  g.beginPath(); g.ellipse(-r * 0.4, -r * 0.45, r * 0.22, r * 0.12, -0.6, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,0.45)"; g.fill();
+  if (o.expr) { const e = o.expr, ey = -r * 0.1, ex = r * 0.38, er = r * 0.15;
+    for (const s of [-1, 1]) { if (e === "wink" && s > 0) { g.beginPath(); g.arc(s * ex, ey + er * 0.3, er, Math.PI * 1.15, Math.PI * 1.85); ink(g, r * 0.06); continue; }
+      g.beginPath(); g.ellipse(s * ex, ey, er, er * (e === "shock" || e === "scared" ? 1.35 : 1.1), 0, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); ink(g, r * 0.04);
+      g.beginPath(); g.arc(s * ex + (o.look ?? 0) * er * 0.4, ey + er * 0.15, er * 0.5, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); }
+    g.beginPath(); if (e === "shock" || e === "scared") g.ellipse(0, r * 0.42, r * 0.13, r * 0.17, 0, 0, Math.PI * 2); else g.arc(0, r * 0.3, r * 0.25, 0.15 * Math.PI, 0.85 * Math.PI);
+    if (e === "shock" || e === "scared") { g.fillStyle = "#5a1a20"; g.fill(); } ink(g, r * 0.06); }
+  g.restore();
+};
+/** cracked drought earth from y down; dry 0..1 widens + multiplies the cracks; col ochre */
+export const crackedEarth = (g, y, T = 0, o = {}) => {
+  const dry = o.dry ?? 1, col = o.col ?? "#d8a45a", W = o.W ?? 1080;
+  g.fillStyle = col; g.fillRect(-300, y, W + 600, 3000);
+  const gr = g.createLinearGradient(0, y, 0, y + 900); gr.addColorStop(0, "rgba(255,230,180,0.35)"); gr.addColorStop(1, "rgba(120,60,20,0.25)"); g.fillStyle = gr; g.fillRect(-300, y, W + 600, 3000);
+  g.lineJoin = "round"; g.lineCap = "round";
+  const n = Math.round(6 + 16 * dry);
+  for (let i = 0; i < n; i++) { const yy = y + 40 + (i / n) * 1100 * (0.3 + 0.7 * rnd(i, 9)), persp = 0.35 + (yy - y) / 1000;
+    let x = -100 + rnd(i, 2) * 1300, py = yy; g.beginPath(); g.moveTo(x, py);
+    for (let k = 0; k < 6; k++) { x += (60 + rnd(i * 7 + k, 3) * 120) * persp; py += (rnd(i * 5 + k, 4) - 0.5) * 50 * persp; g.lineTo(x, py); }
+    g.lineWidth = (4 + 7 * dry) * persp; g.strokeStyle = shadeHex(col, 0.45); g.stroke(); }
+  if (o.shimmer) { g.fillStyle = "rgba(255,240,200,0.18)"; for (let i = 0; i < 5; i++) { const yy = y - 20 + i * 14; g.fillRect(-100, yy + 4 * Math.sin(T * 6 + i), W + 200, 5); } }
+};
+/** Damascus skyline (1930s): ablaq-striped dome of a great mosque, minarets with balconies, flat-roofed houses; o.dusk 0..1, o.col stone */
+export const damascus = (g, y, T = 0, o = {}) => {
+  const stone = o.col ?? "#efe2c4", dusk = o.dusk ?? 0;
+  const mina = (mx, h, s = 1) => { const w = 34 * s; g.beginPath(); g.rect(mx - w, y - h, w * 2, h); g.fillStyle = stone; g.fill(); ink(g, 5);
+    for (let k = 1; k < 7; k++) { g.fillStyle = "rgba(160,110,60,0.35)"; g.fillRect(mx - w, y - h + k * h / 7, w * 2, 10 * s); }
+    g.beginPath(); g.rect(mx - w - 14 * s, y - h - 16 * s, w * 2 + 28 * s, 18 * s); g.fillStyle = "#d8c8a4"; g.fill(); ink(g, 4);
+    g.beginPath(); g.rect(mx - w * 0.75, y - h - 90 * s, w * 1.5, 74 * s); g.fillStyle = stone; g.fill(); ink(g, 4);
+    g.beginPath(); g.moveTo(mx - w * 0.85, y - h - 90 * s); g.lineTo(mx, y - h - 170 * s); g.lineTo(mx + w * 0.85, y - h - 90 * s); g.closePath(); g.fillStyle = "#2f8a7a"; g.fill(); ink(g, 4);
+    g.beginPath(); g.moveTo(mx, y - h - 170 * s); g.lineTo(mx, y - h - 205 * s); ink(g, 4); g.beginPath(); g.arc(mx, y - h - 210 * s, 9 * s, 0.4, Math.PI * 2 - 0.4); ink(g, 4); };
+  mina(170, 560, 1); mina(930, 470, 0.9);
+  const dx = 560, dy = y - 330; g.beginPath(); g.rect(dx - 230, dy, 460, 330); g.fillStyle = stone; g.fill(); ink(g, 6);
+  for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? "rgba(60,50,40,0.55)" : "rgba(0,0,0,0)"; g.fillRect(dx - 230, dy + 30 + k * 40, 460, 20); }
+  g.beginPath(); g.ellipse(dx, dy, 170, 190, 0, Math.PI, 0); g.fillStyle = "#3a9a8a"; g.fill(); ink(g, 6);
+  g.beginPath(); g.ellipse(dx - 50, dy - 110, 40, 60, -0.3, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,0.25)"; g.fill();
+  g.beginPath(); g.moveTo(dx, dy - 190); g.lineTo(dx, dy - 250); ink(g, 5); g.beginPath(); g.arc(dx, dy - 258, 12, 0.4, Math.PI * 2 - 0.4); ink(g, 5);
+  for (const ax of [-150, -50, 50, 150]) { g.beginPath(); g.moveTo(dx + ax - 32, dy + 330); g.lineTo(dx + ax - 32, dy + 200); g.arc(dx + ax, dy + 200, 32, Math.PI, 0); g.lineTo(dx + ax + 32, dy + 330); g.fillStyle = "#3a2a24"; g.fill(); ink(g, 4); }
+  for (let i = 0; i < 10; i++) { const w = 120 + rnd(i, 5) * 70, h = 110 + rnd(i, 6) * 120, x = -80 + i * 125;
+    if (x > 300 && x < 800) continue;
+    g.beginPath(); g.rect(x, y - h, w, h); g.fillStyle = ["#f3e8d0", "#e6d4b0", "#ead9b8"][i % 3]; g.fill(); ink(g, 5);
+    g.fillStyle = "rgba(120,80,40,0.35)"; g.fillRect(x, y - h, w, 12);
+    for (let k = 0; k < 2; k++) { g.beginPath(); g.roundRect(x + 20 + k * (w - 70), y - h + 40, 30, 46, [15, 15, 0, 0]); g.fillStyle = dusk > 0.3 && rnd(i * 3 + k, 8) > 0.4 ? "#ffd27a" : "#2a5a7a"; g.fill(); ink(g, 3); } }
+  if (dusk > 0) { g.fillStyle = `rgba(40,20,60,${0.35 * dusk})`; g.fillRect(-300, y - 900, 1700, 900); }
+};
+/** rain gauge: glass cylinder on a stake at (x, y bottom), height h, fill 0..1 water level, o.label */
+export const rainGauge = (g, x, y, h, fill = 0, T = 0, o = {}) => {
+  const w = h * 0.26;
+  g.beginPath(); g.rect(x - w * 0.18, y, w * 0.36, h * 0.35); g.fillStyle = "#8a6a44"; g.fill(); ink(g, 6);
+  if (fill > 0) { const wy = y - h * 0.92 * clamp(fill, 0, 1); g.beginPath(); g.rect(x - w / 2 + 6, wy, w - 12, y - wy - 4); g.fillStyle = "#4aa8e8"; g.fill();
+    g.beginPath(); g.ellipse(x, wy, w / 2 - 6, 8 + 3 * Math.sin(T * 8), 0, 0, Math.PI * 2); g.fillStyle = "#9ad8ff"; g.fill(); }
+  g.beginPath(); g.rect(x - w / 2, y - h, w, h); g.fillStyle = "rgba(220,240,255,0.25)"; g.fill(); ink(g, 7);
+  g.beginPath(); g.ellipse(x, y - h, w / 2, 12, 0, 0, Math.PI * 2); g.fillStyle = "rgba(220,240,255,0.5)"; g.fill(); ink(g, 5);
+  for (let k = 1; k < 5; k++) { const ty = y - k * h * 0.2; g.beginPath(); g.moveTo(x - w / 2, ty); g.lineTo(x - w / 2 + w * 0.35, ty); ink(g, 4); }
+  g.fillStyle = "rgba(255,255,255,0.5)"; g.fillRect(x + w * 0.22, y - h + 20, 10, h - 40);
+};
+/** spinning cartoon globe at (x, y) radius r; continents drift with rot */
+export const globe = (g, x, y, r, rot = 0) => {
+  g.save(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = "#3a8ad8"; g.fill(); g.clip();
+  g.fillStyle = "#6ac06a";
+  for (let i = 0; i < 7; i++) { const ax = ((rnd(i, 1) * 2 * Math.PI + rot) % (2 * Math.PI)) - Math.PI; if (Math.abs(ax) > Math.PI / 2) continue;
+    const cx = x + Math.sin(ax) * r * 0.9, cy = y + (rnd(i, 2) - 0.5) * r * 1.3, k = Math.cos(ax);
+    g.beginPath(); g.ellipse(cx, cy, r * (0.15 + 0.15 * rnd(i, 3)) * k, r * (0.2 + 0.2 * rnd(i, 4)), rnd(i, 5), 0, Math.PI * 2); g.fill(); ink(g, 4); }
+  const gr = g.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.1, x, y, r * 1.1); gr.addColorStop(0, "rgba(255,255,255,0.3)"); gr.addColorStop(1, "rgba(0,0,30,0.35)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  g.restore(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); ink(g, 8);
+};
+/** woven wicker basket (confiscated goods) at (x, y bottom), width w; o.fill callback(gg, x, topY, w) draws contents before the front rim */
+export const basket = (g, x, y, w, o = {}) => {
+  const h = w * 0.55, top = y - h;
+  if (o.fill) o.fill(g, x, top, w);
+  g.beginPath(); g.moveTo(x - w / 2, top); g.lineTo(x - w * 0.4, y); g.lineTo(x + w * 0.4, y); g.lineTo(x + w / 2, top); g.closePath(); g.fillStyle = o.col ?? "#c8944a"; g.fill(); ink(g, 6);
+  g.save(); g.clip(); g.strokeStyle = "rgba(90,50,20,0.55)"; g.lineWidth = 5; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(x - w / 2, top + k * h / 6); g.lineTo(x + w / 2, top + k * h / 6); g.stroke(); }
+  for (let k = -6; k <= 6; k++) { g.beginPath(); g.moveTo(x + k * w / 12, top); g.lineTo(x + k * w / 15, y); g.stroke(); } g.restore();
+  g.beginPath(); g.roundRect(x - w / 2 - 10, top - 14, w + 20, 28, 14); g.fillStyle = shadeHex(o.col ?? "#c8944a", 0.8); g.fill(); ink(g, 5);
+  if (o.label) { g.font = `900 ${Math.round(w * 0.14)}px Montserrat`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.lineWidth = w * 0.035; g.strokeStyle = INK; g.strokeText(o.label, x, top + h * 0.5); g.fillText(o.label, x, top + h * 0.5); }
+};
+/** big rolling die (x, y) size s, value face 1..6, rot */
+export const die = (g, x, y, s, face = 6, rot = 0) => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, s * 0.18); g.fillStyle = "#fbf8f0"; g.fill(); ink(g, s * 0.05);
+  const P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }[face];
+  for (const [a, b] of P) { g.beginPath(); g.arc(a * s * 0.27, b * s * 0.27, s * 0.09, 0, Math.PI * 2); g.fillStyle = face === 1 ? "#d8243a" : INK; g.fill(); }
+  g.restore();
+};
+/** dark storm cloud bank across the top: k 0..1 rolls it in from the sides */
+export const stormClouds = (g, T, k = 1, y = 250, col = "#4a5470") => {
+  for (let i = 0; i < 9; i++) { const side = i % 2 ? 1 : -1, x0 = 540 + side * (700 + 200 * rnd(i, 1)), x1 = -60 + i * 150; const x = lerp(x0, x1, ss(k)) + 15 * Math.sin(T * 0.8 + i);
+    cloud(g, x - 80, y + 60 * rnd(i, 2) - 30, 1.5 + 0.6 * rnd(i, 3), i % 3 ? col : shadeHex(col, 0.8)); }
+};

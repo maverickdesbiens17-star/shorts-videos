@@ -213,6 +213,23 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
 - Topic research 2026-12-05: pinball ban NYC (4 Shorts in 3 days), snail telegraph, toothpick/Harvard students, pineapple rental
   (10 Shorts this week), Cusco guinea-pig Last Supper, Red Flag Act, first speeding ticket 8 mph (10 Shorts in 2 days), Farallon egg war,
   Christmas ban 1647 / plum-pudding riot (10+ this week) — all saturated. Hot cross bun ban 1592: a few Shorts in Sept 2026 only.
+## Engine additions (yoyo-rain, 2026-12-06)
+- toon.js: hats `"fez"` (red felt tarboosh + black tassel; `cap`, `knot`), `"turban"` (white wrapped cleric's turban over a small coloured
+  cap; `cap` cloth, `knot` cap top — sits high so eyes stay visible), `"crown"` (small gold cartoon crown over `o.hair`; `cap`, `band` jewel).
+- paint.js: `yoyo` (front-view yo-yo: `spin`, `str` string to a hand point, cartoon `expr` happy/wink/shock/scared, `blur` motion streaks,
+  `side` edge-on), `crackedEarth` (drought ground, `dry` 0..1 crack density, `shimmer`), `damascus` (1930s skyline: ablaq-striped mosque,
+  turquoise dome, minarets, flat-roofed houses, `dusk`), `rainGauge` (glass tube, `fill` 0..1), `globe` (spinning cartoon Earth), `basket`
+  (wicker basket, `fill` callback for contents, `label`), `die` (rolling die), `stormClouds` (cloud bank rolling in, `k` 0..1).
+- main.js ideas: THE "EXPERIMENT" structure — `step(n, label)` lab pill (STEP 1 PROBLEM → 2 HYPOTHESIS → 3 TEST → 4 RESULT → 5 CONCLUSION)
+  + `notebook()` graph-paper lab page whose lines write themselves (wrong hypothesis struck out in red); rain gauge as the running device
+  (empty in the hook → overflowing at the result); `yoHeld()` = yo-yo bobbing on a string from a hand (held callback for pose "give"/"point");
+  `noSign()` red prohibition circle; `prayerSparks()`; `arrowsUD()`; custom skies via `P.SKIES.drought/storm = [...]`; loop ending (girl
+  over the BANNED basket → frame 1 = confiscated yo-yo). audio.py: D Hijaz oud (Karplus-Strong) + darbuka maqsum 100 bpm + ney lead,
+  D-major craze bar, drought drone + wind, frame-drum decree, rain bed + thunder; `zipup/zipdown` yo-yo SFX, `policewh()`, `moo()`, `rainbed()`, `rattle()`.
+- Pitfall: a prop held at chest height ends up behind the caption band (y ≈ 1250–1450) — raise the character (feet ≈ 1450) or use pose
+  "point" with `pointUp` so the prop sits above the caption.
+- Topic research 2026-12-06: Paris women's trousers ban (8+ Shorts since Oct, 2 this week), crinoline fires (2 this week), sliced-bread ban
+  (6+ this week), slot machines → gum, penny lick, pull-tab, beard tax 1698 — saturated. Syria yo-yo ban 1933: 2 results in total.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

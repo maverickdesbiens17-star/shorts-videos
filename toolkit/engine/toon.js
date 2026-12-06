@@ -590,6 +590,29 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
     const [px, py] = R([[cx + 6 * u, yb + 0.05 * HH]])[0]; p.ell(px, py, 0.3 * W, 0.05 * HH, "#16161c", ow * 0.7, 0, 180, (a * 180) / Math.PI);
     p.band(R([[cx - H.a * 1.0, yb - 0.02 * HH], [cx + H.a * 1.0, yb - 0.02 * HH]]), o.band ?? "#16161c", 0.12 * HH, ow * 0.8, "butt");
     const [tx, ty] = R([[cx, yb - 0.13 * HH]])[0]; p.ell(tx, ty, H.a * 1.22, 0.075 * HH, col, ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "fez") { // (2026-12-06) tarboosh / fez: red felt truncated cone, flat top, black silk tassel (o.cap, o.knot tassel)
+    const col = o.cap ?? "#b8222e", yb = crown + 0.27 * HH, wb = 0.33 * W, wt = 0.25 * W, ht = 0.4 * HH;
+    const body = R([[cx - wb, yb], [cx - wt, yb - ht], [cx + wt, yb - ht], [cx + wb, yb]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4); p.poly(body, null, ow);
+    const [tx, ty] = R([[cx, yb - ht]])[0]; p.ell(tx, ty, wt, 0.045 * HH, shade(col, 0.82), ow, 0, 360, (a * 180) / Math.PI);
+    p.stroke(R([[cx - wb + 3 * u, yb - 0.05 * HH], [cx + wb - 3 * u, yb - 0.05 * HH]]), 1.2 * u, shade(col, 0.7));
+    const tas = R([[cx, yb - ht], [cx + 0.16 * W, yb - ht + 0.04 * HH], [cx + 0.27 * W, yb - ht + 0.2 * HH]]);
+    p.stroke(tas, 2.2 * u, o.knot ?? "#16141a"); const [ex, ey] = tas[2]; p.poly([[ex - 4 * u, ey], [ex + 4 * u, ey], [ex + 6 * u, ey + 0.13 * HH], [ex - 5 * u, ey + 0.13 * HH]], o.knot ?? "#16141a", ow * 0.5);
+  } else if (o.hat === "turban") { // (2026-12-06) wrapped cleric's turban (imama): white cloth coils round a small cap (o.cap cloth, o.knot cap top)
+    const col = o.cap ?? "#f4f0e6", yb = crown + 0.13 * HH, deg = (a * 180) / Math.PI;
+    const [qx, qy] = R([[cx, yb - 0.3 * HH]])[0]; p.ell(qx, qy, 0.2 * W, 0.1 * HH, o.knot ?? "#a8323a", ow, 180, 360, deg);
+    const dome = []; for (let i = 0; i <= 20; i++) { const t = Math.PI + (i / 20) * Math.PI; dome.push([cx + Math.cos(t) * 0.54 * W, yb + 0.04 * HH + Math.sin(t) * 0.3 * HH]); }
+    const body = R(dome); p.shadedFill(body, col, mul(col, [0.84, 0.84, 0.88]), light, 0.54 * W, 0.4);
+    p.clip(body, () => { for (let i = 0; i < 3; i++) p.arc(...R([[cx + (i - 1) * 4 * u, yb + 0.1 * HH - i * 0.09 * HH]])[0], 0.56 * W, 0.11 * HH, 195, 345, 1.6 * u, shade(col, 0.72)); });
+    p.poly(body, null, ow);
+    p.band(R([[cx - 0.55 * W, yb + 0.03 * HH], [cx + 0.55 * W, yb + 0.03 * HH]]), shade(col, 0.95), 0.07 * HH, ow * 0.8, "round");
+  } else if (o.hat === "crown") { // (2026-12-06) small gold cartoon crown worn over hair (o.hair under it, o.cap gold, o.band jewel)
+    const col = o.cap ?? "#f2c230", yb = crown + 0.18 * HH;
+    if (o.hair) { const cut = crown + 0.34 * HH; const hr = hp.filter(([x, y]) => y < cut); if (hr.length > 3) { p.shadedFill(hr, o.hair, mul(o.hair, SH_FELT), light, H.a, 0.35); p.poly(hr, null, ow); } }
+    const pts = [[cx - 0.34 * W, yb]]; for (let i = 0; i <= 4; i++) { const x = cx - 0.34 * W + i * 0.17 * W; pts.push([x, yb - 0.26 * HH]); if (i < 4) pts.push([x + 0.085 * W, yb - 0.12 * HH]); } pts.push([cx + 0.34 * W, yb]);
+    const body = R(pts); p.shadedFill(body, col, mul(col, [0.75, 0.6, 0.3]), light, 0.34 * W, 0.4); p.poly(body, null, ow);
+    for (let i = 0; i <= 4; i++) { const [jx, jy] = R([[cx - 0.34 * W + i * 0.17 * W, yb - 0.27 * HH]])[0]; p.ell(jx, jy, 3.5 * u, 3.5 * u, "#ffffff", 1.2 * u); }
+    const [gx, gy] = R([[cx, yb - 0.07 * HH]])[0]; p.ell(gx, gy, 5 * u, 4 * u, o.band ?? "#d8243a", 1.4 * u);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
