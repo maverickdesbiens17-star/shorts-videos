@@ -1,0 +1,472 @@
+[
+ {
+  "kind": "intro",
+  "f0": 0,
+  "frames": 519,
+  "t0": 0.0,
+  "dur": 17.3,
+  "name": "intro",
+  "segs": [
+   {
+    "text": "A spy gadget made of fake tiger poop.",
+    "start": 0.15,
+    "end": 2.385
+   },
+   {
+    "text": "A whole American town, sold on the internet.",
+    "start": 2.735,
+    "end": 5.486
+   },
+   {
+    "text": "And a country that banned yo-yos... to make it rain.",
+    "start": 5.836,
+    "end": 8.595
+   },
+   {
+    "text": "Here are seven true stories so strange, they sound completely made up.",
+    "start": 9.045,
+    "end": 13.034
+   },
+   {
+    "text": "Stay until the end. The last one has the biggest twist.",
+    "start": 13.434,
+    "end": 16.68
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "A spy gadget made of fake tiger poop.",
+    "start": 0.15,
+    "end": 2.385
+   },
+   {
+    "text": "A whole American town, sold on the internet.",
+    "start": 2.735,
+    "end": 5.486
+   },
+   {
+    "text": "And a country that banned yo-yos... to make it rain.",
+    "start": 5.836,
+    "end": 8.595
+   },
+   {
+    "text": "Here are seven true stories so strange, they sound completely made up.",
+    "start": 9.045,
+    "end": 13.034
+   },
+   {
+    "text": "Stay until the end. The last one has the biggest twist.",
+    "start": 13.434,
+    "end": 16.68
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 519,
+  "frames": 1284,
+  "t0": 17.3,
+  "dur": 42.8,
+  "idx": 0,
+  "slug": "poop-spy",
+  "file": "2026-12-01-poop-spy.mp4",
+  "title": "The Spy Gadget Made of Fake Poop",
+  "date": "1960s",
+  "place": "Vietnam's jungle trails",
+  "theme": "spy"
+ },
+ {
+  "kind": "bridge",
+  "f0": 1803,
+  "frames": 416,
+  "t0": 60.1,
+  "dur": 13.866666666666667,
+  "name": "b1",
+  "idx": 0,
+  "segs": [
+   {
+    "text": "Those sensors were part of a secret program to watch jungle supply trails from the air.",
+    "start": 0.15,
+    "end": 5.369
+   },
+   {
+    "text": "Spies hid their gadgets in the last place anyone would look.",
+    "start": 5.719,
+    "end": 8.618
+   },
+   {
+    "text": "Next, a whole town was sold in the most public place of all: the internet.",
+    "start": 8.968,
+    "end": 13.336
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "Those sensors were part of a secret program to watch jungle supply trails from the air.",
+    "start": 60.25,
+    "end": 65.469
+   },
+   {
+    "text": "Spies hid their gadgets in the last place anyone would look.",
+    "start": 65.819,
+    "end": 68.718
+   },
+   {
+    "text": "Next, a whole town was sold in the most public place of all: the internet.",
+    "start": 69.068,
+    "end": 73.436
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 2219,
+  "frames": 1243,
+  "t0": 73.96666666666667,
+  "dur": 41.43333333333333,
+  "idx": 1,
+  "slug": "ebay-town",
+  "file": "2026-12-03-ebay-town.mp4",
+  "title": "The Town Sold on the Internet",
+  "date": "2002 \u2013 2007",
+  "place": "Bridgeville, California",
+  "theme": "town"
+ },
+ {
+  "kind": "bridge",
+  "f0": 3462,
+  "frames": 403,
+  "t0": 115.4,
+  "dur": 13.433333333333334,
+  "name": "b2",
+  "idx": 1,
+  "segs": [
+   {
+    "text": "Bridgeville made headlines all over the world.",
+    "start": 0.15,
+    "end": 2.417
+   },
+   {
+    "text": "The internet turned one tiny town into a global show.",
+    "start": 2.717,
+    "end": 5.9
+   },
+   {
+    "text": "But in 1939, a craze went viral with no internet at all, and it started with one goldfish.",
+    "start": 6.25,
+    "end": 12.912
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "Bridgeville made headlines all over the world.",
+    "start": 115.55,
+    "end": 117.817
+   },
+   {
+    "text": "The internet turned one tiny town into a global show.",
+    "start": 118.117,
+    "end": 121.3
+   },
+   {
+    "text": "But in 1939, a craze went viral with no internet at all, and it started with one goldfish.",
+    "start": 121.65,
+    "end": 128.312
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 3865,
+  "frames": 1343,
+  "t0": 128.83333333333334,
+  "dur": 44.766666666666666,
+  "idx": 2,
+  "slug": "goldfish-gulp",
+  "file": "2026-11-30-goldfish-gulp.mp4",
+  "title": "The Great Goldfish Gulp",
+  "date": "MARCH 1939",
+  "place": "Harvard \u2192 campuses across the USA",
+  "theme": "fish"
+ },
+ {
+  "kind": "bridge",
+  "f0": 5208,
+  "frames": 331,
+  "t0": 173.6,
+  "dur": 11.033333333333333,
+  "name": "b3",
+  "idx": 2,
+  "segs": [
+   {
+    "text": "The goldfish craze lasted barely two months.",
+    "start": 0.15,
+    "end": 2.762
+   },
+   {
+    "text": "But it proved one thing: students will do almost anything for a headline.",
+    "start": 3.062,
+    "end": 7.04
+   },
+   {
+    "text": "Next, a city that tried to control a bun, and lost.",
+    "start": 7.39,
+    "end": 10.504
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "The goldfish craze lasted barely two months.",
+    "start": 173.75,
+    "end": 176.362
+   },
+   {
+    "text": "But it proved one thing: students will do almost anything for a headline.",
+    "start": 176.662,
+    "end": 180.64
+   },
+   {
+    "text": "Next, a city that tried to control a bun, and lost.",
+    "start": 180.99,
+    "end": 184.104
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 5539,
+  "frames": 1292,
+  "t0": 184.63333333333333,
+  "dur": 43.06666666666667,
+  "idx": 3,
+  "slug": "bun-ban",
+  "file": "2026-12-05-bun-ban.mp4",
+  "title": "The Hot Cross Bun Ban",
+  "date": "1592",
+  "place": "London, England",
+  "theme": "bun"
+ },
+ {
+  "kind": "bridge",
+  "f0": 6831,
+  "frames": 293,
+  "t0": 227.7,
+  "dur": 9.766666666666667,
+  "name": "b4",
+  "idx": 3,
+  "segs": [
+   {
+    "text": "Today, hot cross buns are sold all year long.",
+    "start": 0.15,
+    "end": 2.851
+   },
+   {
+    "text": "The ban only made them feel more special.",
+    "start": 3.151,
+    "end": 5.272
+   },
+   {
+    "text": "Next, a city found a real problem, and banned the wrong thing.",
+    "start": 5.622,
+    "end": 9.264
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "Today, hot cross buns are sold all year long.",
+    "start": 227.85,
+    "end": 230.551
+   },
+   {
+    "text": "The ban only made them feel more special.",
+    "start": 230.851,
+    "end": 232.972
+   },
+   {
+    "text": "Next, a city found a real problem, and banned the wrong thing.",
+    "start": 233.322,
+    "end": 236.964
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 7124,
+  "frames": 1278,
+  "t0": 237.46666666666667,
+  "dur": 42.6,
+  "idx": 4,
+  "slug": "hatpin-panic",
+  "file": "2026-12-04-hatpin-panic.mp4",
+  "title": "The Great Hatpin Panic",
+  "date": "1903 \u2013 1910",
+  "place": "New York \u2192 Chicago \u2192 Australia",
+  "theme": "hatpin"
+ },
+ {
+  "kind": "bridge",
+  "f0": 8402,
+  "frames": 397,
+  "t0": 280.06666666666666,
+  "dur": 13.233333333333333,
+  "name": "b5",
+  "idx": 4,
+  "segs": [
+   {
+    "text": "Hatpins faded away in the 1920s, when short hair and small hats took over.",
+    "start": 0.15,
+    "end": 5.593
+   },
+   {
+    "text": "But the lesson stayed: laws are only as smart as their words.",
+    "start": 5.943,
+    "end": 9.343
+   },
+   {
+    "text": "Next, judges fought over one tiny word: crisp.",
+    "start": 9.693,
+    "end": 12.72
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "Hatpins faded away in the 1920s, when short hair and small hats took over.",
+    "start": 280.217,
+    "end": 285.66
+   },
+   {
+    "text": "But the lesson stayed: laws are only as smart as their words.",
+    "start": 286.01,
+    "end": 289.41
+   },
+   {
+    "text": "Next, judges fought over one tiny word: crisp.",
+    "start": 289.76,
+    "end": 292.787
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 8799,
+  "frames": 1329,
+  "t0": 293.3,
+  "dur": 44.3,
+  "idx": 5,
+  "slug": "pringles-court",
+  "file": "2026-12-02-pringles-court.mp4",
+  "title": "Pringles vs. the Taxman",
+  "date": "2007 \u2013 2009",
+  "place": "London courts, UK",
+  "theme": "court"
+ },
+ {
+  "kind": "bridge",
+  "f0": 10128,
+  "frames": 297,
+  "t0": 337.6,
+  "dur": 9.9,
+  "name": "b6",
+  "idx": 5,
+  "segs": [
+   {
+    "text": "Pringles lost, and had to pay the tax.",
+    "start": 0.15,
+    "end": 2.363
+   },
+   {
+    "text": "One word cost them around one hundred million pounds.",
+    "start": 2.663,
+    "end": 5.507
+   },
+   {
+    "text": "And our last story? A toy that was blamed for stopping the rain.",
+    "start": 5.857,
+    "end": 9.384
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "Pringles lost, and had to pay the tax.",
+    "start": 337.75,
+    "end": 339.963
+   },
+   {
+    "text": "One word cost them around one hundred million pounds.",
+    "start": 340.263,
+    "end": 343.107
+   },
+   {
+    "text": "And our last story? A toy that was blamed for stopping the rain.",
+    "start": 343.457,
+    "end": 346.984
+   }
+  ]
+ },
+ {
+  "kind": "story",
+  "f0": 10425,
+  "frames": 1112,
+  "t0": 347.5,
+  "dur": 37.06666666666667,
+  "idx": 6,
+  "slug": "yoyo-rain",
+  "file": "2026-12-06-yoyo-rain.mp4",
+  "title": "The Yo-Yo Ban That Made It Rain",
+  "date": "JANUARY 1933",
+  "place": "Damascus, Syria",
+  "theme": "yoyo"
+ },
+ {
+  "kind": "outro",
+  "f0": 11537,
+  "frames": 448,
+  "t0": 384.56666666666666,
+  "dur": 14.933333333333334,
+  "name": "outro",
+  "segs": [
+   {
+    "text": "Seven stories. Every one of them true.",
+    "start": 0.15,
+    "end": 2.486
+   },
+   {
+    "text": "Which one was the craziest? Tell us in the comments.",
+    "start": 2.836,
+    "end": 5.646
+   },
+   {
+    "text": "And if you love history that sounds made up, subscribe to It Actually Happened.",
+    "start": 6.046,
+    "end": 10.422
+   },
+   {
+    "text": "A new true story, every single day.",
+    "start": 10.772,
+    "end": 13.015
+   }
+  ],
+  "gsegs": [
+   {
+    "text": "Seven stories. Every one of them true.",
+    "start": 384.717,
+    "end": 387.053
+   },
+   {
+    "text": "Which one was the craziest? Tell us in the comments.",
+    "start": 387.403,
+    "end": 390.213
+   },
+   {
+    "text": "And if you love history that sounds made up, subscribe to It Actually Happened.",
+    "start": 390.613,
+    "end": 394.989
+   },
+   {
+    "text": "A new true story, every single day.",
+    "start": 395.339,
+    "end": 397.582
+   }
+  ]
+ }
+]
