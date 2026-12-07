@@ -230,6 +230,22 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
   "point" with `pointUp` so the prop sits above the caption.
 - Topic research 2026-12-06: Paris women's trousers ban (8+ Shorts since Oct, 2 this week), crinoline fires (2 this week), sliced-bread ban
   (6+ this week), slot machines → gum, penny lick, pull-tab, beard tax 1698 — saturated. Syria yo-yo ban 1933: 2 results in total.
+## Engine additions (teddy-panic, 2026-12-07)
+- toon.js: `o.collar` (clergy: black cassock front + white Roman-collar tab + cassock buttons; use with `dress` for a priest).
+- paint.js: `teddy` (1900s jointed teddy bear sitting: `col`, `muzzle`, `expr` happy/shock/scared/wink/smug/sad/angry/sleep, `arms` down/up/hug/wave,
+  `bow` ribbon, `tag` paper tag (auto width, un-mirrored with `dir` −1), `rip` 0..1 seam burst + stuffing, `look`, `bounce`, `blush`), `doll` (Edwardian porcelain
+  doll), `cradle` (rocking, `baby`, `cobweb`), `woodChurch` (white clapboard church, swinging bell `ring`, `sign`), `churchInside` (arched windows +
+  light shafts + pews), `pulpit` (draw after the preacher), `whiteHouse` (north portico, waving flag), `heightChart` (mugshot backdrop),
+  `gamepad`, `comicBook` (generic, no real title), `toyShop` (striped awning, window `fill` callback).
+- main.js ideas: RAP-SHEET structure — frame 1 = MUGSHOT (suspect holds a booking `placard()` in front of a height chart, camera `flash()`), a running
+  `wanted()` poster that gains red CHARGE stamps as the accusations are spoken, mystery `SHADOW` silhouette (all colours dark) behind curtains for the
+  "who was it named after?" open loop, `newsPaper()` spinning headlines, `panel()` comic-style "every new X gets a panic" triptych, NO COMMENT stamp.
+  audio.py: toy-shop polka 2/4 132 bpm G major (oom-pah tuba, glockenspiel lead, snare), church organ (G minor) for the sermon, pizzicato mystery,
+  brass march for the President; `shutter()`, `squeak()`, `rip()`, `kaching()`, `churchbell()`, `bang()`, `cry()`, `scratch()`, `spin()`.
+- Pitfalls: a hugged prop (teddy) drawn at chest height covers a KID's face — put it at belly height (y ≈ feet − 180·s) and small (0.7–0.8);
+  a camera flash on frame 1 washes out the hook frame — flash on the 2nd word instead; text drawn after a nested prop call inherits its fillStyle — set it again.
+- Topic research 2026-12-07: straw hat riot 1922 (10+ Shorts in 3 days), Coca-Cola "40 barrels" trial (8+ since Nov), crossword craze 1924 (3 Shorts),
+  tango ban 1913 (3 in Nov) — saturated. Teddy bear panic 1907: 4 results, 2 Shorts in Oct 2026 (one channel).
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

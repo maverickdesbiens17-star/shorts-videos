@@ -790,6 +790,12 @@ export const bodyFront = (p     , o        , opts           ) => {
         p.poly([[x - 16 * u, y0], [x + 16 * u, y0], [x, y0 + 0.5 * HH]], o.shirt ?? "#f6f3ea", 1.6 * u);
         p.poly([[x - 4 * u, y0 + 0.04 * HH], [x + 4 * u, y0 + 0.04 * HH], [x + 6.5 * u, y0 + 0.44 * HH], [x, y0 + 0.54 * HH], [x - 6.5 * u, y0 + 0.44 * HH]], o.tie, 1.6 * u);
       }
+      if (o.collar) { // (2026-12-07) clergy: black cassock front + white Roman-collar tab (+ row of small cassock buttons)
+        const x = tcx + 2 * u * facing, y0 = chin - 0.05 * HH;
+        p.band([[x - 24 * u, y0], [x + 24 * u, y0]], "#1c1a20", 9 * u, 1.4 * u);
+        p.poly([[x - 6 * u, y0 - 4 * u], [x + 6 * u, y0 - 4 * u], [x + 6 * u, y0 + 5 * u], [x - 6 * u, y0 + 5 * u]], o.collar === true ? "#ffffff" : o.collar, 1.4 * u);
+        for (let i = 0; i < 5; i++) p.dot(x, y0 + 0.14 * HH + i * 0.12 * HH, 2.6 * u, "#3a3a44");
+      }
       if (o.tattoo) for (let i = 0; i < 4; i++) { // (2026-11-25) bare chest with chevron tattoo bands (Micronesian-style, generic)
         const y = chin + 0.14 * HH + i * 0.17 * HH;
         p.stroke([[tcx - 0.55 * T.a, y], [tcx, y + 0.07 * HH], [tcx + 0.55 * T.a, y]], 2.4 * u, o.tattoo);
