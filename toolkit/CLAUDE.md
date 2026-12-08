@@ -14,6 +14,10 @@ outlines) on painted 2D backgrounds, a free TTS voice-over, synthesized music/SF
 - Original characters and shots only. Never copy another creator's video.
 - Voice: calm female storyteller, Kokoro `af_heart`, speed ~0.94. Claude cannot hear audio: tell the owner to check names' pronunciation.
 - Music and SFX at 50 % (−6 dB) of the voice's gated RMS; final loudness ~−14 LUFS.
+- **Real audio pack (owner, 2026-12-08):** `assets/music/` (10 tracks) and `assets/sfx/` (32 effects), Pixabay Content
+  License, no attribution needed, no track marked Content ID. Use them in every new video instead of synthesized music/SFX
+  (load the mp3 with ffmpeg/soundfile, trim/loop/fade the music to the video length, place SFX on cuts/actions). List,
+  durations and sources: `assets/manifest.json`. Keep synthesized sounds only for something the pack does not have.
 
 ## VIEWS FIX (owner, 2026-11-28 — overrides the length/word counts below)
 The owner: "views dropped since the first videos, fix it". YouTube Analytics: war-of-the-bucket 1,125 views / 68.6 % viewed,
@@ -264,7 +268,7 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
   Papal snuff ban: 1 result. Popular sites date Urban VIII's bull 1624, CNS says 1642 → year kept off the voice-over.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
-real free music/SFX files if the owner uploads them.
+more music moods if the pack feels repetitive (pack added 2026-12-08, see Owner's rules).
 
 ## Layout
 - `engine/` shared code: `toon.js` (character drawing `Pen` + `bodyFront`; adapted from

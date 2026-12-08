@@ -1,0 +1,259 @@
+{
+ "license": "Pixabay Content License (https://pixabay.com/service/license-summary/) - free for commercial use, no attribution required. Music checked: none is marked 'Content ID Registered' on Pixabay (2026-12-08).",
+ "music": [
+  {
+   "file": "music/music_mystery_01.mp3",
+   "seconds": 96.03,
+   "pixabay_file": "monume-mystery-603971.mp3",
+   "page": "https://pixabay.com/music/mystery-mystery-603971/"
+  },
+  {
+   "file": "music/music_mystery_02.mp3",
+   "seconds": 60.26,
+   "pixabay_file": "universfield-dark-mystery-piano-161660.mp3",
+   "page": "https://pixabay.com/music/solo-piano-dark-mystery-piano-161660/"
+  },
+  {
+   "file": "music/music_medieval_01.mp3",
+   "seconds": 200.02,
+   "pixabay_file": "deuslower-fantasy-medieval-mystery-ambient-292418.mp3",
+   "page": "https://pixabay.com/music/mystery-fantasy-medieval-mystery-ambient-292418/"
+  },
+  {
+   "file": "music/music_dark_01.mp3",
+   "seconds": 276.04,
+   "pixabay_file": "everything_is_dead-mysterious-dark-ambient-640630.mp3",
+   "page": "https://pixabay.com/music/mystery-mysterious-dark-ambient-640630/"
+  },
+  {
+   "file": "music/music_dark_02.mp3",
+   "seconds": 177.03,
+   "pixabay_file": "everything_is_dead-cinematic-dark-ambient-640631.mp3",
+   "page": "https://pixabay.com/music/mystery-cinematic-dark-ambient-640631/"
+  },
+  {
+   "file": "music/music_documentary_01.mp3",
+   "seconds": 131.5,
+   "pixabay_file": "atlasaudio-documentary-630777.mp3",
+   "page": "https://pixabay.com/music/orchestral-documentary-630777/"
+  },
+  {
+   "file": "music/music_quirky_01.mp3",
+   "seconds": 81.27,
+   "pixabay_file": "maksymmalko-quirky-quirky-music-616896.mp3",
+   "page": "https://pixabay.com/music/eccentric-quirky-quirky-quirky-music-616896/"
+  },
+  {
+   "file": "music/music_sneaky_01.mp3",
+   "seconds": 78.36,
+   "pixabay_file": "alex-morgan-sneaky-tiptoe-music-579470.mp3",
+   "page": "https://pixabay.com/music/cartoons-sneaky-tiptoe-music-579470/"
+  },
+  {
+   "file": "music/music_epic_01.mp3",
+   "seconds": 122.91,
+   "pixabay_file": "bombinsound-epic-action-512484.mp3",
+   "page": "https://pixabay.com/music/orchestral-epic-action-512484/"
+  },
+  {
+   "file": "music/music_epic_02.mp3",
+   "seconds": 136.33,
+   "pixabay_file": "kulakovka-epic-624630.mp3",
+   "page": "https://pixabay.com/music/orchestral-epic-624630/"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "sfx/sfx_whoosh_01.mp3",
+   "seconds": 10.03,
+   "pixabay_file": "soundreality-whoosh-bright-panning-6-620360.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-whoosh-bright-panning-6-620360/"
+  },
+  {
+   "file": "sfx/sfx_whoosh_02.mp3",
+   "seconds": 1.06,
+   "pixabay_file": "universfield-swoosh-015-383769.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-swoosh-015-383769/"
+  },
+  {
+   "file": "sfx/sfx_whoosh_03.mp3",
+   "seconds": 1.2,
+   "pixabay_file": "studiokolomna-fast-whoosh-118248.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-fast-whoosh-118248/"
+  },
+  {
+   "file": "sfx/sfx_whoosh_04.mp3",
+   "seconds": 2.12,
+   "pixabay_file": "dragon-studio-whoosh-cinematic-376875.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-whoosh-cinematic-376875/"
+  },
+  {
+   "file": "sfx/sfx_impact_01.mp3",
+   "seconds": 2.09,
+   "pixabay_file": "universfield-cinematic-impact-boom-05-352465.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-cinematic-impact-boom-05-352465/"
+  },
+  {
+   "file": "sfx/sfx_impact_02.mp3",
+   "seconds": 1.59,
+   "pixabay_file": "universfield-punch-impact-hit-567196.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-punch-impact-hit-567196/"
+  },
+  {
+   "file": "sfx/sfx_boom_01.mp3",
+   "seconds": 8.04,
+   "pixabay_file": "soundreality-boom-impact-645942.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-boom-impact-645942/"
+  },
+  {
+   "file": "sfx/sfx_riser_01.mp3",
+   "seconds": 5.07,
+   "pixabay_file": "u_1pruylktlg-riser-7-130957.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-riser-7-130957/"
+  },
+  {
+   "file": "sfx/sfx_riser_02.mp3",
+   "seconds": 12.04,
+   "pixabay_file": "dragon-studio-dramatic-riser-631472.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-dramatic-riser-631472/"
+  },
+  {
+   "file": "sfx/sfx_stomp_01.mp3",
+   "seconds": 8.62,
+   "pixabay_file": "bombinsound-stomp-and-claps-version-3-537796.mp3",
+   "page": "https://pixabay.com/sound-effects/musical-stomp-and-claps-version-3-537796/"
+  },
+  {
+   "file": "sfx/sfx_fanfare_01.mp3",
+   "seconds": 5.16,
+   "pixabay_file": "benkirb-fanfare-1-276819.mp3",
+   "page": "https://pixabay.com/sound-effects/musical-fanfare-1-276819/"
+  },
+  {
+   "file": "sfx/sfx_pop_01.mp3",
+   "seconds": 0.72,
+   "pixabay_file": "dragon-studio-pop-402324.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-pop-402324/"
+  },
+  {
+   "file": "sfx/sfx_thud_01.mp3",
+   "seconds": 2.11,
+   "pixabay_file": "dragon-studio-heavy-boulder-thud-515257.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-heavy-boulder-thud-515257/"
+  },
+  {
+   "file": "sfx/sfx_boo_01.mp3",
+   "seconds": 2.59,
+   "pixabay_file": "dragon-studio-crowd-booing-494319.mp3",
+   "page": "https://pixabay.com/sound-effects/people-crowd-booing-494319/"
+  },
+  {
+   "file": "sfx/sfx_slide_whistle_01.mp3",
+   "seconds": 1.13,
+   "pixabay_file": "universfield-slide-whistle-up-326154.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-slide-whistle-up-326154/"
+  },
+  {
+   "file": "sfx/sfx_ding_01.mp3",
+   "seconds": 2.74,
+   "pixabay_file": "freesound_community-ding-101492.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-ding-101492/"
+  },
+  {
+   "file": "sfx/sfx_paper_rip_01.mp3",
+   "seconds": 1.04,
+   "pixabay_file": "tanweraman-paper-rip-fast-252617.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-paper-rip-fast-252617/"
+  },
+  {
+   "file": "sfx/sfx_cheer_01.mp3",
+   "seconds": 4.44,
+   "pixabay_file": "dragon-studio-crowd-cheer-and-applause-406644.mp3",
+   "page": "https://pixabay.com/sound-effects/people-crowd-cheer-and-applause-406644/"
+  },
+  {
+   "file": "sfx/sfx_camera_shutter_01.mp3",
+   "seconds": 7.87,
+   "pixabay_file": "alexis_gaming_cam-camera-shutter-346101.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-camera-shutter-346101/"
+  },
+  {
+   "file": "sfx/sfx_cash_register_01.mp3",
+   "seconds": 3.19,
+   "pixabay_file": "modestas123123-cash-register-kaching-sound-effect-125042.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-cash-register-kaching-sound-effect-125042/"
+  },
+  {
+   "file": "sfx/sfx_sneeze_01.mp3",
+   "seconds": 1.78,
+   "pixabay_file": "freesound_community-sneeze-81009.mp3",
+   "page": "https://pixabay.com/sound-effects/people-sneeze-81009/"
+  },
+  {
+   "file": "sfx/sfx_door_slam_01.mp3",
+   "seconds": 1.22,
+   "pixabay_file": "soundreality-door-slam-172171.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-door-slam-172171/"
+  },
+  {
+   "file": "sfx/sfx_thunder_01.mp3",
+   "seconds": 7.16,
+   "pixabay_file": "u_q2hb2391vb-thunder-clap-521194.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-thunder-clap-521194/"
+  },
+  {
+   "file": "sfx/sfx_rain_01.mp3",
+   "seconds": 90.02,
+   "pixabay_file": "dragon-studio-gentle-rain-07-437321.mp3",
+   "page": "https://pixabay.com/sound-effects/nature-gentle-rain-07-437321/"
+  },
+  {
+   "file": "sfx/sfx_wind_01.mp3",
+   "seconds": 42.74,
+   "pixabay_file": "soundreality-wind-blowing-457954.mp3",
+   "page": "https://pixabay.com/sound-effects/nature-wind-blowing-457954/"
+  },
+  {
+   "file": "sfx/sfx_clock_tick_01.mp3",
+   "seconds": 8.1,
+   "pixabay_file": "dragon-studio-slow-cinematic-clock-ticking-357979.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-slow-cinematic-clock-ticking-357979/"
+  },
+  {
+   "file": "sfx/sfx_heartbeat_01.mp3",
+   "seconds": 21.39,
+   "pixabay_file": "dragon-studio-heartbeat-sound-372448.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-heartbeat-sound-372448/"
+  },
+  {
+   "file": "sfx/sfx_typewriter_01.mp3",
+   "seconds": 27.82,
+   "pixabay_file": "freesound_community-typewriter-typing-68696.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-typewriter-typing-68696/"
+  },
+  {
+   "file": "sfx/sfx_record_scratch_01.mp3",
+   "seconds": 1.66,
+   "pixabay_file": "freesound_community-record_scratch-108233.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-record-scratch-108233/"
+  },
+  {
+   "file": "sfx/sfx_gasp_01.mp3",
+   "seconds": 1.54,
+   "pixabay_file": "freesound_community-gasp-6253.mp3",
+   "page": "https://pixabay.com/sound-effects/people-gasp-6253/"
+  },
+  {
+   "file": "sfx/sfx_bell_01.mp3",
+   "seconds": 3.65,
+   "pixabay_file": "universfield-single-church-bell-2-352062.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-single-church-bell-2-352062/"
+  },
+  {
+   "file": "sfx/sfx_glitch_01.mp3",
+   "seconds": 2.64,
+   "pixabay_file": "dragon-studio-glitch-effect-1-397982.mp3",
+   "page": "https://pixabay.com/sound-effects/film-special-effects-glitch-effect-1-397982/"
+  }
+ ]
+}
