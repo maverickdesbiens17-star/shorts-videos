@@ -613,6 +613,23 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
     const body = R(pts); p.shadedFill(body, col, mul(col, [0.75, 0.6, 0.3]), light, 0.34 * W, 0.4); p.poly(body, null, ow);
     for (let i = 0; i <= 4; i++) { const [jx, jy] = R([[cx - 0.34 * W + i * 0.17 * W, yb - 0.27 * HH]])[0]; p.ell(jx, jy, 3.5 * u, 3.5 * u, "#ffffff", 1.2 * u); }
     const [gx, gy] = R([[cx, yb - 0.07 * HH]])[0]; p.ell(gx, gy, 5 * u, 4 * u, o.band ?? "#d8243a", 1.4 * u);
+  } else if (o.hat === "mitre") { // (2026-12-08) papal / bishop's mitre: tall pointed white-and-gold cap, gold orphrey bands + cross (o.cap, o.band gold)
+    const col = o.cap ?? "#fbf6ea", gold = o.band ?? "#e8b830", yb = crown + 0.22 * HH, wb = 0.36 * W, ht = 0.95 * HH, deg = (a * 180) / Math.PI;
+    if (o.hair) { const cut = crown + 0.36 * HH; const hr = hp.filter(([x, y]) => y < cut); if (hr.length > 3) { p.shadedFill(hr, o.hair, mul(o.hair, SH_FELT), light, H.a, 0.35); p.poly(hr, null, ow); } }
+    const body = R([[cx - wb, yb], [cx - wb * 1.02, yb - ht * 0.5], [cx - wb * 0.55, yb - ht * 0.86], [cx, yb - ht], [cx + wb * 0.55, yb - ht * 0.86], [cx + wb * 1.02, yb - ht * 0.5], [cx + wb, yb]]);
+    p.shadedFill(body, col, mul(col, [0.86, 0.86, 0.92]), light, wb, 0.4);
+    p.clip(body, () => { p.band(R([[cx, yb], [cx, yb - ht]]), gold, 0.11 * W, 0, "butt"); p.band(R([[cx - wb * 1.1, yb - 0.08 * HH], [cx + wb * 1.1, yb - 0.08 * HH]]), gold, 0.13 * HH, 0, "butt");
+      const [kx, ky] = R([[cx, yb - ht * 0.55]])[0]; p.band([[kx - 7 * u, ky], [kx + 7 * u, ky]], "#c8202e", 3.2 * u, 0, "butt"); p.band([[kx, ky - 9 * u], [kx, ky + 9 * u]], "#c8202e", 3.2 * u, 0, "butt"); });
+    p.poly(body, null, ow); p.stroke(R([[cx - wb * 0.55, yb - ht * 0.86], [cx, yb - ht * 0.6], [cx + wb * 0.55, yb - ht * 0.86]]), 1.6 * u, shade(col, 0.6));
+    void deg;
+  } else if (o.hat === "tricorne") { // (2026-12-08) 18th-c. three-cornered hat over a powdered queue wig (o.cap felt, o.band trim, o.hair wig)
+    const col = o.cap ?? "#22202a", yb = crown + 0.2 * HH, deg = (a * 180) / Math.PI;
+    if (o.hair) { const cut = crown + 0.42 * HH; const hr = hp.filter(([x, y]) => y < cut); if (hr.length > 3) { p.shadedFill(hr, o.hair, mul(o.hair, SH_FELT), light, H.a, 0.35); p.poly(hr, null, ow); }
+      for (const k of [-1, 1]) { const [rx, ry] = R([[cx + k * H.a * 0.98, hc - 0.02 * HH]])[0]; p.ell(rx, ry, 7 * u, 9 * u, o.hair, ow * 0.7); } }
+    const [qx, qy] = R([[cx, yb - 0.12 * HH]])[0]; p.ell(qx, qy, 0.32 * W, 0.17 * HH, col, ow, 180, 360, deg);
+    const brim = R([[cx - 0.62 * W, yb - 0.2 * HH], [cx - 0.3 * W, yb + 0.03 * HH], [cx, yb + 0.07 * HH], [cx + 0.3 * W, yb + 0.03 * HH], [cx + 0.62 * W, yb - 0.2 * HH], [cx + 0.34 * W, yb - 0.1 * HH], [cx, yb - 0.06 * HH], [cx - 0.34 * W, yb - 0.1 * HH]]);
+    p.shadedFill(brim, col, mul(col, SH_FELT), light, 0.6 * W, 0.4); p.poly(brim, null, ow);
+    p.stroke(R([[cx - 0.6 * W, yb - 0.19 * HH], [cx - 0.3 * W, yb + 0.02 * HH], [cx, yb + 0.06 * HH], [cx + 0.3 * W, yb + 0.02 * HH], [cx + 0.6 * W, yb - 0.19 * HH]]), 2 * u, o.band ?? "#e8c050");
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);

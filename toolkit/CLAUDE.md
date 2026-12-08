@@ -246,6 +246,22 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
   a camera flash on frame 1 washes out the hook frame — flash on the 2nd word instead; text drawn after a nested prop call inherits its fillStyle — set it again.
 - Topic research 2026-12-07: straw hat riot 1922 (10+ Shorts in 3 days), Coca-Cola "40 barrels" trial (8+ since Nov), crossword craze 1924 (3 Shorts),
   tango ban 1913 (3 in Nov) — saturated. Teddy bear panic 1907: 4 results, 2 Shorts in Oct 2026 (one channel).
+## Engine additions (holy-smoke, 2026-12-08)
+- toon.js: hat `"mitre"` (papal/bishop's mitre: tall white pointed cap with gold orphrey bands + red cross; `cap`, `band`) — popes = mitre +
+  white `dress` + crimson `jacket` (mozzetta); hat `"tricorne"` (18th-c. three-cornered hat over a powdered wig: `cap`, `band` trim, `hair` wig).
+- paint.js: `cathedral` (gothic interior: stone piers, pointed arch, spinning rose window, gold retablo with flickering candles; `dim`, `floor`),
+  `pew`, `giralda` (Seville bell tower, swinging bells `ring`), `snuffBox` (`open` lid), `snuffCloud` (brown powder puff `k`), `sneeze`
+  (spray + droplets + "ACHOO!" text, `dir`), `tobaccoLeaf`, `papalKeys` (crossed keys emblem), `stPeters` (basilica facade + dome),
+  `papalFactory` (ochre Roman factory, smoking chimney, sign), `cigPack` (unbranded), `churchDoors` (studded doors closing, k 0..1 —
+  draw it clipped/scaled inside an arch for a door slam).
+- main.js ideas: U-TURN METER structure — `meter(x, y, s, v)` gilded SIN ↔ SALE gauge as the running device (needle moves with each pope,
+  record-scratch "U-TURN!" swings it), `bull()` papal bull with lead seal (slams, later torn in two halves that fall), `pinchHand()` giant
+  pinch of snuff, `coins()` rain, `shelves()` shop wall (`packs`), `counter()`, split "BANNED vs SOLD" ending, frame 1 = man sneezing ON the Pope.
+  audio.py: Spanish baroque folia 3/4 100 bpm D minor (strummed guitar, castanets, timpani) → Roman tarantella D major 6/8 (mandolin
+  tremolo, tambourine) for the business half; `sniff()`, `sneezeS()`, `slam()`, `shutterR()`, `cash()`.
+- Topic research 2026-12-08: golden fork / Venice princess, Sybaris dancing horses, Reykjavik dog ban, Belgian cat mail, Prussian coffee
+  sniffers, Tokyo rabbit bubble, black gondolas law, Christmas ban, sliced bread, Singapore gum — all covered by several AI Shorts this week.
+  Papal snuff ban: 1 result. Popular sites date Urban VIII's bull 1624, CNS says 1642 → year kept off the voice-over.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 real free music/SFX files if the owner uploads them.

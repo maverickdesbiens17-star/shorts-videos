@@ -2500,3 +2500,129 @@ export const toyShop = (g, cx, gy, T = 0, o = {}) => {
   g.beginPath(); g.rect(-480, -140, 960, 60); g.fillStyle = "#2a4a40"; g.fill(); ink(g, 6);
   g.restore();
 };
+
+// ---------------- added 2026-12-08 (holy-smoke): baroque Seville / Rome, snuff & tobacco props ----------------
+/** gothic cathedral interior (Seville): stone piers, pointed arches, rose window, gold altarpiece with candles; o.dim 0..1, o.floor */
+export const cathedral = (g, W, H, T = 0, o = {}) => {
+  const fl = o.floor ?? 1350;
+  const gr = g.createLinearGradient(0, 0, 0, fl); gr.addColorStop(0, "#2a2238"); gr.addColorStop(1, "#5a4a52"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // rose window
+  g.save(); g.translate(W / 2, 330); const rr = 150; g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2); g.fillStyle = "#3a6ab8"; g.fill(); ink(g, 8);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + T * 0.05; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, rr, a, a + Math.PI / 12); g.closePath(); g.fillStyle = ["#d8323a", "#f2c230", "#3fa8d8", "#7a3ab8"][i % 4]; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
+  g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fillStyle = "#f2c230"; g.fill(); ink(g, 5); g.restore();
+  // gold altarpiece (retablo)
+  g.save(); g.translate(W / 2, fl); const aw = 520, ah = 720;
+  const glow = g.createRadialGradient(0, -ah * 0.45, 40, 0, -ah * 0.45, 620); glow.addColorStop(0, `rgba(255,214,120,${0.45 + 0.05 * Math.sin(T * 3)})`); glow.addColorStop(1, "rgba(255,214,120,0)"); g.fillStyle = glow; g.fillRect(-700, -ah - 300, 1400, ah + 300);
+  g.beginPath(); g.moveTo(-aw / 2, 0); g.lineTo(-aw / 2, -ah * 0.75); g.lineTo(0, -ah); g.lineTo(aw / 2, -ah * 0.75); g.lineTo(aw / 2, 0); g.closePath(); g.fillStyle = "#d8a42a"; g.fill(); ink(g, 8);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = -aw / 2 + 40 + c * ((aw - 80) / 3), y = -ah * 0.72 + r * 160; g.beginPath(); g.roundRect(x + 8, y, (aw - 80) / 3 - 16, 130, [60, 60, 4, 4]); g.fillStyle = ["#8a2a2a", "#2a4a7a", "#3a2a5a"][(r + c) % 3]; g.fill(); g.lineWidth = 5; g.strokeStyle = "#7a5410"; g.stroke(); }
+  g.beginPath(); g.rect(-aw / 2 - 30, -60, aw + 60, 60); g.fillStyle = "#f4ead0"; g.fill(); ink(g, 6);
+  for (const cx of [-200, -100, 100, 200]) { g.fillStyle = "#fbf3dc"; g.fillRect(cx - 9, -130, 18, 70); g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(cx - 9, -130, 18, 70); const f = 1 + 0.12 * Math.sin(T * 9 + cx); g.beginPath(); g.ellipse(cx, -146, 8 * f, 16 * f, 0, 0, Math.PI * 2); g.fillStyle = "#ffcf4a"; g.fill(); }
+  g.restore();
+  // stone piers + pointed arches (foreground frame)
+  for (const sd of [-1, 1]) { const x = W / 2 + sd * 430; g.beginPath(); g.rect(x - 70, 120, 140, fl - 120); g.fillStyle = "#8a7a74"; g.fill(); ink(g, 7); for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x - 70 + 35 * (k + 0.5), 140); g.lineTo(x - 70 + 35 * (k + 0.5), fl); g.lineWidth = 3; g.strokeStyle = "rgba(36,23,38,0.35)"; g.stroke(); } }
+  g.beginPath(); g.moveTo(W / 2 - 360, 140); g.quadraticCurveTo(W / 2 - 340, -120, W / 2, -180); g.quadraticCurveTo(W / 2 + 340, -120, W / 2 + 360, 140); g.lineWidth = 26; g.strokeStyle = "#8a7a74"; g.stroke(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = o.floorCol ?? "#6a5a50"; g.fillRect(0, fl, W, H - fl); for (let i = -4; i < 14; i++) { g.beginPath(); g.moveTo(W / 2 + i * 140 - 700, H); g.lineTo(W / 2 + (i - 5) * 30, fl); g.lineWidth = 3; g.strokeStyle = "rgba(36,23,38,0.3)"; g.stroke(); }
+  if (o.dim) { g.fillStyle = `rgba(16,10,24,${o.dim})`; g.fillRect(0, 0, W, H); }
+};
+/** wooden pew row seen from behind/side: (y) top of the back rest */
+export const pew = (g, x0, x1, y, col = "#5a321c") => { g.beginPath(); g.roundRect(x0, y, x1 - x0, 54, 10); g.fillStyle = col; g.fill(); ink(g, 6); g.fillStyle = shadeHex(col, 0.8); g.fillRect(x0, y + 54, x1 - x0, 24); };
+/** the Giralda: Seville's bell tower (brick shaft with sebka lattice, belfry arches, lantern + weathervane); (x, gy) ground centre */
+export const giralda = (g, x, gy, s = 1, T = 0, o = {}) => {
+  g.save(); g.translate(x, gy); g.scale(s, s); const w = 220, h = 900;
+  g.beginPath(); g.rect(-w / 2, -h, w, h); g.fillStyle = "#e0a070"; g.fill(); ink(g, 8);
+  for (let r = 0; r < 4; r++) for (const sx of [-1, 1]) { const yy = -h + 120 + r * 190; g.beginPath(); g.moveTo(sx * 60 - 30, yy + 120); g.lineTo(sx * 60 - 30, yy + 30); g.quadraticCurveTo(sx * 60, yy, sx * 60 + 30, yy + 30); g.lineTo(sx * 60 + 30, yy + 120); g.lineWidth = 5; g.strokeStyle = "#a8603a"; g.stroke();
+    for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(sx * 60 - 30 + k * 30, yy + 50); g.lineTo(sx * 60 - 15 + k * 30, yy + 90); g.lineTo(sx * 60 + k * 30, yy + 50); g.lineWidth = 3; g.stroke(); } }
+  // belfry
+  g.beginPath(); g.rect(-w / 2 + 14, -h - 200, w - 28, 200); g.fillStyle = "#f2e6c8"; g.fill(); ink(g, 7);
+  for (const bx of [-50, 0, 50]) { g.beginPath(); g.roundRect(bx - 18, -h - 170, 36, 130, [18, 18, 0, 0]); g.fillStyle = "#3a2a2a"; g.fill(); ink(g, 4); const sw = o.ring ? 0.4 * Math.sin(T * 7 + bx) : 0; g.save(); g.translate(bx, -h - 150); g.rotate(sw); g.beginPath(); g.moveTo(-14, 40); g.quadraticCurveTo(-12, 0, 0, 0); g.quadraticCurveTo(12, 0, 14, 40); g.closePath(); g.fillStyle = "#d8a42a"; g.fill(); ink(g, 3); g.restore(); }
+  g.beginPath(); g.rect(-w / 2 + 30, -h - 320, w - 60, 120); g.fillStyle = "#f2e6c8"; g.fill(); ink(g, 6);
+  g.beginPath(); g.ellipse(0, -h - 330, 60, 50, 0, Math.PI, 0); g.fillStyle = "#e8c050"; g.fill(); ink(g, 6);
+  g.save(); g.translate(0, -h - 390); g.rotate(0.15 * Math.sin(T * 1.5)); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -60); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.arc(0, -78, 16, 0, Math.PI * 2); g.fillStyle = "#e8c050"; g.fill(); ink(g, 4); g.beginPath(); g.moveTo(10, -70); g.lineTo(46, -96); g.lineTo(40, -60); g.closePath(); g.fill(); ink(g, 4); g.restore();
+  g.restore();
+};
+/** snuff box (oval, gilt or silver): o.open 0..1 lid angle, o.col, o.powder shows brown snuff inside */
+export const snuffBox = (g, x, y, s = 1, o = {}) => {
+  g.save(); g.translate(x, y); g.scale(s, s); const col = o.col ?? "#e8b830", dk = shadeHex(col, 0.7);
+  g.beginPath(); g.ellipse(0, 30, 120, 44, 0, 0, Math.PI); g.lineTo(-120, 0); g.ellipse(0, 0, 120, 44, 0, Math.PI, 0, true); g.closePath(); g.fillStyle = dk; g.fill(); ink(g, 6);
+  g.fillRect(-120, 0, 240, 30); g.beginPath(); g.moveTo(-120, 0); g.lineTo(-120, 30); g.moveTo(120, 0); g.lineTo(120, 30); ink(g, 6);
+  g.beginPath(); g.ellipse(0, 0, 120, 44, 0, 0, Math.PI * 2); g.fillStyle = "#5a3418"; g.fill(); ink(g, 6);
+  for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(rnd(i, 1) * 200 - 100, rnd(i, 2) * 50 - 25, 4 + rnd(i, 3) * 5, 0, Math.PI * 2); g.fillStyle = i % 2 ? "#7a4a22" : "#4a2a12"; g.fill(); }
+  const op = o.open ?? 0; g.save(); g.translate(0, -36); g.scale(1, Math.cos(op * 1.9)); g.translate(0, op > 0.5 ? -50 * Math.sin(op * 1.9) : 0);
+  g.beginPath(); g.ellipse(0, 36 - 44 * (op > 0 ? 1 : 0) * 0, 124, 46, 0, 0, Math.PI * 2); g.restore();
+  if (op < 0.98) { g.save(); g.translate(0, 0); g.transform(1, 0, 0, Math.max(0.05, 1 - op), 0, -op * 90); g.beginPath(); g.ellipse(0, 0, 124, 46, 0, 0, Math.PI * 2); g.fillStyle = col; g.fill(); ink(g, 6 / Math.max(0.3, 1 - op));
+    g.beginPath(); g.ellipse(0, 0, 80, 28, 0, 0, Math.PI * 2); g.lineWidth = 5; g.strokeStyle = dk; g.stroke(); g.beginPath(); g.moveTo(-16, 0); g.lineTo(16, 0); g.moveTo(0, -14); g.lineTo(0, 14); g.stroke(); g.restore(); }
+  g.restore();
+};
+/** brown snuff powder puff: k 0..1 expansion */
+export const snuffCloud = (g, x, y, s = 1, T = 0, k = 1, col = "#8a5a2a") => {
+  if (k <= 0) return; g.save(); g.translate(x, y); g.scale(s, s);
+  for (let i = 0; i < 22; i++) { const a = rnd(i, 4) * Math.PI * 2, d = (40 + rnd(i, 5) * 160) * k, r = (14 + rnd(i, 6) * 30) * (0.5 + 0.5 * k);
+    g.beginPath(); g.arc(Math.cos(a) * d + 6 * Math.sin(T * 3 + i), Math.sin(a) * d * 0.7 - 20 * k, r, 0, Math.PI * 2); g.globalAlpha = clamp(1.3 - k * 0.6, 0, 1) * 0.85; g.fillStyle = i % 3 ? col : shadeHex(col, 0.75); g.fill(); }
+  g.restore();
+};
+/** sneeze burst from a nose (x, y) toward dir: spray lines + droplets + optional "ACHOO!" */
+export const sneeze = (g, x, y, s = 1, k = 1, dir = 1, txt = "ACHOO!") => {
+  if (k <= 0) return; g.save(); g.translate(x, y); g.scale(s * dir, s); g.lineCap = "round";
+  for (let i = 0; i < 9; i++) { const a = -0.6 + i * 0.15, l0 = 30 + 40 * k, l1 = 90 + 260 * k; g.beginPath(); g.moveTo(Math.cos(a) * l0, Math.sin(a) * l0); g.lineTo(Math.cos(a) * l1, Math.sin(a) * l1); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = "#ffffff"; g.stroke(); }
+  for (let i = 0; i < 12; i++) { const a = -0.7 + rnd(i, 7) * 1.4, d = (80 + rnd(i, 8) * 260) * k; g.beginPath(); g.arc(Math.cos(a) * d, Math.sin(a) * d, 6 + rnd(i, 9) * 8, 0, Math.PI * 2); g.fillStyle = "#bfe6ff"; g.fill(); ink(g, 3); }
+  if (txt) { g.scale(dir, 1); g.translate(dir * (180 + 120 * k), -170); g.rotate(-0.12 * dir); const z = 0.6 + 0.4 * clamp(k * 2, 0, 1); g.scale(z, z); g.font = "900 120px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 26; g.strokeStyle = INK; g.strokeText(txt, 0, 0); g.fillStyle = "#ffe14a"; g.fillText(txt, 0, 0); }
+  g.restore();
+};
+/** dried tobacco leaf */
+export const tobaccoLeaf = (g, x, y, s = 1, rot = 0, col = "#b8823a") => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.beginPath(); g.moveTo(0, -150); g.bezierCurveTo(90, -110, 80, 60, 0, 150); g.bezierCurveTo(-80, 60, -90, -110, 0, -150); g.fillStyle = col; g.fill(); ink(g, 6);
+  g.beginPath(); g.moveTo(0, -140); g.lineTo(0, 170); g.lineWidth = 5; g.strokeStyle = shadeHex(col, 0.7); g.stroke(); for (let i = 0; i < 5; i++) { const yy = -100 + i * 50; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(0, yy); g.quadraticCurveTo(sd * 30, yy - 10, sd * 55, yy - 40); g.lineWidth = 3; g.stroke(); } }
+  g.restore();
+};
+/** crossed papal keys (gold + silver) emblem */
+export const papalKeys = (g, x, y, s = 1) => {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  for (const [rot, col] of [[0.7, "#dcdcea"], [-0.7, "#e8b830"]]) { g.save(); g.rotate(rot); g.beginPath(); g.rect(-9, -110, 18, 200); g.fillStyle = col; g.fill(); ink(g, 5);
+    g.beginPath(); g.arc(0, 112, 30, 0, Math.PI * 2); g.fill(); ink(g, 5); g.beginPath(); g.arc(0, 112, 12, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+    g.beginPath(); g.rect(-9, -110, 44, 18); g.rect(-9, -80, 34, 16); g.fillStyle = col; g.fill(); ink(g, 4); g.restore(); }
+  g.restore();
+};
+/** St Peter's basilica facade + dome; (cx, gy) ground centre */
+export const stPeters = (g, cx, gy, s = 1, T = 0) => {
+  g.save(); g.translate(cx, gy); g.scale(s, s);
+  g.beginPath(); g.rect(-40, -930, 80, 70); g.fillStyle = "#e8e0d0"; g.fill(); ink(g, 5);
+  g.beginPath(); g.ellipse(0, -620, 270, 300, 0, Math.PI, 0); g.fillStyle = "#9ab8c8"; g.fill(); ink(g, 8); for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 70, -620); g.quadraticCurveTo(i * 40, -860, 0, -915); g.lineWidth = 4; g.stroke(); }
+  g.beginPath(); g.rect(-290, -640, 580, 90); g.fillStyle = "#e8dcc4"; g.fill(); ink(g, 6); for (let i = -4; i <= 4; i++) { g.beginPath(); g.roundRect(i * 60 - 14, -628, 28, 60, [14, 14, 0, 0]); g.fillStyle = "#4a4050"; g.fill(); }
+  g.beginPath(); g.moveTo(0, -960); g.lineTo(0, -1010); g.moveTo(-18, -990); g.lineTo(18, -990); g.lineWidth = 8; g.strokeStyle = "#e8b830"; g.stroke();
+  g.beginPath(); g.rect(-480, -520, 960, 520); g.fillStyle = "#efe6d0"; g.fill(); ink(g, 8);
+  g.beginPath(); g.moveTo(-200, -520); g.lineTo(0, -640); g.lineTo(200, -520); g.closePath(); g.fillStyle = "#e8dcc4"; g.fill(); ink(g, 6);
+  for (let i = 0; i < 8; i++) { const x = -420 + i * 120; g.beginPath(); g.rect(x - 18, -470, 36, 470); g.fillStyle = "#fbf3e0"; g.fill(); ink(g, 4); }
+  for (let i = 0; i < 5; i++) { const x = -240 + i * 120; g.beginPath(); g.roundRect(x - 34, -170, 68, 170, [34, 34, 0, 0]); g.fillStyle = "#3a3040"; g.fill(); ink(g, 4); }
+  for (let i = 0; i < 13; i++) { g.beginPath(); g.arc(-450 + i * 75, -535, 10, 0, Math.PI * 2); g.fillStyle = "#d8d0c0"; g.fill(); ink(g, 3); }
+  g.restore();
+};
+/** 18th-c. papal tobacco factory: ochre Roman building, arched windows, chimney smoke, sign, papal keys */
+export const papalFactory = (g, cx, gy, s = 1, T = 0, o = {}) => {
+  g.save(); g.translate(cx, gy); g.scale(s, s);
+  g.beginPath(); g.rect(260, -820, 90, 400); g.fillStyle = "#a8603a"; g.fill(); ink(g, 6);
+  for (let i = 0; i < 6; i++) { const f = (T * 0.35 + i / 6) % 1; g.beginPath(); g.arc(305 + 60 * f + 20 * Math.sin(T * 2 + i), -840 - f * 420, 30 + 50 * f, 0, Math.PI * 2); g.fillStyle = `rgba(200,190,180,${0.8 * (1 - f)})`; g.fill(); }
+  g.beginPath(); g.rect(-440, -560, 880, 560); g.fillStyle = "#e8b468"; g.fill(); ink(g, 8);
+  g.beginPath(); g.rect(-470, -600, 940, 46); g.fillStyle = "#f4dca8"; g.fill(); ink(g, 6);
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { if (r === 1 && (i === 2 || i === 3)) continue; const x = -360 + i * 144, y = -500 + r * 250; g.beginPath(); g.roundRect(x - 40, y, 80, 150, [40, 40, 0, 0]); g.fillStyle = o.lit ? "#ffd880" : "#4a3a44"; g.fill(); ink(g, 5); g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 150); g.moveTo(x - 40, y + 70); g.lineTo(x + 40, y + 70); g.lineWidth = 3; g.stroke(); }
+  g.beginPath(); g.roundRect(-110, -230, 220, 230, [110, 110, 0, 0]); g.fillStyle = "#6a3e22"; g.fill(); ink(g, 6);
+  papalKeys(g, 0, -660, 0.45);
+  g.beginPath(); g.roundRect(-300, -300, 600, 70, 8); g.fillStyle = "#fbf3dc"; g.fill(); ink(g, 5); g.fillStyle = INK; g.font = "900 48px 'Noto Serif', Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(o.sign ?? "PAPAL TOBACCO", 0, -263);
+  g.restore();
+};
+/** generic cigarette pack (no brand): o.open shows cigarettes, o.label */
+export const cigPack = (g, x, y, s = 1, o = {}) => {
+  g.save(); g.translate(x, y); g.rotate(o.rot ?? 0); g.scale(s, s);
+  if (o.open) for (let i = 0; i < 4; i++) { g.beginPath(); g.rect(-75 + i * 40, -170 - (i % 2) * 20, 30, 80); g.fillStyle = "#fbf6ea"; g.fill(); ink(g, 4); g.fillStyle = "#d89a4a"; g.fillRect(-75 + i * 40, -170 - (i % 2) * 20, 30, 22); }
+  g.beginPath(); g.roundRect(-100, -120, 200, 260, 10); g.fillStyle = "#fbf6ea"; g.fill(); ink(g, 6);
+  g.beginPath(); g.rect(-100, -120, 200, 70); g.fillStyle = o.col ?? "#c8202e"; g.fill(); ink(g, 5);
+  g.fillStyle = INK; g.font = "900 30px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(o.label ?? "CIGARETTES", 0, 40);
+  g.restore();
+};
+/** huge church doors closing: k 0 = open (off-screen) .. 1 = shut, with iron studs + ring handles */
+export const churchDoors = (g, W, H, k) => {
+  if (k <= 0) return; const kk = clamp(k, 0, 1);
+  for (const sd of [-1, 1]) { const w = (W / 2) * kk, x = sd < 0 ? 0 : W - w; g.fillStyle = "#5a321c"; g.fillRect(x, 0, w, H); for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? "#6a3e22" : "#5a321c"; g.fillRect(x + (w / 6) * i, 0, w / 6, H); }
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 3; c++) { g.beginPath(); g.arc(x + w * (0.2 + c * 0.3), 120 + r * 210, 12, 0, Math.PI * 2); g.fillStyle = "#2a2a30"; g.fill(); }
+    g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(x, -10, w, H + 20);
+    const hx = sd < 0 ? x + w - 90 : x + 90; g.beginPath(); g.arc(hx, H / 2, 50, 0, Math.PI * 2); g.lineWidth = 16; g.strokeStyle = "#2a2a30"; g.stroke(); }
+};
