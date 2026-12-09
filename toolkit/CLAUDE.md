@@ -28,7 +28,11 @@ over REALISTIC BACKGROUNDS for every shot — no flat colour fills, no paint.js 
   helper + `bgLoad` from `stories/holy-smoke-v3/main.js`, and set `window.ready` inside `bgLoad.then`). Close-ups: blur 4-6 (depth of
   field). Drop cartoon pews/counters/walls that the background already shows; keep characters' feet on the background's floor.
 - Light a silhouette or dark character with a warm radial glow so it reads on dark backgrounds.
-- Worked example: `stories/holy-smoke-v3` (same script/audio as v2).
+- LIGHTING (2026-12-08, owner approved): characters and big props are drawn on an offscreen layer, toon-shaded (light from the upper
+  left: lit spot, terminator, core shadow), tinted 12 % with the background's average colour and dropped with a soft shadow, so they sit IN
+  the picture. Copy `OC`/`shadeLayer`/`dropLayer`/`lit()` + the new `ch()` + `bgAvg` from `stories/holy-smoke-v4/main.js` (`let g`, not const);
+  wrap big props with `lit(cx, cy, r, () => P.thing(g, ...))`. Rendering is ~2x slower (~2 min for 770 frames) — fine.
+- Worked examples: `stories/holy-smoke-v3` (backgrounds, its bg/ images are reused by v4) and `stories/holy-smoke-v4` (backgrounds + lighting).
 
 ## NICHE (owner, 2026-12-08)
 Every Short = an absurd ban / panic / law around an everyday object or habit. Topic reserve, saturation notes and where to dig for
