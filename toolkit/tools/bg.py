@@ -11,8 +11,9 @@ spec = json.load(open(sys.argv[1])); seed = int(sys.argv[2]) if len(sys.argv) > 
 os.makedirs("bg_raw", exist_ok=True); os.makedirs("web/bg", exist_ok=True); failed = []
 for k, p in spec.items():
     raw = f"bg_raw/{k}.jpg"; ok = os.path.exists(raw) and os.path.getsize(raw) > 20000
-    for attempt in range(3):
+    for attempt in range(4):
         if ok: break
+        time.sleep(58)  # PACE: free tier = 1 image / 45 s per IP (2026-12-09)
         u = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(p + SUF) + f"?width=1080&height=1920&nologo=true&seed={seed + attempt}"
         r = subprocess.run(["curl", "-s", "-m", "180", "-o", raw, "-w", "%{http_code}", u], capture_output=True, text=True)
         ok = r.stdout == "200" and os.path.exists(raw) and os.path.getsize(raw) > 20000

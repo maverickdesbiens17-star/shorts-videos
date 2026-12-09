@@ -40,8 +40,9 @@ def cutout(path, out, colourful=False, floor=False):
 for k, p in spec.items():
     o = p if isinstance(p, dict) else {"p": p}; p = o["p"]; suf = SUF.replace("plain pure white background", "plain flat black background") if o.get("bg") == "dark" else SUF
     raw = f"props_raw/{k}.jpg"; ok = os.path.exists(raw) and os.path.getsize(raw) > 15000
-    for attempt in range(3):
+    for attempt in range(4):
         if ok: break
+        time.sleep(58)  # PACE: free tier = 1 image / 45 s per IP (2026-12-09)
         u = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(p + suf) + f"?width=1024&height=1024&nologo=true&seed={seed + attempt}"
         r = subprocess.run(["curl", "-s", "-m", "180", "-o", raw, "-w", "%{http_code}", u], capture_output=True, text=True)
         ok = r.stdout == "200" and os.path.exists(raw) and os.path.getsize(raw) > 15000

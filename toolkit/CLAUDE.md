@@ -327,6 +327,16 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
 - Topic research 2026-12-08: golden fork / Venice princess, Sybaris dancing horses, Reykjavik dog ban, Belgian cat mail, Prussian coffee
   sniffers, Tokyo rabbit bubble, black gondolas law, Christmas ban, sliced bread, Singapore gum — all covered by several AI Shorts this week.
   Papal snuff ban: 1 result. Popular sites date Urban VIII's bull 1624, CNS says 1642 → year kept off the voice-over.
+## Engine additions (calc-protest, 2026-12-09 — 1st video of the RETENTION UPGRADE format, am_michael 1.10, 31.9 s)
+- tools: `bg.py`/`props.py` now wait 58 s before each request (pollinations free tier = 1 image / 45 s per IP: faster calls get HTTP 402
+  FREE_LIMIT and every failed call resets the timer) → ~1.5 min per image, start them FIRST, detached:
+  `setsid nohup bash -c "python3 -u ../../tools/bg.py bg.json > bg.log 2>&1; python3 -u ../../tools/props.py props.json > props.log 2>&1" &`
+  and write main.js meanwhile. `render.mjs`/`starts.mjs` answer 404 for a missing bg/prop instead of crashing; guard `bgImg` with
+  `im.naturalWidth` so you can check layouts before the images arrive. White objects (golf cart) need `bg: "dark"` in props.json.
+- main.js ideas: PICKET-LINE structure — `sign()` cream poster-board picket sign on a stick (draw before the marcher; `calc: true` = real prop
+  crossed out by a red no-circle), `marchers()` hopping picket line, `finger()` giant index finger pressing a key, `ledText()` red LED read-out
+  over a prop's display, `eyes()` cartoon eyes on a real prop (the object "reacts"), `calCard()` tear-off YEAR card counting up, loop line
+  "Which is wild, because…" → frame 0. Pitfall: expression "happy" exists only for animals/props — characters use "grin".
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 more music moods if the pack feels repetitive (pack added 2026-12-08, see Owner's rules).

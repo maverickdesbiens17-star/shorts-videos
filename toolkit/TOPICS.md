@@ -10,17 +10,21 @@ paperspast.natlib.govt.nz, Google News Archive) with words like "ordinance", "ba
 YouTube API quota: each search costs 100 of 10,000 units/day shared with the daily stats — at most ~15 searches per run.
 
 ## Ready (few or no Shorts found on 2026-12-08 — facts still to verify)
-- Calculator panic: 1970s teachers/parents feared pocket calculators would ruin kids' brains; bans in classrooms (22 results, 0 Shorts).
 - Comic-book panic: 1954 US Senate hearings (Dr Fredric Wertham, "Seduction of the Innocent"), public comic burnings 1948 (no Shorts found).
 - Waltz scandal: 1810s Britain called the waltz indecent (The Times, 1816) (no Shorts found).
-- Walkman / headphones law: Woodbridge, New Jersey, 1982 fined people for wearing headphones while crossing the street (2 small Shorts, Sep-Oct 2026).
 - Elmore City, Oklahoma: dancing banned in town from the 1800s until 1980, inspired Footloose (45 results, older videos).
 
+- Ballpoint-pen bans: 1940s-50s schools banned ballpoints ("ruins penmanship") — verify with newspaper archives first.
+- Roller-skating rink "menace" of the 1880s (city ordinances, sermons) — verify.
+
 ## Recently covered by other channels (Nov-Dec 2026) — only with a fresh true angle
+Walkman / headphones law Woodbridge NJ 1982 (2 Shorts first week of Dec 2026), "tornado" word banned 1948, treadmill ban, popcorn banned in
+cinemas, Mexican avocado ban 1914-97, German language 1918, matches on trains, Christmas bans (8+ Shorts on 2026-12-09 alone),
 Norway skateboard ban 1978-89, hula hoop bans 1958 (Istanbul, US), Iran chess ban 1979-88, Saudi Barbie ban, Chiapas bishop who
 banned chocolate in church, Russian potato riots, Silly String ban in Hollywood, England's pointy-shoe law 1463, Sunday soda / sundae
 ban, 18th-c. novel-reading panic, Jonas Hanway's umbrella (Spanish Shorts), Severance (Colorado) snowball ban.
 
 ## Done on our channel
 war of the bucket, dragon bones, rhino vote, star canoe, bicycle Africa, fur trade secret, Wallace letter, herring fort, goldfish,
-poop spy, Pringles, eBay town, hatpins, hot cross buns, yo-yo rain, teddy panic, holy smoke (snuff).
+poop spy, Pringles, eBay town, hatpins, hot cross buns, yo-yo rain, teddy panic, holy smoke (snuff), calc-protest (1986 math teachers
+picketing calculators, 2026-12-09).

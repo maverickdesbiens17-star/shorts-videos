@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import http from "http"; import fs from "fs"; import path from "path";
 const [,, outDir, spec] = process.argv; fs.mkdirSync(outDir, { recursive: true });
 const root = path.resolve("web");
-const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split("?")[0])); const ext = path.extname(p);
+const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split("?")[0])); const ext = path.extname(p); if (!fs.existsSync(p)) { r.writeHead(404); r.end(); return; } // missing bg/prop = 404, not a crash
   r.writeHead(200, { "content-type": ext === ".js" ? "text/javascript" : ext === ".html" ? "text/html" : "application/octet-stream" }); fs.createReadStream(p).pipe(r); }).listen(8123);
 const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell" });
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
