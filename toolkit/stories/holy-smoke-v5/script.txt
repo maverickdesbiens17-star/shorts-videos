@@ -1,0 +1,11 @@
+One pinch of snuff could get you excommunicated.|0.1
+People sniffed it in the middle of Mass.|0.05
+[bm_lewis@1.05] Bless you. Bless you. Bless you!|0.15
+But wait till you see who sold it next.|0.15
+[bm_george@1.05] Tobacco in church? You're out!|0.15
+The next pope banned it in Saint Peter's too.|0.1
+Then the Pope's own government started selling it.|0.05
+[af_sky@1.1] Wait. What?|0.1
+Another pope dropped the punishment, and Rome built a papal tobacco factory.|0.1
+The Vatican sold cigarettes until 2018,|0.05
+even though back then...|0.0

@@ -34,6 +34,20 @@ over REALISTIC BACKGROUNDS for every shot — no flat colour fills, no paint.js 
   wrap big props with `lit(cx, cy, r, () => P.thing(g, ...))`. Rendering is ~2x slower (~2 min for 770 frames) — fine.
 - Worked examples: `stories/holy-smoke-v3` (backgrounds, its bg/ images are reused by v4) and `stories/holy-smoke-v4` (backgrounds + lighting).
 
+## STORY STYLE v5 (owner, 2026-12-08) — humour, dialogue, mascot, lip-sync, movement. Worked example: `stories/holy-smoke-v5`
+- HUMOUR like Ricks Clips: not a list of facts. Each script has 2-3 jokes: a character line with a punchline ("Bless you. Bless you. BLESS YOU!"),
+  sarcasm, a reaction. Keep the RETENTION rules (shock hook, 25-35 s, end on the twist, loop).
+- DIALOGUE: characters speak their own short lines in their own Kokoro voice. In script.txt: `[bm_george@1.05] Tobacco in church? You're out!|0.15`
+  (tools/tts.py reads `[voice@speed]`; segments.json gets a "voice" field). 2-3 character lines per video, ≤ 8 words each; the narrator
+  (voice of the day) does the rest. Show the speaker in close-up (`face()`), talking, with the line in quotes as the tag.
+- MASCOT "TILLY" (channel identity — never change her design): kid time-traveller, orange tuque + yellow pompom, teal jacket, big round
+  glasses, brown hair (`TILLY` in holy-smoke-v5/main.js). In EVERY video: one short reaction line in her voice `[af_sky@1.1]` ("Wait. What?",
+  "Nope.", "They did WHAT?") in close-up at the twist, + one corner cameo `mascotPeek(T, t0, expr)` elsewhere.
+- LIP-SYNC: tts.py writes `amp.json` (voice loudness per frame) → put it in data.js as `window.AMP`; `talk(T, open, closed)` and
+  `talk3(T, big, mid, closed)` pick mouths from it. Pass `speak: 1` to the character whose own line is playing (head bob on the beats).
+- MOVEMENT: `ch()` now squashes & stretches every character on each cut (SHOT_T), breathes, bobs when speaking, `spin: 1` wobbles a
+  flying character; make crowds hop/dance (`y - hop`), never leave anyone frozen.
+
 ## NICHE (owner, 2026-12-08)
 Every Short = an absurd ban / panic / law around an everyday object or habit. Topic reserve, saturation notes and where to dig for
 new ones: `TOPICS.md` (read it first, update it every run).
