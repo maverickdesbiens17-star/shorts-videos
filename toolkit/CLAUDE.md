@@ -19,6 +19,10 @@ outlines) on painted 2D backgrounds, a free TTS voice-over, synthesized music/SF
   (load the mp3 with ffmpeg/soundfile, trim/loop/fade the music to the video length, place SFX on cuts/actions). List,
   durations and sources: `assets/manifest.json`. Keep synthesized sounds only for something the pack does not have.
 
+## NICHE (owner, 2026-12-08)
+Every Short = an absurd ban / panic / law around an everyday object or habit. Topic reserve, saturation notes and where to dig for
+new ones: `TOPICS.md` (read it first, update it every run).
+
 ## REAL AUDIO PACK (owner, 2026-12-08) — use it in every new video
 - `assets/music/` (10 tracks: mystery ×2, medieval, dark ambient ×2, documentary, quirky, sneaky, epic ×2) and `assets/sfx/` (32 effects:
   whoosh ×4, impact ×2, boom, riser ×2, stomp, fanfare, pop, thud, boo, slide whistle, ding, paper rip, cheer, camera shutter, cash register,
