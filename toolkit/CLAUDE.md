@@ -19,6 +19,17 @@ outlines) on painted 2D backgrounds, a free TTS voice-over, synthesized music/SF
   (load the mp3 with ffmpeg/soundfile, trim/loop/fade the music to the video length, place SFX on cuts/actions). List,
   durations and sources: `assets/manifest.json`. Keep synthesized sounds only for something the pack does not have.
 
+## OWNER'S VISUAL GOAL (2026-12-08): look like Ricks Clips (UC_VeFWlNnRIg558hAeIpJ4w) — quality and style
+Their characters are the same kind as ours (round heads, simple faces, thick outlines); the difference is the WORLD: every shot is a
+realistic, detailed 3D-style environment (streets, rooms, skies with real light and depth). So from now on: our 2D characters and props
+over REALISTIC BACKGROUNDS for every shot — no flat colour fills, no paint.js scenery unless a background could not be generated.
+- `tools/bg.py bg.json` generates them (free, see its docstring); write one EMPTY-scene prompt per location (~8-14 per video, reuse
+  a location across shots with different zoom/blur). In main.js use `bgImg(key, t, d, {z0, z1, blur, dark, pan, x, y})` (copy the
+  helper + `bgLoad` from `stories/holy-smoke-v3/main.js`, and set `window.ready` inside `bgLoad.then`). Close-ups: blur 4-6 (depth of
+  field). Drop cartoon pews/counters/walls that the background already shows; keep characters' feet on the background's floor.
+- Light a silhouette or dark character with a warm radial glow so it reads on dark backgrounds.
+- Worked example: `stories/holy-smoke-v3` (same script/audio as v2).
+
 ## NICHE (owner, 2026-12-08)
 Every Short = an absurd ban / panic / law around an everyday object or habit. Topic reserve, saturation notes and where to dig for
 new ones: `TOPICS.md` (read it first, update it every run).
