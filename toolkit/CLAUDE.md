@@ -33,6 +33,12 @@ over REALISTIC BACKGROUNDS for every shot — no flat colour fills, no paint.js 
   the picture. Copy `OC`/`shadeLayer`/`dropLayer`/`lit()` + the new `ch()` + `bgAvg` from `stories/holy-smoke-v4/main.js` (`let g`, not const);
   wrap big props with `lit(cx, cy, r, () => P.thing(g, ...))`. Rendering is ~2x slower (~2 min for 770 frames) — fine.
 - Worked examples: `stories/holy-smoke-v3` (backgrounds, its bg/ images are reused by v4) and `stories/holy-smoke-v4` (backgrounds + lighting).
+- REALISTIC PROPS (owner, 2026-12-08): objects that matter to the story (the banned object, money, documents' holders, food...) are cut-out
+  3D-style images, not paint.js drawings: `tools/props.py props.json` → web/props/<key>.png (GrabCut cut-out; options `bg: "dark"` for objects
+  with white parts, `colourful: true` for objects without grey/white parts, `floor: true` to drop a pale floor patch). Look at the cut-outs on
+  a coloured sheet before using them; trim leftovers. Draw with `propImg(k, x, y, h, {rot, sx, ctx, shadow})` (copy it + `prLoad` from
+  `stories/holy-smoke-v6/main.js`; `ctx: gg` inside a `held` callback). `coins()` there uses a real coin image. Keep cartoon only for hands,
+  speech effects and symbols (no-sign, meter, stamps).
 
 ## STORY STYLE v5 (owner, 2026-12-08) — humour, dialogue, mascot, lip-sync, movement. Worked example: `stories/holy-smoke-v5`
 - HUMOUR like Ricks Clips: not a list of facts. Each script has 2-3 jokes: a character line with a punchline ("Bless you. Bless you. BLESS YOU!"),

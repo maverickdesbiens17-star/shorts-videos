@@ -10,3 +10,4 @@ done
 [ -d node_modules/playwright ] || npm i --no-save playwright@1.63.0 >/dev/null
 which ffmpeg >/dev/null || echo "WARNING: ffmpeg missing"
 echo "setup ok"
+pip install -q --break-system-packages opencv-contrib-python-headless >/dev/null 2>&1 || true

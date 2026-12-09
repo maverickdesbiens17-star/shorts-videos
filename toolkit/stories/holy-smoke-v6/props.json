@@ -1,0 +1,14 @@
+{
+ "snuffbox": "open antique 18th century gold snuff box filled with brown snuff powder, ornate engraved lid",
+ "leaf": {
+  "p": "one large dried brown tobacco leaf, long oval leaf with veins, cured tobacco",
+  "colourful": true
+ },
+ "cigpack": {
+  "p": "a classic soft cigarette pack, red and white cardboard, three white cigarettes poking out of the top, no brand, no writing",
+  "bg": "dark",
+  "floor": true
+ },
+ "cashbox": "antique wooden cash box with iron corners, lid open, full of gold coins",
+ "coin": "one old gold coin lying flat, seen from the front, embossed crossed keys"
+}
