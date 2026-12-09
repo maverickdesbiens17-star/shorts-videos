@@ -19,6 +19,28 @@ outlines) on painted 2D backgrounds, a free TTS voice-over, synthesized music/SF
   (load the mp3 with ffmpeg/soundfile, trim/loop/fade the music to the video length, place SFX on cuts/actions). List,
   durations and sources: `assets/manifest.json`. Keep synthesized sounds only for something the pack does not have.
 
+## REAL AUDIO PACK (owner, 2026-12-08) — use it in every new video
+- `assets/music/` (10 tracks: mystery ×2, medieval, dark ambient ×2, documentary, quirky, sneaky, epic ×2) and `assets/sfx/` (32 effects:
+  whoosh ×4, impact ×2, boom, riser ×2, stomp, fanfare, pop, thud, boo, slide whistle, ding, paper rip, cheer, camera shutter, cash register,
+  sneeze, door slam, thunder, rain, wind, clock tick, heartbeat, typewriter, record scratch, gasp, church bell, glitch). Pixabay Content
+  License (commercial use + monetisation OK, no attribution); list, lengths and source pages in `assets/manifest.json`.
+- Use them INSTEAD of synthesized music/SFX; keep synthesized sounds only for what the pack lacks (e.g. sniffs, murmurs).
+- Helper `tools/pack.py` (import from audio.py: `sys.path.insert(0, "../../tools"); import pack`): `pack.loop_bed(name, dur)` = music bed that
+  loops seamlessly (rhythm-matched crossfade — required by the loop ending), `pack.place(buf, "whoosh_03", at, gain, align="peak", wrap=True)`
+  (onset- or peak-aligned, leading silence trimmed, `max_len`, `speed` for pitch variety), `pack.bed()` for a normal bed with fades.
+  Worked example: `stories/holy-smoke-v2/audio_pack.py`. Note: `music_medieval_01` is recorded very quietly (gain is normalised anyway).
+- Rotate the music track by mood (anti-template rule) and log which one was used. Music and SFX stay at 50 % (−6 dB) of the voice's gated RMS.
+- Claude cannot hear audio: always ask the owner to listen to the mix.
+
+## RETENTION UPGRADE (owner, 2026-12-08) — overrides every older rule below where they differ
+Almost every Short stalls at ~1,100-1,300 views; only hatpin-panic (80 % viewed, 69 % engaged) broke out (4,300). 30-50 % swipe away at the
+start and the rest watch 50-60 %. So: (1) frame 0 = close-up of the object/character IN ACTION with the big shock text already visible and the
+camera moving; voice lead-in ≤ 0.05 s (tools/tts.py default is now 0.05); first sentence ≤ 10 words = the shock. (2) Kokoro speed 1.10, one test
+voice per day from 2026-12-09 (am_michael, am_fenrir, bm_george, af_bella, am_puck, af_heart), then keep the best by retention. (3) 25-35 s
+(65-90 words), a new picture every ~1 s. (4) No "why it matters", no closing question, no "COMMENT ↓": end on the twist (the viewer question
+goes in the description). (5) Seamless loop: last shot/words flow into frame 0/first words, no fade-out or music ending (pack.loop_bed).
+Targets: ≥ 70 % engagedViews/views, ≥ 85 % average viewed. Worked example: `stories/holy-smoke-v2` (25.6 s test remake, am_michael 1.10).
+
 ## VIEWS FIX (owner, 2026-11-28 — overrides the length/word counts below)
 The owner: "views dropped since the first videos, fix it". YouTube Analytics: war-of-the-bucket 1,125 views / 68.6 % viewed,
 dragon-bones 1,322 / 57 %, then rhino 359 / 51 %, star-canoe 14 / 37 %; engagedViews/views fell from 56-69 % to ~43 %, so the Shorts
