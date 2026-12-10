@@ -10,21 +10,25 @@ paperspast.natlib.govt.nz, Google News Archive) with words like "ordinance", "ba
 YouTube API quota: each search costs 100 of 10,000 units/day shared with the daily stats — at most ~15 searches per run.
 
 ## Ready (few or no Shorts found on 2026-12-08 — facts still to verify)
-- Comic-book panic: 1954 US Senate hearings (Dr Fredric Wertham, "Seduction of the Innocent"), public comic burnings 1948 (no Shorts found).
 - Waltz scandal: 1810s Britain called the waltz indecent (The Times, 1816) (no Shorts found).
 - Elmore City, Oklahoma: dancing banned in town from the 1800s until 1980, inspired Footloose (45 results, older videos).
 
 - Ballpoint-pen bans: 1940s-50s schools banned ballpoints ("ruins penmanship") — verify with newspaper archives first.
 - Roller-skating rink "menace" of the 1880s (city ordinances, sermons) — verify.
 
+- Ballpoint pens in schools: 1 English Short (StickLore, Oct 2026) — still usable with a fresh angle (verify newspaper archives).
+- Waltz scandal 1816: 2 Shorts (Basement History Oct 2026, 203 views; one Portuguese) — usable.
+- NEW candidates 2026-12-10: pinball-style "jukebox menace" ordinances 1940s; "roller-skate menace" 1880s; telephone "ear disease" panic 1880s (verify).
+
 ## Recently covered by other channels (Nov-Dec 2026) — only with a fresh true angle
 Walkman / headphones law Woodbridge NJ 1982 (2 Shorts first week of Dec 2026), "tornado" word banned 1948, treadmill ban, popcorn banned in
 cinemas, Mexican avocado ban 1914-97, German language 1918, matches on trains, Christmas bans (8+ Shorts on 2026-12-09 alone),
 Norway skateboard ban 1978-89, hula hoop bans 1958 (Istanbul, US), Iran chess ban 1979-88, Saudi Barbie ban, Chiapas bishop who
 banned chocolate in church, Russian potato riots, Silly String ban in Hollywood, England's pointy-shoe law 1463, Sunday soda / sundae
-ban, 18th-c. novel-reading panic, Jonas Hanway's umbrella (Spanish Shorts), Severance (Colorado) snowball ban.
+ban, 18th-c. novel-reading panic, sliced-bread ban (6+ more 9-10 Dec), WW1 'no treating' pint law (Dec 2026), Pythagoras beans, Byron's bear,
+Iceland beer, Elmore City dancing ban (Dec 9), comic-book Senate trial (4 weak Shorts < 800 views — we used the Tilley 'faked proof' angle), Jonas Hanway's umbrella (Spanish Shorts), Severance (Colorado) snowball ban.
 
 ## Done on our channel
 war of the bucket, dragon bones, rhino vote, star canoe, bicycle Africa, fur trade secret, Wallace letter, herring fort, goldfish,
 poop spy, Pringles, eBay town, hatpins, hot cross buns, yo-yo rain, teddy panic, holy smoke (snuff), calc-protest (1986 math teachers
-picketing calculators, 2026-12-09).
+picketing calculators, 2026-12-09), comic-bonfire (1948 comic-book burnings → Wertham's faked proof, Tilley 2012, 2026-12-10).

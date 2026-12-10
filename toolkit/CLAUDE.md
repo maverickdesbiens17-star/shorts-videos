@@ -337,6 +337,14 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
   crossed out by a red no-circle), `marchers()` hopping picket line, `finger()` giant index finger pressing a key, `ledText()` red LED read-out
   over a prop's display, `eyes()` cartoon eyes on a real prop (the object "reacts"), `calCard()` tear-off YEAR card counting up, loop line
   "Which is wild, because…" → frame 0. Pitfall: expression "happy" exists only for animals/props — characters use "grin".
+## Engine additions (comic-bonfire, 2026-12-10 — am_fenrir 1.10, 28.2 s)
+- main.js ideas: SETUP → PAYOFF structure with a running prop — `folder()` manila "PROOF" case file (doctor waves it, later gets a red FAKE
+  `stamp`), `comic()` original pulp comic cover (5 invented titles, halftone, `burn` 0..1 eats it from the bottom with charred edge + flames),
+  `bonfire()` (logs + burning comics + flames + glow), `embers()` drifting sparks, `glow()` radial light, `fileCard()` typed patient card with a
+  red correction (15 → 13), `twistQuote()` words that lift/spin into a new sentence, `tvPicture()` a background drawn small inside a TV prop
+  with scanlines, "one becomes five" clone split. audio.py: synthesized `crackle()` fire bed (pack has no fire) at frame 0 and the loop end.
+- Pitfall: `face()` eye line is for ADULTS — for `build: "kid"` (Tilly, kids) pass hy ≈ wanted eye y − 300·s, or the face sits ~500 px too low.
+- Kids at s 1.0 look tiny next to adults: use s 1.3-1.5 for kids in wide shots.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 more music moods if the pack feels repetitive (pack added 2026-12-08, see Owner's rules).
