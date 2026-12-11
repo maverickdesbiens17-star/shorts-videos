@@ -345,6 +345,16 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
   with scanlines, "one becomes five" clone split. audio.py: synthesized `crackle()` fire bed (pack has no fire) at frame 0 and the loop end.
 - Pitfall: `face()` eye line is for ADULTS — for `build: "kid"` (Tilly, kids) pass hy ≈ wanted eye y − 300·s, or the face sits ~500 px too low.
 - Kids at s 1.0 look tiny next to adults: use s 1.3-1.5 for kids in wide shots.
+## Engine additions (waltz-scandal, 2026-12-11 — bm_george 1.10, 30.2 s)
+- main.js ideas: CHARGE-SHEET structure (the dance is the suspect: crime → evidence quote → witness → accomplice → today's verdict);
+  `couple()` two front-view characters turning around a pivot (depth-sorted, facing each other, bob) = a waltzing pair; `glove()` white kid glove
+  (the "scandalous hand"), `swirl()` spinning motion arcs, `notes()` floating ♪, `times()` 1816 newspaper with popping red headline,
+  `quill()` scratching quill + a quote card whose lines reveal word by word, `fan()` fluttering lady's fan, `contagion()` green haze with 1-2-3
+  orbiting, `chandelier()`; Regency cast: tailcoat = `tie: "#ffffff"` + `shirt` + sideburns, ladies = `dress` + `longHair`, mothers = hat `bonnet`.
+- audio.py: SYNTHESIZED Viennese waltz (the pack has no waltz): exactly N bars stretched to the video length (oom-pah-pah plucks, bowed-saw
+  violins, triangle every 4 bars), notes ringing past the end wrap into bar 1 → perfect loop; `scratch()` quill SFX.
+- Pitfall: FACE expressions are only shout, shout2, yell, gulp, talk, deadpan, neutral, stern, grin, laugh, whistle, nervous, shock, relief,
+  dazed, pained, smile, lick, smirk ("smileWide", "happy", "o", "frown" crash the page). `T_("this", n)` counts EVERY earlier "this".
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 more music moods if the pack feels repetitive (pack added 2026-12-08, see Owner's rules).
