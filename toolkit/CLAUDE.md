@@ -355,6 +355,15 @@ moment is always sentence 2 = setup ("In 1939, at Harvard…", "In 1592, London'
   violins, triangle every 4 bars), notes ringing past the end wrap into bar 1 → perfect loop; `scratch()` quill SFX.
 - Pitfall: FACE expressions are only shout, shout2, yell, gulp, talk, deadpan, neutral, stern, grin, laugh, whistle, nervous, shock, relief,
   dazed, pained, smile, lick, smirk ("smileWide", "happy", "o", "frown" crash the page). `T_("this", n)` counts EVERY earlier "this".
+## Engine additions (rink-panic, 2026-12-12 — af_bella 1.10, 29.5 s)
+- main.js ideas: RUMOUR MILL → LAB TEST structure (a snowball of bigger and bigger accusations, then one investigator finds nothing);
+  `ch(..., {skates: true})` = roller skates under any front-view character (lifted 36 px, spinning boxwood wheels, `skatesLocal`),
+  `skater()` gliding with lean/sway, `skateToon()` side-view 1880s skate (fallback when the real `skate` prop is missing), `ring()` gold ring
+  snapping in two, `portrait()` gilt wedding portrait that cracks down the middle, `nyt()` 1885 front page with a 2-line red headline (spinning
+  newspaper sub-cut), `hellfire()` cartoon flames rising from the floor, `bunting()` red-white-blue swags, `magnifier()`, `divider()` rope that
+  splits a room (men | women), `hearts()`. audio.py: synthesized `roll()` wheels-on-maple rumble (pack has none) at frame 0 and the loop end.
+- Pitfall: pollinations answers HTTP 503 "Classic API is at its limit" in bursts — bg.py gives up after 4 tries; just re-run bg.py (it skips
+  the images already made). Faces with `build: "kid"` (Tilly): s 2.4 + hy 80 keeps her boots out of the close-up.
 ## Still to improve
 Side-view walking with held props (side-profile walker like bikeSide's rider), a real side-view sailing pose for characters on deck,
 more music moods if the pack feels repetitive (pack added 2026-12-08, see Owner's rules).
